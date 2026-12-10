@@ -1,0 +1,30 @@
+---
+title: "Offboarding: leaving a project in order"
+subtitle: "What to do in the last two weeks so the next person can pick the project up"
+---
+
+A project outlives the person who ran it. This page is the mirror of
+[Your first two weeks](../skills/first_two_weeks.qmd): the list to work
+through before you leave the lab, hand a project over, or park it for a
+year. Most of it is an hour's work if the [lab rules](lab_rules.qmd)
+were followed along the way.
+
+## The checklist
+
+1. **Finish or freeze.** Either the last run completed and its report exists, or the decision log says exactly where you stopped and why.
+2. **Commit the project repository.** Config, logs, the decision log, the annotation tables and any scripts you wrote; nothing uncommitted on your laptop. Push to the lab's GitHub.
+3. **Package the results.** The archive bundle (outputs, provenance, report) as a `.tar` with its checksum, into the archive folder, and the LSRS request for long-term storage ([data management](data_management.qmd#deposit)). The analysis sites' `package_results.sh --archive` does this in one command.
+4. **Update the registry or project list** with the archive path, the public accession when there is one, and the status `handed over` or `parked`.
+5. **Raw data.** Confirm with the lab manager that his copy of every delivery exists and that `delivery_record.txt` in each delivery folder is filled in ([GC3F](gc3f.qmd)). Anything on `/scratch` is purged after 90 days: move what must survive to `/projects` or the archive.
+6. **Clean the scratch area.** Delete what is large and regenerable (alignments, checkpoints); keep the final objects, the outputs and the provenance folder.
+7. **Shared resources you built.** References, databases, environments under `/projects/nereus/shared` stay. Add a line to their `SOURCES.md` saying what they are and when you built them.
+8. **Write the hand-over note.** One page in the decision log or the project README: the question, the state of each part, the open problems, the files that matter, and the person to ask. Send it to the PI and the person taking over.
+9. **Access.** Talapas accounts belong to the person, not the project: group ownership (`is.racs.pirg.nereus`) is what lets the lab read your files after you leave. Check with `ls -l` that your project folders carry the group and `g+r`; `chmod -R g+rX` and `chgrp -R is.racs.pirg.nereus` fix it.
+10. **Credentials and keys.** Remove your SSH keys from shared machines; revoke tokens you created for the project's repository or for Dryad; transfer ownership of any GitHub repository you own personally to the lab organisation.
+
+## For the person taking over
+
+Read the hand-over note, then the project's provenance folder (config,
+sample sheet, versions). Rerun nothing until you have opened the report
+and the decision log. If the pipeline version has moved since, its
+changelog says what changed in the numbers.

@@ -1,0 +1,211 @@
+---
+title: "SLURM: running and debugging jobs"
+subtitle: "Batch scripts, the commands, partitions, sizing a request, why a job waits, and how to read one that failed"
+---
+
+**Login nodes are for editing and submitting, not computing.** Anything
+heavier than a quick check goes to a compute node through SLURM, the
+scheduler that shares Talapas between everyone [@yoo2003slurm]. This page
+is the working knowledge; [Why a cluster](../learn/why_cluster.qmd) is
+the reasoning, and the workshop's [Chapter 9]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)
+the long version.
+
+![A job's life: submit, pending, running, then completed or killed. *Diagram from the lab's scRNA-seq workshop.*](../images/appendix_F_S10_slurm_workflow.svg){fig-alt="SLURM job workflow from sbatch to completion" width="100%"}
+
+## A batch script {#script}
+
+A job is a shell script with `#SBATCH` lines at the top that say what it
+needs. SLURM reads those, finds a node with that much free, and runs the
+script there.
+
+```bash
+#!/bin/bash
+#SBATCH --account=nereus
+#SBATCH --partition=compute
+#SBATCH --job-name=count_reads
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=16G
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/%x_%j.out
+#SBATCH --error=logs/%x_%j.err
+set -euo pipefail
+
+module purge
+
+module load miniconda3/20260319
+
+eval "$(conda shell.bash hook)"
+
+conda activate my-env
+
+cd /projects/nereus/$USER/run1
+
+samtools view -c -@ ${SLURM_CPUS_PER_TASK} data/sample1.bam
+```
+
+- `--account` is the PIRG the time is charged to; `--partition` which pool of nodes ([below](#partitions)).
+- `--cpus-per-task`, `--mem` and `--time` are what you ask for; the job is killed when it exceeds `--mem` or `--time`.
+- `%x` is the job name and `%j` the job id in the log names; the `logs/` folder must exist before you submit.
+- A job starts on a fresh machine with nothing loaded: `module purge`, load, activate, `cd`, then the work. `set -euo pipefail` stops the job at the first failed command instead of carrying on.
+- `${SLURM_CPUS_PER_TASK}` passes the CPU count to the program; asking for 8 CPUs and running a single-threaded program wastes 7.
+
+Submit it with `sbatch count_reads.sbatch`; SLURM prints the job id.
+
+## The commands {#commands}
+
+| Command | What it does |
+|---|---|
+| `sbatch script.sbatch` | Submit a batch job. |
+| `squeue -u $USER` | Your queued (`PD`) and running (`R`) jobs, with the node and the reason for waiting. |
+| `scancel <jobid>` | Cancel a job (`scancel -u $USER` cancels all of yours). |
+| `seff <jobid>` | After a job ends: did it complete, and how much memory and time did it really use? |
+| `sacct -j <jobid>` | Accounting details, including the exit state of each array task. |
+| `sacct -u $USER -S today --format=JobID%20,JobName%18,State,ExitCode,Elapsed,MaxRSS` | Every job of yours today, with state and peak memory. |
+| `sinfo -s` | Partitions and how busy they are; `scontrol show partition <name>` the limits. |
+| `srun --account=nereus --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash` | An interactive shell on a compute node, for exploring results in R or Python. |
+| `salloc --account=nereus --partition=interactive --cpus-per-task=4 --mem=32G --time=4:00:00` | Hold a compute node without opening a shell on it; what Positron connects to ([Positron and Jupyter](positron_jupyter.qmd#node)). |
+| `sbatch --dependency=afterok:<jobid> next.sbatch` | Start a job only when another finished without error; chains of these are how the lab's pipelines run. |
+| `sbatch --array=1-6 per_sample.sbatch` | The same script six times, each with its own `SLURM_ARRAY_TASK_ID`; one task per sample. |
+| `sbatch --wrap="md5sum -c md5.txt"` | A one-line job with no script file ([run_tool.sh](run_tool.qmd) does this with the lab's defaults). |
+
+## Partitions {#partitions}
+
+| Partition | Max time | Nodes | Use it for |
+|---|---|---|---|
+| `compute` | 1 day | standard (up to ~500 GB RAM) | Most jobs. |
+| `computelong` | 14 days | standard | Very deep alignments, huge index builds, long simulations. |
+| `memory` | 1 day | up to 4 TB RAM | The few jobs that need it (a 200 000-cell R object, a joint genotyping run). Scarce: use only when needed. |
+| `gpu`, `gpulong` | 1 / 14 days | A100 GPUs | Deep-learning tools (scVI, CellBender, AlphaFold). Add `--gres=gpu:1`. |
+| `interactive` | 12 hours | standard | `srun --pty bash` and `salloc` sessions for exploring results. |
+| `preempt` | until pre-empted | spare nodes | Cheap reruns of checkpointed jobs you do not mind restarting. |
+
+Limits change; `sinfo -s` shows the current list. The lab's pipelines set
+a default partition in their config and a per-step override.
+
+## Right-sizing a request {#sizing}
+
+The central skill. Request a bit more than you expect, check `seff`
+afterwards, and tighten next time:
+
+```
+$ seff 1234567
+Job ID: 1234567
+State: COMPLETED (exit code 0)
+Cores: 8
+CPU Utilized: 03:12:40
+CPU Efficiency: 41.2% of 07:47:20 core-walltime
+Job Wall-clock time: 00:58:25
+Memory Utilized: 23.1 GB
+Memory Efficiency: 36.1% of 64.0 GB
+```
+
+This job used 23 GB of the 64 requested and 8 cores at 41 %: next time ask
+for 32 GB, and either 4 cores or a tool that uses all 8. Small requests
+start sooner (the scheduler back-fills them into gaps) and leave more for
+the lab. Memory is the one to get right: a job killed for memory wastes
+everything it did; a job with twice the memory it needs only waits a
+little longer. Time limits are generous by default; a job that hits
+`TIMEOUT` with checkpoints resumes, one without starts over.
+
+## Why is my job waiting? {#waiting}
+
+`squeue -u $USER` shows a reason in brackets:
+
+| Reason | Meaning |
+|---|---|
+| `(Priority)` / `(Resources)` | Normal queueing; your turn will come. Smaller requests start sooner. |
+| `(Dependency)` | Waiting for an earlier job in a chain; normal. |
+| `(DependencyNeverSatisfied)` | An earlier job failed; cancel this one and fix the failure. |
+| `(QOSMaxJobsPerUserLimit)`, `(AssocGrpCPURunMinutesLimit)` and similar | You've hit a per-user or per-group limit; wait, or cancel jobs you no longer need. |
+| `(ReqNodeNotAvail)` | The nodes that fit are down or reserved; check `sinfo`. |
+| `(PartitionTimeLimit)` | You asked for more time than the partition allows; resubmit with less or on `computelong`. |
+
+## Logs: where to look when something fails {#logs}
+
+| Where | What it tells you |
+|---|---|
+| The `--output` and `--error` files (`logs/<name>_<jobid>.out` / `.err`) | What the job printed; errors are usually in the last lines of `.err`. Array jobs add `_<task>`. |
+| `seff <jobid>` | Whether the job hit its memory or time limit. |
+| `sacct -j <jobid> --format=JobID,State,ExitCode,MaxRSS,Elapsed` | The state and exit code of each step and array task. |
+| The program's own log (`_log` folder, `Log.out`, `*.log`) | What the tool itself recorded, often more specific than the SLURM log. |
+
+## Debugging a failed job {#debug}
+
+Work through these in order. Most failures are found by step 3.
+
+**1. Find the job that actually failed.** In a chain, one failure cancels
+everything downstream, so most cancelled jobs are innocent. List today's
+jobs and look for the first state that isn't `COMPLETED`:
+
+```bash
+sacct -u $USER -S today --format=JobID%20,JobName%18,State,ExitCode,Elapsed,MaxRSS
+```
+
+Array jobs show one line per task as `<jobid>_<task>`; one bad sample
+fails only its own task, but `afterok` still blocks everything that waits
+on the array.
+
+**2. Read the state.**
+
+| State | What happened | Fix |
+|---|---|---|
+| `OUT_OF_MEMORY` | Used more than `--mem`. | Raise `--mem` (or move to the `memory` partition). R sometimes reports it as "cannot allocate vector of size …" instead. |
+| `TIMEOUT` | Hit `--time`. | Raise `--time`, or `computelong`. A checkpointed job resumes where it stopped. |
+| `FAILED` (non-zero `ExitCode`) | The program itself errored. | Read the `.err` log (step 3). |
+| `CANCELLED` | You, or a failed dependency, cancelled it. | Fix the upstream job, then resubmit from there. |
+| `PENDING (DependencyNeverSatisfied)` | An upstream job failed; this one will never start. | `scancel` it and resubmit after the fix. |
+| `NODE_FAIL` | Hardware problem. | Resubmit; it's not your fault. |
+
+**3. Read the end of the error log.** The real error is usually in the
+last lines, not the first:
+
+```bash
+ls -t logs/ | head                   # newest logs first
+
+tail -40 logs/<name>_<jobid>.err
+```
+
+**4. Check the resources it really used.** `seff <jobid>` reports memory
+and CPU efficiency. A job that used 95 % of its memory before failing ran
+out, even if the error message doesn't say so.
+
+**5. Don't trust partial output.** A job killed for memory or time can
+leave a file that looks complete. If a later step fails with a confusing
+error (a corrupt object, an empty file), check the upstream job's state
+first, then delete its output and rerun it.
+
+**6. Reproduce small.** For an error you can't read, rerun on a subset,
+or open an interactive session ([Positron and Jupyter](positron_jupyter.qmd#srun)),
+load the last good input and run the failing lines one by one.
+
+**7. `command not found` or `No module named`.** The job did not load
+what the shell had: add the `module load` and `conda activate` lines to
+the script ([Environments](environments.qmd#scripts)).
+
+Still stuck? [Getting help](../reference/help.qmd) says what to include
+when you ask; a ticket that names the job id, the partition, the command
+and the full error gets answered in one round.
+
+## Chains and arrays {#chains}
+
+The lab's pipelines submit a dozen jobs in one go, each waiting on the
+previous (`--dependency=afterok`), with per-sample steps as arrays. Two
+things to know when you write your own:
+
+```bash
+jid1=$(sbatch --parsable index.sbatch)
+
+jid2=$(sbatch --parsable --dependency=afterok:${jid1} --array=1-6 align.sbatch)
+
+sbatch --dependency=afterok:${jid2} summarise.sbatch
+```
+
+- `--parsable` makes `sbatch` print only the job id, so it can be captured.
+- Inside an array task, pick the sample from a list with the task id: `sample=$(sed -n "${SLURM_ARRAY_TASK_ID}p" samples.txt)`.
+- `afterok` means "only if it succeeded"; `afterany` runs regardless, which is rarely what you want.
+
+## Go deeper
+
+- Workshop: [Chapter 9]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) (§9.7–9.10 how a scheduler shares the cluster, §9.14 right-sizing, §9.15 stuck jobs) and [Tutorial 09]({{< var workshop >}}/Exercise_Folder/Tutorial_09_SLURM_Basics.html).
+- [SLURM documentation](https://slurm.schedmd.com/documentation.html) and the two-page [command summary](https://slurm.schedmd.com/pdfs/summary.pdf); RACS: [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/).
+- Glossary: [SLURM](../reference/glossary.qmd#s), [Partition](../reference/glossary.qmd#p), [Job array](../reference/glossary.qmd#j), [Backfill](../reference/glossary.qmd#b), [Walltime](../reference/glossary.qmd#w).

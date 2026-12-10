@@ -1,0 +1,33 @@
+# .github/workflows/checks.yml - preflight and a render check on every push and pull request
+#
+# In plain words: GitHub runs the same checks tools/preflight.sh runs on a
+# laptop, renders the site to a scratch folder and checks every internal
+# link, so a broken page or a dead link cannot land on main unnoticed. The
+# site itself is still rendered and pushed from a laptop (docs/).
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: shellcheck
+        run: sudo apt-get install -y shellcheck
+      - name: preflight (syntax, glossary, code blocks, versions)
+        run: bash tools/preflight.sh
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: render the site to a scratch folder
+        run: quarto render --output-dir _site_check 2>&1 | tee render.log
+      - name: no render warnings
+        run: '! grep -iE "WARN|ERROR" render.log'
+      - name: internal links resolve
+        run: python3 tools/check_links.py _site_check
+      - name: anchors list
+        run: python3 tools/anchors.py _site_check

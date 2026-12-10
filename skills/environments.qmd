@@ -1,0 +1,202 @@
+---
+title: "Environments and containers"
+subtitle: "Why software lives in environments, how to build one from a recipe, the lab's shared environments, and when a container is the right tool"
+---
+
+A Talapas module gives you R, but not R *plus* the fifty packages an
+analysis needs at versions that work together. An **environment** is a
+folder you own holding one interpreter and an exact set of packages.
+Build it from the same recipe and you get the same stack, which is what
+makes a run reproducible. **The recipe is the artifact**: keep it in
+Git, and change the recipe rather than installing things by hand.
+
+The lab uses conda (with the mamba solver) for environments and
+Apptainer for containers. Both analysis sites ship their recipes and a
+build script; this page is the general skill. Workshop background:
+[Chapter 11, environments]({{< var workshop >}}/Resources_Folder/Chapter_11_Environments.html).
+
+## Conda in three commands {#conda}
+
+```bash
+module load miniconda3/20260319                   # the RACS module; never install conda yourself
+
+conda config --set channel_priority strict        # first time only; stops channel mixing
+
+conda config --add envs_dirs /projects/nereus/shared/envs   # first time only; see the lab's shared environments
+```
+
+Then, for any environment:
+
+```bash
+conda env create --solver=libmamba -f environment.yml      # build from a recipe (15 to 25 min for a big R stack; use tmux)
+
+conda activate <name>                                      # use it in this shell
+
+conda env list                                             # what exists and where
+
+conda deactivate
+```
+
+Never `conda install` into the `base` environment, and never install
+packages by hand into a lab environment: edit the recipe and update
+(`conda env update -f environment.yml --prune`), so the next person can
+rebuild what you have.
+
+## A recipe {#recipe}
+
+```yaml
+name: popgen-2026
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.4
+  - r-tidyverse
+  - bioconductor-deseq2
+  - samtools=1.21
+  - bcftools
+  - python=3.12
+  - pip
+  - pip:
+      - some-package==1.2
+```
+
+- **Pin what matters.** The interpreter (`r-base=4.4`, `python=3.12`) and the tools whose version changes the numbers; leave helper packages loose so the solver can find a set.
+- **Date the name** (`popgen-2026`). Next season, build a new one and leave the old one for old runs.
+- **conda-forge first, then bioconda**; `channel_priority strict` keeps them from mixing.
+- Packages that exist only on GitHub are installed after the build with `remotes::install_github()` or `pip install git+https://…`; put the commands in a comment at the top of the recipe.
+
+## Where to keep them {#where}
+
+| Location | Environments? |
+|---|---|
+| `/home/<duckid>` (`~/.conda/envs`) | Default. Fine for a few; a big R stack is 8 to 10 GB and the home quota is 250 GB. |
+| `/projects/nereus/shared/envs` | **The lab's shared environments** (next section). Build once, everyone activates by name. Counts against the lab's quota. |
+| `/scratch/…` | **Never**: the 90-day purge silently deletes pieces of the environment. |
+
+Move the package cache off `/home` too: `export CONDA_PKGS_DIRS=/projects/nereus/$USER/conda_pkgs`
+in `~/.bash_profile`, or one cache for the whole lab at
+`/projects/nereus/shared/conda_pkgs`.
+
+## The lab's shared environments {#shared}
+
+Each analysis site's environments are built once by whoever maintains
+that pipeline, under `/projects/nereus/shared/envs`, and used by
+everyone. Version pins in the recipes mean everyone gets the same
+numbers, and a new member needs no hour-long build:
+
+```bash
+conda config --add envs_dirs /projects/nereus/shared/envs   # once; now `conda activate <name>` finds them
+
+conda env list                                              # the shared set, with their paths
+```
+
+Maintainers build them with the site's build script
+(`bash envs/build_envs.sh all --shared` in either analysis repository;
+[the copy here](../tools/build_envs.sh)), which sets `umask 002` and
+the setgid bit so the group can update them. A module tree is the
+other half: `module use /projects/nereus/shared/modulefiles` and a small
+Lmod file per environment that sets `PATH`, so that
+`module load scrnaseq-wf-r` works without conda at all. RACS sets up a
+lab Lmod tree on request (a ticket; [Getting help](../reference/help.qmd)).
+
+Users who need their own variant build it under `~/.conda/envs` from the
+same recipe and point their config at it.
+
+## How scripts use them {#scripts}
+
+A batch job starts on a fresh machine with nothing loaded, so every
+script rebuilds its environment from scratch:
+
+```bash
+module purge
+
+module load miniconda3/20260319
+
+eval "$(conda shell.bash hook)"          # makes `conda activate` work inside a script
+
+conda activate popgen-2026
+
+export R_LIBS_USER=""                    # stop a personal ~/R library shadowing the env
+```
+
+Forgetting the `eval` line is the most common reason `conda activate`
+fails in a job ("run conda init").
+
+## Check you're using the env you think {#check}
+
+```bash
+which R                     # should be inside .../envs/<name>/bin/
+
+Rscript -e '.libPaths()'    # should list ONLY the env's library
+
+python -c 'import sys; print(sys.executable)'
+```
+
+Half of "the environment is broken" problems are a different R or Python
+running than expected. These lines settle it.
+
+## Freezing: lock files {#lockfiles}
+
+A recipe says what you asked for; a **lock file** says exactly what you
+got, every package and build string, so the same environment can be
+rebuilt next year:
+
+```bash
+conda list --explicit > environment.lock.txt       # after a successful build
+
+conda create -n popgen-2026-rebuilt --file environment.lock.txt   # exact rebuild, no solving
+```
+
+Commit the lock file next to the recipe with every version of a project.
+Every run of the lab's pipelines writes one into its provenance folder
+([Reproducibility](../learn/reproducibility.qmd)).
+
+## Containers: Apptainer {#containers}
+
+Conda environments drift: a rebuild next year resolves to different
+versions, and system libraries outside conda change too. A **container
+image** freezes the whole environment, operating system included, in one
+file that runs identically on Talapas, a laptop, or a reviewer's cluster
+[@kurtzer2017singularity]. Docker is the format most tools publish in;
+Apptainer runs those images on a shared cluster without root.
+
+```bash
+module load apptainer
+
+apptainer pull samtools.sif docker://quay.io/biocontainers/samtools:1.21--h50ea8bc_0   # once
+
+apptainer exec --bind /projects/nereus samtools.sif samtools view -c data/sample1.bam
+```
+
+- `--bind` makes a Talapas folder visible inside the container; `/home` is bound by default, `/projects` and `/scratch` are not.
+- `exec` runs one command; `shell` opens a shell inside; `run` runs the image's default.
+- Building your own image needs `--fakeroot` (ask RACS to enable it for your account) or a machine where you have root (a laptop with Apptainer, or Docker then `apptainer build x.sif docker-daemon://x:latest`). The analysis repositories hold one definition file per environment and a build script.
+- An image is 2 to 4 GB; keep them under `/projects/nereus/shared/containers` with a `CHECKSUMS` file, so a run's provenance can name the exact image.
+
+**When to use which.** Conda for daily work and development; a lock file
+with every version; a container for what you upload with the paper
+(Zenodo takes a `.sif`) and for tools with system dependencies conda
+cannot provide. The lab's pipelines run either way: by default every job
+activates a conda environment, and a config line switches a job to its
+container.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `conda: command not found` | `module load miniconda3/20260319` in this shell. |
+| `conda activate` fails in a batch job ("run conda init") | Add `eval "$(conda shell.bash hook)"` after the module load. |
+| Solver conflict during create | Read the *first* conflicting pair; loosen or update that pin. Don't just delete the `r-base` pin. |
+| `Disk quota exceeded` while building | `conda clean --all`; move envs and the package cache to project space. |
+| R loads the wrong package version | A personal `~/R` library is shadowing the env: `export R_LIBS_USER=""`. |
+| `install_github()` fails with a missing header | Install the matching system library from conda-forge into the env, then retry. |
+| A build that takes an hour dies when the laptop sleeps | Run it in `tmux` ([command line](command_line.qmd#tmux)) or as a job ([run_tool.sh](run_tool.qmd)). |
+| `apptainer exec` cannot see my data | `--bind /projects/nereus` (and `/scratch` if needed). |
+
+## Go deeper
+
+- The lab's longer notes, `notes/Talapas_conda_environments.qmd` in the [workshop repository](https://github.com/wcresko/scRNAseq_tutorial) (sharing envs, Open OnDemand Jupyter, Lmod + conda hybrids).
+- Workshop [Chapter 11]({{< var workshop >}}/Resources_Folder/Chapter_11_Environments.html) and [Tutorial 11]({{< var workshop >}}/Exercise_Folder/Tutorial_11_Environments.html); [Bioconda](https://bioconda.github.io/) [@gruning2018bioconda]; [Apptainer documentation](https://apptainer.org/docs/user/latest/).
+- The analysis sites' recipes and build scripts: [single-cell]({{< var sc >}}/learn/environments.html), [bulk]({{< var bulk >}}/learn/environments.html).
+- Glossary: [conda / mamba](../reference/glossary.qmd#c), [Container](../reference/glossary.qmd#c), [Lockfile](../reference/glossary.qmd#l), [Module (Lmod)](../reference/glossary.qmd#m).

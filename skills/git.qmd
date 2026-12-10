@@ -1,0 +1,161 @@
+---
+title: "Git and GitHub"
+subtitle: "The handful of commands, the lab's conventions, and how a change gets into a shared repository"
+---
+
+You need only a handful of Git commands to work in the lab. This page
+covers those and the lab's conventions. For a full introduction see the
+workshop's [Appendix D, Git and GitHub]({{< var workshop >}}/Resources_Folder/Appendix_D_Git_GitHub.html)
+or the free [Pro Git book](https://git-scm.com/book) [@chacon2014progit].
+
+![The everyday Git cycle: edit, stage, commit, push. *Diagram from the lab's scRNA-seq workshop.*](../images/appendix_E_S03_git_workflow.svg){fig-alt="Working directory to staging area to local repository to GitHub" width="100%"}
+
+## Setup, once {#setup}
+
+```bash
+git config --global user.name "Your Name"
+
+git config --global user.email "you@uoregon.edu"
+
+git config --global init.defaultBranch main
+```
+
+On Talapas, GitHub needs either an SSH key registered in your GitHub
+account (*Settings, SSH and GPG keys*; the same `~/.ssh/id_ed25519.pub`
+you made for Talapas works) or a personal access token for HTTPS. SSH is
+simpler: clone with `git@github.com:wcresko/<repo>.git` URLs.
+
+## The lab's conventions {#conventions}
+
+1. **One clone per project.** Each analysis gets its own copy of the
+   pipeline at `<project>/workflow`, cloned from GitHub. Projects never
+   share a working folder, so editing one project's config can't change
+   another's.
+2. **`main` is the version everyone trusts.** Don't commit project-specific
+   settings (your config, your sample sheet) to a shared pipeline's `main`.
+   They stay in your project's clone, or in the project's own repository.
+3. **Record the commit you ran.** The methods section needs it:
+   ```bash
+   git log -1 --format='%h %ad' --date=short
+   ```
+   The lab's pipelines write it into every run's provenance folder.
+4. **Change shared code on a branch**, test it, then open a pull request
+   so someone else looks before it reaches `main`.
+5. **Never commit data or results.** FASTQs, alignments, saved objects and
+   logs are far too big and belong on Talapas and in a public archive.
+   A `.gitignore` in every lab repository excludes them; check
+   `git status` before every commit.
+6. **Commit messages say why.** "Make doublet rate configurable" tells the
+   next person something; "fix" does not.
+
+## Starting a project from a lab repository {#clone}
+
+```bash
+cd /projects/nereus/${USER}
+
+mkdir -p pipefish_embryo_2026_cmh && cd pipefish_embryo_2026_cmh
+
+git clone git@github.com:wcresko/scrnaseq_pipeline.git workflow
+
+cd workflow
+
+git log -1 --oneline        # note this commit
+```
+
+The analysis sites have a `new_project.sh` that does this and lays out
+the rest of the folder ([Data management](../learn/data_management.qmd#layout)).
+
+## Getting fixes into a project that already exists {#pull}
+
+If `main` gained a fix after you cloned:
+
+```bash
+git stash           # set aside your config edits
+
+git pull            # bring in the fix
+
+git stash pop       # put your config edits back
+```
+
+If `git stash pop` reports a conflict, open the file, keep your values,
+delete the `<<<<<<<`, `=======` and `>>>>>>>` lines, and run
+`git stash drop`.
+
+## Changing shared code: branch, commit, pull request {#pr}
+
+![A feature branch splits from main, collects commits, and is merged back. *Diagram from the lab's scRNA-seq workshop.*](../images/appendix_E_S12_git_branching.svg){fig-alt="Git branching and merging diagram" width="100%"}
+
+```bash
+git switch -c fix-doublet-threshold      # new branch
+
+# edit, test
+git add scripts/04_doublets.R
+
+git commit -m "Make doublet rate configurable"
+
+git push -u origin fix-doublet-threshold
+```
+
+Open the pull request on GitHub, and say in it what you tested. If you
+changed a setting or an output, update the matching documentation page
+in the same pull request. Each lab repository's `CONTRIBUTING.md` says
+what its checks require (a preflight script, a changelog entry, a version
+bump for anything that changes numbers).
+
+## Your own project repository {#own}
+
+Scripts, notebooks, the config, the decision log and the annotation
+tables of a project live in a repository of their own under the lab's
+GitHub organisation, private until the paper is out:
+
+```bash
+cd /projects/nereus/${USER}/pipefish_embryo_2026_cmh
+
+git init
+
+cat > .gitignore <<'EOF2'
+raw/
+counts/
+analysis/data/
+*.bam
+*.rds
+*.h5ad
+logs/*.out
+logs/*.err
+EOF2
+
+git add -A && git commit -m "Project layout, config and sample sheet"
+```
+
+Then create the empty repository on GitHub and `git remote add origin …; git push -u origin main`.
+Commit small and often; push at the end of every working day
+([Lab rules](../learn/lab_rules.qmd)).
+
+## Commands you'll use {#commands}
+
+| Command | What it does |
+|---|---|
+| `git status` | What changed, and what is staged. Run it constantly. |
+| `git diff` | The exact edits you haven't staged yet. |
+| `git log --oneline -5` | The last five commits. |
+| `git add <file>` | Stage a file for the next commit. Add files by name, not `git add .`. |
+| `git commit -m "…"` | Save a snapshot with a message. |
+| `git pull` / `git push` | Bring in, or send out, commits from GitHub. |
+| `git switch <branch>` | Move to another branch (`-c` creates it). |
+| `git restore <file>` | Throw away your unstaged edits to a file. |
+| `git tag -a v1.0.0 -m "v1.0.0"` then `git push --tags` | Mark a release. |
+| `git stash` / `git stash pop` | Set edits aside and bring them back. |
+
+## Common mistakes
+
+- **Committed a big file.** `git rm --cached <file>`, add it to `.gitignore`, commit. If it was pushed, it is in the history for good; ask before rewriting a shared branch.
+- **Working on `main` by accident.** `git switch -c my-branch` moves your uncommitted work to a new branch.
+- **"Your branch and origin/main have diverged."** `git pull --rebase` for your own small commits; ask if the conflict is in code you did not write.
+- **Detached HEAD.** You checked out a commit or tag; `git switch main` to come back.
+- **A repository inside Dropbox.** Don't ([Moving files](transfer.qmd#dropbox)).
+
+## Go deeper
+
+- [Pro Git](https://git-scm.com/book) [@chacon2014progit], chapters 2 and 3; the [GitHub Git cheat sheet](https://education.github.com/git-cheat-sheet-education.pdf).
+- Workshop: [Appendix D]({{< var workshop >}}/Resources_Folder/Appendix_D_Git_GitHub.html).
+- Glossary: [Repository](../reference/glossary.qmd#r), [Commit](../reference/glossary.qmd#c), [Branch](../reference/glossary.qmd#b), [Pull request](../reference/glossary.qmd#p).

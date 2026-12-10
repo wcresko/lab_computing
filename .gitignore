@@ -1,0 +1,10 @@
+.DS_Store
+.quarto/
+/.quarto/
+_site/
+*_files/
+__pycache__/
+*.pyc
+.Rhistory
+
+**/*.quarto_ipynb

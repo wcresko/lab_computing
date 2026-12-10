@@ -1,0 +1,68 @@
+---
+title: "GC3F: sequencing at UO and the lab's data rule"
+subtitle: "Platforms, hand-off, the e-mail that says the data are ready, and the two copies every delivery gets"
+---
+
+The Genomics and Cell Characterization Core Facility (GC3F) is the
+University of Oregon's sequencing core. Every raw dataset the lab
+processes starts as a GC3F delivery, and every delivery is handled the
+same way. This page is that procedure. Contact: `genomics@uoregon.edu`.
+
+::: callout-warning
+## The lab's data rule (read this even if you read nothing else)
+
+- **Every raw delivery is downloaded twice:** by you, and by the lab manager, Mark Currey, who stores it in duplicate in UO long-term storage.
+- **Mark needs your sample metadata before he archives**, above all the **barcode-to-sample mapping**: which index (or library name in the GC3F run) is which of your samples. Send him the sample sheet as soon as the "data are ready" e-mail arrives.
+- **A `delivery_record.txt` sits in every delivery folder** saying who downloaded it, that Mark has his copy, and which file is the barcode map. The analysis pipelines' stage check refuses to pass without it.
+- Nothing on Talapas is backed up. Your copy on Talapas is a working copy; Mark's is the record.
+:::
+
+## What GC3F offers {#platforms}
+
+| Platform | What it is | Notes |
+|---|---|---|
+| **Illumina sequencing** | NovaSeq X for production runs (one lane serves many libraries), NextSeq for shallow test runs | The lab's bulk RNA-seq, bulk ATAC-seq, RAD-seq and whole-genome libraries; GC3F prepares many library types (poly-A, ribo-depletion, DNA). |
+| **10x Chromium X** | Droplet single-cell and single-nucleus: 3' gene expression, scATAC, Multiome | Viable cells or nuclei, up to ~20 000 per sample, handed over at a scheduled time; GC3F runs the chip. |
+| **Parse Evercode** | Split-pool barcoding on fixed cells; no chip, samples can be fixed on collection day | Many samples, field collections, time courses. |
+| **ddSEQ**, **Flex** | Bio-Rad droplets (≤ ~7 000 cells); 10x probe-based fixed RNA (human, mouse, rat only) | Rarely the right choice for the lab's species. |
+| **Long reads** | PacBio and Nanopore | Genome assembly, Iso-Seq annotation. |
+| **Cell characterization** | Flow cytometry, cell sorting, imaging | The "CC" in GC3F. |
+
+Library prep for ATAC-seq is done in the lab (Omni-ATAC); GC3F sequences
+the finished libraries. GC3F's current list and prices:
+<https://gc3f.uoregon.edu>. What each platform means for an analysis,
+and how deep to sequence, is on the analysis sites
+([single-cell]({{< var sc >}}/learn/design.html), [bulk]({{< var bulk >}}/learn/design.html)).
+
+## Planning a run {#planning}
+
+1. **Decide the design first**: replicates are samples, not cells or reads; three per condition for anything that will be published.
+2. **Estimate depth** from the analysis site's depth table, then book sequencing with GC3F.
+3. **Schedule the hand-off.** Chromium runs need viable cells or nuclei on the day; GC3F schedules the chip. For libraries made in the lab, GC3F quantifies and pools.
+4. **Record everything in the sample sheet** at hand-off: which tube is which sample, counts, and later the index names GC3F assigns.
+
+## From "your data are ready" to the first analysis step {#delivery}
+
+1. **GC3F e-mails** that the run is done and the files can be downloaded from their site. The e-mail names the run and the libraries.
+2. **You download** to Talapas: `/projects/nereus/<you>/raw/<GC3F_run_id>/` (keep the delivery folder intact, including any `md5` files). Large runs: [Globus](../skills/transfer.qmd#globus) rather than `scp`.
+3. **Mark downloads his copy** for long-term storage. Tell him the run is ready if GC3F did not copy him, and send the sample metadata he asks for, with the barcode-to-sample map as the first item.
+4. **Fill `delivery_record.txt`** in the delivery folder (template: <a href="../config/delivery_record_template.txt" download>`delivery_record_template.txt`</a>): GC3F job id, e-mail date, who downloaded it, Mark's confirmation and where he put it, the barcode map file, the date the metadata went to Mark.
+5. **Verify the checksums** as a job: `tools/run_tool.sh md5sum -c md5sum.txt` ([run_tool.sh](../skills/run_tool.qmd)). The analysis pipelines' stage check does this and fills the record's `md5_verified` line for you.
+6. **Register the project** (the analysis sites' run registry, or the lab's project list) so the next person can find it.
+
+GC3F keeps deliveries on its server for a limited time; do not treat it
+as storage. After the paper is published the raw data also go to a
+public archive (SRA/GEO), which is the public copy
+([Data management](data_management.qmd#lifecycle)).
+
+## Sample naming that survives the core {#naming}
+
+GC3F names libraries from what you write on the submission form. Use the
+lab's sample naming on the form itself (`Dlum_ctrl_1`), and expect the
+file prefix to come back with dashes (`Dlum-ctrl-1`). Keep both in the
+sample sheet.
+
+## Go deeper
+
+- [Data management](data_management.qmd#lifecycle); [Talapas storage](../skills/talapas.qmd#storage); [Moving files](../skills/transfer.qmd).
+- The analysis sites' sample-sheet standard: [single-cell]({{< var sc >}}/learn/sample_sheet.html), [bulk]({{< var bulk >}}/learn/sample_sheet.html).

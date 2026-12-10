@@ -1,0 +1,90 @@
+---
+title: "Cresko Lab computing handbook"
+subtitle: "The computing every analysis in the lab rests on: the command line, Talapas and SLURM, environments, Positron, Git, and keeping data in order"
+toc: false
+---
+
+This site is the Cresko Laboratory's handbook for the computing that comes
+*before* any particular analysis: logging in to the University of Oregon's
+Talapas2 cluster, moving files, running jobs through SLURM, building
+software environments, working in Positron, keeping code in Git, and
+managing data from the sequencing core to the archive. Every page here
+applies whether you are running the lab's single-cell pipeline, the bulk
+pipeline, a population-genomics job or a script of your own.
+
+The analyses themselves live on two sister sites, rendered from one
+repository, which link back here wherever a step needs one of these skills:
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note}
+## Single-cell analysis
+
+scRNA-seq and scATAC-seq on Talapas: Cell Ranger, QC, integration and
+clustering, annotation, pseudobulk DE, trajectories, velocity, motifs,
+and the joins between RNA and ATAC.
+
+[{{< var sc >}}]({{< var sc >}}/)
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note}
+## Bulk analysis
+
+Bulk RNA-seq and bulk ATAC-seq: fastp, salmon or STAR, bowtie2, peaks,
+the shared differential expression engine, enrichment, deconvolution.
+
+[{{< var bulk >}}]({{< var bulk >}}/)
+:::
+:::
+
+:::
+
+## Where to start
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+**New to the lab, or to clusters?** Follow [Your first two weeks](skills/first_two_weeks.qmd)
+in order. It takes you from a terminal on your own computer to a job
+running on Talapas, with Positron connected and your data where it belongs.
+
+[Start here](skills/first_two_weeks.qmd){.btn .btn-primary}
+:::
+
+::: {.g-col-12 .g-col-md-6}
+**Here for one thing?** The **Skills** menu is one page per skill:
+[the command line](skills/command_line.qmd), [moving files](skills/transfer.qmd),
+[Talapas](skills/talapas.qmd), [SLURM](skills/slurm.qmd),
+[environments and containers](skills/environments.qmd),
+[Positron and Jupyter](skills/positron_jupyter.qmd), [Git](skills/git.qmd),
+and [running one-off commands as jobs](skills/run_tool.qmd).
+:::
+
+:::
+
+## The three menus
+
+| Menu | What is in it | Read it when |
+|---|---|---|
+| **Skills** | How to do each thing: a page per skill, with the commands, the lab's conventions and what goes wrong | you need to do it |
+| **Learn** | Why: [why a cluster](learn/why_cluster.qmd), [data management](learn/data_management.qmd), [the sequencing core and the data rule](learn/gc3f.qmd), [lab rules](learn/lab_rules.qmd), [reproducibility](learn/reproducibility.qmd), [offboarding](learn/offboarding.qmd) | before the first real project, and before leaving |
+| **Reference** | Lookup: [cheat sheets](reference/cheatsheets.qmd), the [computing glossary](reference/glossary.qmd), [file formats](reference/file_formats.qmd), [getting help](reference/help.qmd), the [changelog](reference/changelog.qmd) | while you work |
+
+::: {.callout-tip}
+## The five habits this site teaches
+
+- Nothing heavy runs on a login node; everything heavy is a SLURM job, even a one-off command ([run_tool.sh](skills/run_tool.qmd)).
+- Software lives in environments built from recipes kept in Git, never installed by hand ([Environments](skills/environments.qmd)).
+- Every project has its own folder, its own config and its own repository; data and results are never committed ([Git](skills/git.qmd), [Data management](learn/data_management.qmd)).
+- Nothing on Talapas is backed up: raw data has a second copy with the lab manager, finished results go to the archive ([GC3F](learn/gc3f.qmd), [Data management](learn/data_management.qmd#lifecycle)).
+- What was run, with which version and which settings, is written down where the next person will find it ([Reproducibility](learn/reproducibility.qmd)).
+:::
+
+------------------------------------------------------------------------
+
+*Questions or improvements: open an issue on
+[GitHub](https://github.com/wcresko/lab_computing), or find us at the
+[Cresko Lab](https://creskolab.uoregon.edu).*

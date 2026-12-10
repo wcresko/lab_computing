@@ -1,0 +1,13 @@
+---
+title: "Computing glossary"
+subtitle: "The computing terms used across the lab's sites: hardware, the shell, the cluster, environments, Git, file formats"
+---
+
+Adapted from the [lab scRNA-seq workshop glossary]({{< var workshop >}}/Resources_Folder/Glossary.html).
+The analysis terms (cells, counts, clustering, peaks, differential
+expression) are in the analysis sites' glossaries:
+[single-cell]({{< var sc >}}/learn/glossary.html), [bulk]({{< var bulk >}}/learn/glossary.html).
+This page is generated from `config/glossary.tsv` by `tools/glossary_build.py`;
+edit the TSV, not the page.
+
+{{< include _glossary.md >}}

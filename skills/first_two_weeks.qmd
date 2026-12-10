@@ -1,0 +1,74 @@
+---
+title: "Your first two weeks"
+subtitle: "A path through this site for a new lab member, in order, from a terminal to a job on Talapas"
+---
+
+Follow this in order. Each item is a page here or a short task, most an
+hour or less. By the end you will have a working Talapas account, Positron
+connected to it, an environment built from a recipe, one job run through
+SLURM, and your project folder laid out the way the lab expects. The
+analysis-specific onboarding (a first run of a pipeline on test data) is
+on the analysis site you will use: [single-cell]({{< var sc >}}/learn/first_run.html)
+or [bulk]({{< var bulk >}}/learn/first_run.html).
+
+## Week 1: the terminal, the cluster, your editor
+
+1. **Accounts.** A Talapas account under the lab's `nereus` PIRG, access
+   to the lab's GitHub organisation, the lab Slack.
+   [Getting started on Talapas](talapas.qmd#account).
+2. **The command line, on your own computer first.** [The command line](command_line.qmd):
+   files and folders, paths, a handful of commands, pipes and wildcards.
+   Work through it with a terminal open; an hour is enough for the basics.
+3. **Log in to Talapas** with `ssh`, look around, and set up an SSH key
+   so you stop typing your password. [Talapas](talapas.qmd#login).
+4. **Connect Positron to Talapas** so you edit files on the cluster from
+   your own computer: [Positron and Jupyter](positron_jupyter.qmd#connect).
+   Done once, about twenty minutes.
+5. **Move a file in each direction** with `scp`, then with `rsync`, and
+   see where Globus starts to matter. [Moving files](transfer.qmd).
+6. **Run your first job.** [SLURM](slurm.qmd): write a five-line batch
+   script, submit it, watch it in `squeue`, read its log, run `seff` on
+   it. Then [why a cluster](../learn/why_cluster.qmd) for what just happened.
+
+## Week 2: environments, Git, your project
+
+7. **Build an environment from a recipe** and check you are using it.
+   [Environments and containers](environments.qmd). Building the lab's
+   R environment takes most of an hour of waiting; start it, then read on.
+8. **Git.** [Git and GitHub](git.qmd): clone, branch, commit, push, pull
+   request. Make one small documentation pull request to this site.
+9. **Lay out your project folder** the lab way, with raw data, a
+   workflow checkout, outputs and provenance in their places.
+   [Data management](../learn/data_management.qmd#layout). Read the
+   [lab's data rule](../learn/gc3f.qmd) before any data arrives.
+10. **Read the [lab rules](../learn/lab_rules.qmd)** and
+    [Reproducibility](../learn/reproducibility.qmd); they explain why the
+    folder layout, the config files and the provenance folders look as
+    they do.
+11. **Go to the analysis site you need.** [Single-cell]({{< var sc >}}/)
+    or [bulk]({{< var bulk >}}/): each opens with a short "your first run"
+    page that assumes everything above.
+
+## Paths by role {#roles}
+
+Not everyone needs the whole two weeks.
+
+- **Rotation student (three weeks, one question).** Items 1 to 4, then
+  [Positron and Jupyter](positron_jupyter.qmd) on an existing run that
+  someone else made. Skip the environment build: use the lab's shared
+  environments ([Environments](environments.qmd#shared)).
+- **Graduate student or postdoc who will run analyses.** Everything
+  above, then the analysis site's first run and its lab rules.
+- **Collaborator reading our results.** You need none of this; the
+  analysis sites' "reading the figures" pages and the run reports are
+  self-contained.
+- **Someone who already runs clusters elsewhere.** [Talapas](talapas.qmd)
+  for the names, partitions and storage; [Environments](environments.qmd#shared)
+  for the lab's shared environments; [Lab rules](../learn/lab_rules.qmd);
+  [Data management](../learn/data_management.qmd). An afternoon.
+
+## Then
+
+- The [cheat sheets](../reference/cheatsheets.qmd) are what you keep open while working.
+- [Getting help](../reference/help.qmd) says who to ask and what to include.
+- When a job fails: [SLURM: debugging a failed job](slurm.qmd#debug).

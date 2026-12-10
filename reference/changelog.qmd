@@ -1,0 +1,11 @@
+---
+title: "Changelog and versions"
+subtitle: "Current version {{< var version >}}"
+---
+
+The handbook's version lives in `VERSION` at the repository root and in
+`_variables.yml`; both move together with a `CHANGELOG.md` entry. The
+analysis sites have their own versions and changelogs
+([single-cell]({{< var sc >}}/learn/changelog.html), [bulk]({{< var bulk >}}/learn/changelog.html)).
+
+{{< include ../CHANGELOG.md >}}

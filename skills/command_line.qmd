@@ -1,0 +1,227 @@
+---
+title: "The command line"
+subtitle: "The shell, the filesystem, a dozen commands, pipes and wildcards: enough to work on Talapas and read any script in the lab"
+---
+
+Every analysis in the lab is run from a shell: a program that reads a
+line you type, runs it, and prints what came back. Positron, Open
+OnDemand and Jupyter are windows onto the same thing. This page is the
+minimum to work on Talapas and to read the lab's scripts; the workshop's
+[computer systems primer]({{< var workshop >}}/Lecture_Folder/Lecture_P1_Computer_Systems.html)
+goes deeper on how the pieces fit together, and the Software Carpentry
+[Unix shell lesson](https://swcarpentry.github.io/shell-novice/) is the
+best self-paced course.
+
+## What a computer is, in four lines {#hardware}
+
+- The **CPU** runs instructions, one core per task at a time; "8 CPUs"
+  in a SLURM request means eight cores.
+- **RAM** is working memory. An object you load into R lives in RAM; when
+  it does not fit, the job dies with `OUT_OF_MEMORY`. Talapas nodes have
+  hundreds of gigabytes; your laptop has 16 or 32.
+- **Disk** keeps files between sessions. Talapas has several filesystems
+  with different rules ([storage](talapas.qmd#storage)).
+- The **operating system** (Linux on Talapas, macOS on your laptop) sits
+  between programs and the hardware. Both are Unix-like, so the commands
+  below work on either.
+
+## Opening a shell {#terminal}
+
+| Where | How |
+|---|---|
+| Your Mac | *Terminal* (in Applications, Utilities), or Positron's terminal panel |
+| Talapas, from your Mac | `ssh <duckid>@login.talapas.uoregon.edu` ([Talapas](talapas.qmd#login)), or Positron connected to Talapas ([Positron](positron_jupyter.qmd#connect)) |
+| Talapas, in a browser | [Open OnDemand](https://ondemand.talapas.uoregon.edu), *Clusters, Talapas Shell Access* |
+
+The prompt ends in `$`. You type a command, press Enter, the shell runs it
+and shows a new prompt. `Ctrl+C` stops a running command; `Ctrl+D` or
+`exit` closes the shell.
+
+## Files, folders and paths {#paths}
+
+The filesystem is a tree. `/` is the root; `/home/<duckid>` is your home
+directory on Talapas (`~` for short); every folder has a path.
+
+- An **absolute path** starts at `/`: `/projects/nereus/<duckid>/raw/`.
+- A **relative path** starts where you are: `raw/`, `../config/config.sh`.
+  `.` is the current folder and `..` its parent.
+- The **working directory** is where you are. `pwd` prints it; `cd` changes it.
+
+```bash
+pwd                                  # where am I
+
+cd /projects/nereus/$USER            # go to the lab project area
+
+ls -lh                               # list, long form, human-readable sizes
+
+ls -la                               # include hidden files (names starting with .)
+
+cd ..                                # up one level
+
+cd ~                                 # home
+```
+
+Spaces in file names must be quoted or escaped; the lab avoids them.
+Use lower-case names with underscores: `pipefish_embryo_2026`.
+
+## The commands you will use every day {#commands}
+
+| Command | What it does | Example |
+|---|---|---|
+| `ls` | list files | `ls -lh raw/` |
+| `cd` | change folder | `cd ../scripts` |
+| `pwd` | print the working directory | |
+| `mkdir -p` | make a folder (and its parents) | `mkdir -p analysis/output` |
+| `cp` | copy | `cp config.sh config_backup.sh` |
+| `mv` | move or rename | `mv old.tsv samples.tsv` |
+| `rm` | delete (no undo, no trash) | `rm -r scratch_folder` |
+| `cat`, `head`, `tail`, `less` | show a file: all, the first lines, the last lines, a page at a time | `head -5 samples.tsv`, `tail -40 job.err`, `less log.out` (`q` to quit) |
+| `wc -l` | count lines | `wc -l samples.tsv` |
+| `grep` | find lines matching a pattern | `grep -i error job.err` |
+| `cut`, `sort`, `uniq -c` | pick columns, sort, count repeats | `cut -f3 samples.tsv \| sort \| uniq -c` |
+| `du -sh`, `df -h` | how big is this folder; how full is this disk | `du -sh ~/.conda` |
+| `chmod`, `chgrp` | permissions and group | `chmod +x run.sh`, `chgrp -R is.racs.pirg.nereus data/` |
+| `ln -s` | a symbolic link | `ln -s ../raw/GC3F_1234 fastq` |
+| `man`, `--help` | the manual | `man rsync`, `salmon --help` |
+| `history` | what you typed | `history \| grep sbatch` |
+
+`Tab` completes file names; `↑` brings back the last command. Both save
+more typing than anything else on this page.
+
+## Wildcards {#wildcards}
+
+`*` matches anything, `?` one character, `[0-9]` one character from a set.
+The shell expands the pattern before the command runs:
+
+```bash
+ls raw/*.fastq.gz                    # every FASTQ
+
+ls raw/*_R1_*.fastq.gz               # the R1 files only
+
+rm analysis/data/0[6-9]_*.rds        # checkpoints 06 to 09
+```
+
+Run `ls` with the pattern before you run `rm` with it.
+
+## Pipes, redirection and the three streams {#pipes}
+
+Every program reads **standard input**, writes **standard output** and
+reports problems on **standard error**. The shell lets you connect them:
+
+```bash
+grep -c '^>' genome.fa                      # count FASTA records; prints to the screen
+
+grep '^>' genome.fa > headers.txt           # > sends output to a file (overwrites)
+
+grep '^>' genome.fa >> headers.txt          # >> appends
+
+grep '^>' genome.fa | head                  # | sends output into the next command
+
+my_script.sh > run.log 2>&1                 # 2>&1 sends errors into the same log
+
+zcat sample_R2.fastq.gz | head -8           # read a compressed file without unpacking it
+```
+
+A SLURM job's `.out` and `.err` files are exactly these two streams, saved
+([SLURM](slurm.qmd#logs)).
+
+## Variables and the environment {#variables}
+
+A shell variable is a name for a value: `WORK=/projects/nereus/$USER/run1`,
+used as `$WORK` or `${WORK}`. `export` makes it visible to programs the
+shell starts. The lab's pipelines keep every setting in one file of such
+lines, `config.sh`, which scripts read with `source config/config.sh`.
+
+```bash
+echo $HOME $USER                    # two variables the system sets
+
+export THREADS=8                    # set one for this shell and its children
+
+env | grep -i conda                 # every variable, filtered
+
+echo $PATH                          # the folders the shell searches for commands
+
+which R                             # which R would run, from PATH
+```
+
+`PATH` explains most "command not found" messages: the program exists but
+its folder is not on the list. Loading a module or activating an
+environment adds it ([Environments](environments.qmd)).
+
+## Scripts {#scripts}
+
+A shell script is a text file of commands. The first line says which
+shell runs it; `set -euo pipefail` makes it stop at the first error
+instead of carrying on with half-made files:
+
+```bash
+#!/bin/bash
+set -euo pipefail
+
+sample=$1                                    # the first argument
+
+echo "counting reads for ${sample}"
+
+zcat "raw/${sample}_R1_001.fastq.gz" | wc -l | awk '{print $1/4}'
+```
+
+Make it executable with `chmod +x count_reads.sh`, run it with
+`./count_reads.sh Dlum_ctrl_1`. Add `#SBATCH` lines at the top and the
+same file is a SLURM job ([SLURM](slurm.qmd#script)). Check the syntax
+of any script without running it with `bash -n script.sh`, and lint it
+with `shellcheck script.sh`.
+
+## Getting files from the internet {#download}
+
+```bash
+wget https://example.org/genome.fa.gz                 # download, keep the name
+
+curl -L -o genome.fa.gz https://example.org/genome.fa.gz   # the same with curl
+
+md5sum -c md5sum.txt                                  # verify checksums the provider published
+```
+
+On Talapas, downloads of more than a few gigabytes go in a job
+([run_tool.sh](run_tool.qmd)) or through Globus ([Moving files](transfer.qmd#globus)).
+
+## Text editors {#editors}
+
+Positron is the lab's editor, on Talapas files through Remote SSH
+([Positron](positron_jupyter.qmd)). In a plain shell, `nano file` is the
+simplest (`Ctrl+O` save, `Ctrl+X` exit); `vim` is everywhere and worth
+ten minutes of `vimtutor`. Never edit a sample sheet in a spreadsheet
+program that will "help" with gene names and dates
+([File formats](../reference/file_formats.qmd#tables)).
+
+## Keeping a session alive {#tmux}
+
+A command you start in an SSH session dies when the connection drops.
+For anything that takes more than a few minutes on a login node (a conda
+build), run it inside `tmux`:
+
+```bash
+tmux new -s build                   # a named session
+
+# ... start the long command ...
+# Ctrl+B then D detaches; the command keeps running
+
+tmux attach -t build                # come back to it later
+```
+
+Anything heavier than a few minutes or a few gigabytes belongs in a
+SLURM job instead ([why a cluster](../learn/why_cluster.qmd),
+[run_tool.sh](run_tool.qmd)).
+
+## Common mistakes
+
+- **`rm` has no undo.** `rm -r` on the wrong folder is gone. Run `ls` with the same pattern first; the lab's scripts delete only files they themselves wrote.
+- **A relative path depends on where you are.** A script that works from `scripts/` and fails from the repository root is usually this. The lab's scripts `cd` to their own folder first.
+- **Editing on Windows or in Word** puts `\r` at every line end; `bash: $'\r': command not found` is the symptom and `dos2unix file` the fix.
+- **Permissions.** `Permission denied` on a file you own: `chmod u+rw`. On a lab file: the group is wrong ([storage](talapas.qmd#storage)).
+- **Quotes.** `"$var"` keeps a value with spaces together; `'$var'` is the literal five characters.
+
+## Go deeper
+
+- Software Carpentry, [The Unix shell](https://swcarpentry.github.io/shell-novice/) and the lab [cheat sheets](../reference/cheatsheets.qmd#shell).
+- The workshop's [computer systems primer]({{< var workshop >}}/Lecture_Folder/Lecture_P1_Computer_Systems.html) and [Appendix C: grep, regular expressions and the shell]({{< var workshop >}}/Resources_Folder/Appendix_C_GREP_Regex_Shell.html).
+- Glossary: [Shell](../reference/glossary.qmd#s), [PATH](../reference/glossary.qmd#p), [Wildcard](../reference/glossary.qmd#w), [stdin / stdout / stderr](../reference/glossary.qmd#s).

@@ -1,0 +1,70 @@
+---
+title: "Why a cluster, and when not"
+subtitle: "What Talapas gives you that a laptop cannot, how a scheduler shares it, and the jobs that still belong on your own machine"
+---
+
+A laptop has 8 cores, 16 or 32 GB of memory, and one user. Talapas has
+hundreds of nodes with up to 4 TB of memory each, GPUs, petabytes of
+disk, and several hundred users. The cluster exists so that a job which
+needs 200 GB of memory for six hours can have it, and so that fifty such
+jobs can run at once. The price is that you share it through a scheduler
+and never run anything heavy on the machine you log in to.
+
+## What a cluster is {#what}
+
+- **Login nodes** are the front door: small shared machines where you edit, submit and look at files. Everyone is on them at once; a heavy process there slows everyone and gets killed.
+- **Compute nodes** do the work. You never log in to one directly; the scheduler lends you one (or part of one) for a job.
+- **A parallel filesystem** (`/projects`, `/scratch`) is visible from every node, so a job can run anywhere and read the same files. `/home` is small and for settings; `/scratch` is fast, huge and purged.
+- **The scheduler** (SLURM) keeps a queue of requests, decides who runs next from fair-share and job size, and enforces the limits each job asked for.
+
+## How the scheduler shares it {#scheduler}
+
+Every job says what it needs: cores, memory, time, a partition. SLURM
+places jobs so that nodes are full but not over-full, and orders the
+queue by **fair-share**: a group that has used little lately goes first.
+Two consequences shape how you work:
+
+- **Small, honest requests start sooner.** A 4-core, 16 GB, 2-hour job fits into gaps between big jobs (backfill); a 64-core, 500 GB, 14-day request waits for a whole node to empty.
+- **The limits are hard.** A job that exceeds `--mem` is killed with `OUT_OF_MEMORY`; one that exceeds `--time` with `TIMEOUT`. Over-asking is the safe mistake, but it costs queue time and the lab's fair-share.
+
+The practical rule: ask for a little more than you expect, read `seff`
+afterwards, tighten next time ([SLURM: right-sizing](../skills/slurm.qmd#sizing)).
+
+## What belongs where {#where}
+
+| Work | Your laptop | Talapas login node | Talapas job |
+|---|---|---|---|
+| Writing and editing code, the paper, this site | yes | through Positron | |
+| `git`, `ls`, `head`, `grep` on a small file | yes | yes | |
+| Reading a 2 GB object in R | yes, if it fits | **no** | interactive session |
+| Alignment, counting, index building, any pipeline step | no | **no** | `sbatch` |
+| A checksum over 100 GB, a big `tar`, a conda build | no | **no** (tmux at most) | [run_tool.sh](../skills/run_tool.qmd) |
+| Final figures from a small table of results | yes | | |
+| Anything with a GUI (Positron's plots, a browser) | yes | | OnDemand desktop |
+
+The laptop is for the parts that need a person; the cluster is for the
+parts that need a machine. Positron connects the two
+([Positron and Jupyter](../skills/positron_jupyter.qmd)).
+
+## When not to use the cluster {#not}
+
+- **A ten-second script.** The queue wait is longer than the job. Run it on the login node if it is light, or in an interactive session you already hold.
+- **A small dataset that fits in memory on your laptop.** A targeted amplicon study, a few hundred samples of genotypes, a table of results: R on the Mac is faster to iterate with, and nothing needs to be moved.
+- **Anything you need to click on.** A Shiny app, a browser-based tool: run it locally on exported tables, or on an OnDemand desktop.
+- **Data you are not allowed to put there.** Human data under a data-use agreement has its own rules; ask before uploading.
+
+## The cost of a cluster {#cost}
+
+Nothing is backed up ([Talapas storage](../skills/talapas.qmd#storage)),
+the purge deletes what is not touched for 90 days, the queue adds minutes
+to hours of waiting, and a job that fails at hour five has to be found in
+a log rather than seen on a screen. The lab's conventions (checkpointed
+steps, a config file per run, provenance folders, two copies of raw
+data) exist to pay those costs once instead of every time
+([Lab rules](lab_rules.qmd), [Reproducibility](reproducibility.qmd)).
+
+## Go deeper
+
+- Workshop: [Chapter 9, §9.7 to 9.10]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html), how a scheduler shares the cluster.
+- RACS: [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/), partitions and limits.
+- Glossary: [HPC cluster](../reference/glossary.qmd#h), [Scheduler](../reference/glossary.qmd#s), [Fair-share scheduling](../reference/glossary.qmd#f), [Backfill](../reference/glossary.qmd#b), [Parallel filesystem](../reference/glossary.qmd#p).

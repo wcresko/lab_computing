@@ -1,0 +1,120 @@
+---
+title: "Data management"
+subtitle: "Where raw data, references, projects and results live, what to keep and for how long, how things are named, and how a project is archived"
+---
+
+A sequencing project produces a few hundred gigabytes. This page is the
+lab's convention for where each kind of file lives on Talapas, what is
+disposable, and what must be archived and deposited. It applies to every
+kind of project; the analysis sites add the files their own pipelines
+make and a **run registry** that lists every pipeline run
+([single-cell]({{< var sc >}}/learn/registry.html), [bulk]({{< var bulk >}}/learn/registry.html)).
+
+## The folder layout {#layout}
+
+```
+/projects/nereus/
+  shared/                                 one copy of what every project uses
+    refs/<species>/                       genome FASTA, GTF, proteins, aligner indexes
+    envs/  containers/  modulefiles/      the lab's shared environments and images
+    <database>/                           eggNOG, motif, contamination databases: one copy
+    registry/                             the run registry (analysis sites)
+  <user>/
+    raw/<GC3F_delivery_id>/               FASTQs + md5 + delivery_record.txt, as delivered
+    <species>_<tissue>_<year>_<initials>/ one project = one folder
+      workflow/                           a pipeline checkout at the version used (git clone)
+      fastq -> ../raw/<delivery>          a symlink, not a copy
+      ref/                                this project's reference build (regenerable)
+      <alignments or counts>/             large, regenerable
+      analysis/data/                      intermediate objects, checkpoints   (regenerable, large)
+      analysis/output/                    tables + figures                    (keep)
+      analysis/provenance/                config, versions, lock files        (keep, small)
+      logs/                               SLURM logs                          (keep for the paper's lifetime)
+```
+
+Three rules hold it together: **raw data is never copied, only linked**;
+**one project, one folder, one config**; and **regenerable things live
+apart from things that must be kept**, so that cleaning up is a matter
+of deleting whole folders. The analysis sites' `new_project.sh` creates
+this layout; make it by hand for anything else.
+
+## The data lifecycle {#lifecycle}
+
+Where each copy lives at each stage, and who owns it. The rule behind the
+table: **the lab manager's copy is the record, Talapas is for working,
+the public archive is the public copy**; nothing on Talapas is backed up.
+
+| Stage | Raw data | Alignments, large intermediates | Checkpoints | Outputs, provenance, report |
+|---|---|---|---|---|
+| GC3F e-mails "ready" | GC3F server (temporary) | | | |
+| Delivery ([GC3F](gc3f.qmd#delivery)) | **1.** you → `raw/` on `/projects` · **2.** Mark Currey → UO long-term storage (duplicate) · `delivery_record.txt` filled | | | |
+| Analysis | `raw/` (symlinked as `fastq/`) | on `/projects`, or `/scratch` (purged after 90 days; keep the PIRG group) | `analysis/data/` | `analysis/output/`, `provenance/` |
+| QC passed, results in hand | | delete what is regenerable (`tools/storage_report.sh` on the analysis sites lists them) | keep the final objects | |
+| Paper submitted | deposit to SRA/GEO or the field's archive; objects and tables to Dryad/Zenodo when the paper asks | delete | copy final objects to the lab archive (LSRS or Mark) | tarball to the lab archive |
+| Archived | one copy (Mark) + the public archive | gone | gone from Talapas | archive + public copy |
+
+Transfers between these places: Globus for anything large
+([Moving files](../skills/transfer.qmd)).
+
+## What to keep, and where {#keep}
+
+| Kind | Size | Keep? | Where |
+|---|---|---|---|
+| Raw reads | 50 to 150 GB per lane | Yes, until deposited publicly, then one copy | `raw/`, then archive |
+| Alignments (BAM) | 10 to 30 GB per sample | Only while a later step needs them; delete after the paper | the project's large folder |
+| Count matrices, per-sample QC | MB | Yes | the project, and the public deposit |
+| Checkpoints and intermediate objects | 1 to 20 GB | Regenerable; keep the final objects | `analysis/data/` |
+| Tables and figures | MB | Yes | `analysis/output/` |
+| Provenance (config, versions, commit, lock files) | KB | **Always** | `analysis/provenance/` |
+| Workflow checkout | MB | Yes (the commit is in provenance) | `workflow/` |
+
+Talapas `/projects` is **not backed up** for disaster recovery in the way
+a lab server is. Anything in the "Yes" rows must also exist elsewhere:
+the public archive for raw data and matrices, the lab's archive for
+outputs.
+
+## Space hygiene {#space}
+
+- `du -sh /projects/nereus/$USER/*` monthly; a finished project with alignments deleted is about 10 % of its peak size.
+- Delete alignments once nothing downstream needs them and the paper is submitted; what they summarise is small and kept.
+- `analysis/data/` can be deleted once the final objects are copied; a rerun from the matrices takes a day.
+- Never put data inside `workflow/` or any Git repository; `.gitignore` will not save you from committing a BAM.
+- `/scratch` is for the large and temporary; keep the PIRG group on it (`chgrp -R is.racs.pirg.nereus`) or the quota and purge misbehave.
+
+## Naming {#naming}
+
+- Projects: `<species>_<tissue>_<year>_<initials>` (e.g. `pipefish_embryo_2026_cmh`); the analysis sites' registry uses it as the key.
+- Samples: lower case, underscores, no spaces, the condition and replicate in the name (`Dlum_ctrl_1`); the sequencing core returns the same name with dashes, which is fine, but never rename a sample after the analysis starts: the id is baked into every downstream file.
+- Files: what it is, not when you made it (`counts_peaks.tsv`, not `final_v2_new.tsv`); dates belong in folder names and provenance.
+- Nothing with spaces, accents or capitals that a shell will trip on.
+
+## Deposit and archive {#deposit}
+
+Before submission: the public deposit (raw reads and matrices to GEO/SRA
+or the field's equivalent, with metadata), and a tarball of
+`analysis/output`, `analysis/provenance` and the report in the lab
+archive, named by project and version. The provenance folder is what
+lets anyone, including you in three years, rerun the analysis: the exact
+config, sample sheet, software versions and the pipeline commit.
+
+[]{#archive}
+
+**The archive.** A `<project>_<version>.tar` with a `.sha256` next to it
+goes to UO's long-term research storage (LSRS, through a RACS ticket;
+about $35 per TB per year). The analysis sites' `package_results.sh --archive`
+builds the bundle and the tar; by hand it is `tar -cf` of the three
+folders and `sha256sum`. Verify the copy after the transfer with
+`sha256sum -c`.
+
+## Sharing results with collaborators {#sharing}
+
+A self-contained HTML report is the best thing to send. For a
+collaborator who wants an object, send the file with a note of the
+package version that wrote it. For large data, a Globus shared
+collection rather than an e-mail with a path
+([Moving files](../skills/transfer.qmd#globus)).
+
+## Go deeper
+
+- [GC3F and the lab's data rule](gc3f.qmd); [Talapas storage](../skills/talapas.qmd#storage); [Reproducibility](reproducibility.qmd).
+- The FAIR principles [@wilkinson2016fair]; SRA [@leinonen2011sra] and GEO [@barrett2013geo].

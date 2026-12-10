@@ -1,0 +1,102 @@
+---
+title: "Reproducibility"
+subtitle: "What it takes for someone else, or you in three years, to get the same numbers: config, versions, provenance, and a record of decisions"
+---
+
+A result is reproducible when the same inputs, the same code at the same
+version, the same software and the same settings give the same numbers.
+Each of those four is a thing that can silently change. The lab's
+conventions pin each one down, and this page says how, so that a project
+of your own can do the same.
+
+## The four things that drift {#four}
+
+| What | How it drifts | How the lab pins it |
+|---|---|---|
+| **Inputs** | a sample renamed, a file re-downloaded, a reference updated | raw data as delivered with checksums; references under `shared/refs/<species>/<version>/`; the sample sheet in Git |
+| **Code** | a script edited after the run, a pipeline updated | one clone per project; the commit recorded in provenance; shared code changed only on `main` through pull requests ([Git](../skills/git.qmd)) |
+| **Software** | a package updated, a different R found on `PATH` | environments from recipes, frozen with lock files or containers ([Environments](../skills/environments.qmd)); versions written to provenance |
+| **Settings** | a threshold typed into a session, a flag changed by hand | every setting in one config file; a changed setting is a rerun ([Lab rules](lab_rules.qmd)) |
+
+Randomness is the fifth: tools that sample (clustering, UMAP, doublet
+simulation, permutation tests) take a seed; set it once in the config
+and pass it everywhere.
+
+## The provenance folder {#provenance}
+
+Every run of the lab's pipelines ends with `analysis/provenance/`:
+
+- the config and sample sheet exactly as used;
+- the pipeline version and git commit;
+- the environment: a `conda list --explicit` lock file, `sessionInfo()` or `pip freeze`;
+- the container checksum, when one was used;
+- a run history: which step ran when, which were skipped from checkpoints.
+
+A project of your own needs the same five things. Thirty lines at the
+end of a driver script write them:
+
+```bash
+mkdir -p analysis/provenance
+
+cp config/config.sh config/samples.tsv analysis/provenance/
+
+git -C workflow log -1 --format='%H %ad' --date=iso > analysis/provenance/commit.txt
+
+conda list --explicit > analysis/provenance/environment.lock.txt
+
+Rscript -e 'writeLines(capture.output(sessionInfo()), "analysis/provenance/sessionInfo.txt")'
+```
+
+## The decision log {#decisions}
+
+Provenance records *what* was run; the decision log records *why*. One
+markdown file in the project (`config/decisions.md`), one dated entry
+per choice: the QC thresholds and the plot that justified them, the
+clustering resolution, a sample dropped and the reason, a label changed
+after review. It is the file a reviewer, a co-author or your future
+self reads first, and the analysis sites' review checklists are built
+on it ([single-cell]({{< var sc >}}/learn/review.html), [bulk]({{< var bulk >}}/learn/review.html)).
+
+## Checkpoints and reruns {#checkpoints}
+
+A long analysis that restarts from the beginning after every change is
+one nobody reruns. The lab's pipelines save an object after each step
+and skip steps whose output exists; a changed setting means deleting the
+checkpoints from that step onwards and resubmitting. Write your own
+scripts the same way: each step reads the previous step's file and
+writes its own, and a driver skips steps whose output exists. A corrupt
+checkpoint from a job killed mid-write is the one trap: check the job's
+state before trusting its file ([SLURM: debugging](../skills/slurm.qmd#debug)).
+
+## Literate reports {#reports}
+
+A Quarto document that reads the outputs and renders the figures and
+tables with the text is the lab's standard report: the numbers in the
+report cannot disagree with the files, because they are computed from
+them when it renders. The pipelines render one per run; for a project of
+your own, one `report.qmd` that reads `analysis/output/` is the single
+most useful file to write.
+
+## Methods sections {#methods}
+
+A reproducible methods paragraph names: the pipeline and version (and
+commit), the reference genome and annotation with versions, each tool
+with its version and the settings that matter, the seed, and where the
+data and code are deposited. The pipelines generate a draft from
+provenance; by hand, the provenance folder has everything the paragraph
+needs. Cite software by its paper and its version.
+
+## Deposit {#deposit}
+
+Reproducibility ends with the data and code being findable: raw reads
+and matrices in a public archive with metadata, the code at a tagged
+release on GitHub (and a Zenodo DOI when a journal asks), objects and
+tables on Dryad or Zenodo when the paper is built on them. The FAIR
+principles [@wilkinson2016fair] are the longer statement of the same
+idea.
+
+## Go deeper
+
+- [Lab rules](lab_rules.qmd); [Data management](data_management.qmd#deposit); [Environments: lock files and containers](../skills/environments.qmd#lockfiles).
+- Workshop: [Chapter 10, reproducible workflows]({{< var workshop >}}/Resources_Folder/Chapter_10_Reproducible_Workflows.html) and [Appendix G, methods template]({{< var workshop >}}/Resources_Folder/Appendix_G_Methods_Template.html).
+- Glossary: [Provenance](../reference/glossary.qmd#p), [Reproducible computing](../reference/glossary.qmd#r), [Lockfile](../reference/glossary.qmd#l), [Decision log](../reference/glossary.qmd#d).

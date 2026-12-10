@@ -1,0 +1,177 @@
+---
+title: "File formats"
+subtitle: "The general file types of sequencing work, how to look inside each, and the coordinate conventions that bite"
+---
+
+This page covers the formats every sequencing project meets: references,
+reads, alignments, intervals, tables and compressed indexes. The files
+each pipeline makes and uses, step by step, are on the analysis sites
+([single-cell]({{< var sc >}}/learn/file_formats.html), [bulk]({{< var bulk >}}/learn/file_formats.html)).
+For the full field-by-field walk-throughs, see the workshop's
+[Appendix F, bioinformatics file formats]({{< var workshop >}}/Resources_Folder/Appendix_F_Bioinformatics_File_Formats.html)
+and [Appendix E, databases and file formats]({{< var workshop >}}/Resources_Folder/Appendix_E_Databases_FileFormats.html).
+
+## At a glance
+
+| Format | What it holds | Look inside with |
+|---|---|---|
+| FASTA (`.fa`, `.fasta`) | Sequences: a genome, a proteome, a transcriptome | `grep -c '^>'`, `head` |
+| FASTQ (`.fastq.gz`) | Raw reads with quality scores | `zcat file \| head -8` |
+| SAM / BAM / CRAM | Reads aligned to a reference (text / binary / reference-compressed) | `samtools view`, `samtools flagstat` |
+| GTF / GFF3 | Gene models: where genes, transcripts and exons are | `cut -f3 \| sort \| uniq -c` |
+| BED | Intervals: peaks, regions, blacklists | `head`, `wc -l`, `bedtools` |
+| VCF / BCF | Variants per site and sample | `bcftools view`, `bcftools stats` |
+| bigWig, bedGraph | Signal along the genome, for browsers | IGV, `bigWigToBedGraph` |
+| HDF5 (`.h5`, `.h5ad`, `.loom`) | Large matrices with metadata | `h5ls`, the tool that wrote it |
+| `.rds`, `.RData` | Saved R objects | `readRDS()` in R |
+| TSV / CSV | Tables: sample sheets, results | `head`, `cut`, `column -t`, a text editor |
+| `.gz`, `.tar`, `.tgz` | Compressed files and bundles | `zcat`, `tar -tzf` |
+| `.md5`, `.sha256` | Checksums | `md5sum -c`, `sha256sum -c` |
+
+## Reference files {#reference}
+
+**FASTA** is the simplest format: a header line starting with `>`, then
+sequence lines. A genome FASTA has one record per chromosome or scaffold; a
+proteome FASTA one per protein. Count the records and check the names:
+
+```bash
+grep -c '^>' genome.fa
+
+grep '^>' genome.fa | head
+
+samtools faidx genome.fa          # writes genome.fa.fai: name, length, offsets; needed by most tools
+```
+
+**GTF** has one feature per line, nine tab-separated columns: sequence name,
+source, feature type (`gene`, `transcript`, `exon`), start, end, score,
+strand, frame, and attributes (`gene_id "…"; transcript_id "…";`).
+Coordinates are 1-based and inclusive. Two things break index builds most
+often: the sequence names in column 1 don't match the FASTA headers, or
+there are no `exon` lines. Check both:
+
+```bash
+cut -f1 genes.gtf | grep -v '^#' | sort -u | head
+
+cut -f3 genes.gtf | sort | uniq -c
+```
+
+**GFF3** looks similar but uses `ID=…;Parent=…` in column 9. Many tools
+want GTF; convert with `gffread -T genes.gff3 -o genes.gtf`. A
+reference belongs under `shared/refs/<species>/<version>/` with a
+`SOURCES.md` saying where it came from and when.
+
+## Reads {#reads}
+
+**FASTQ** stores each read in four lines: `@name`, the sequence, `+`, and
+one quality character per base. Paired-end runs give `R1` and `R2` files
+with reads in the same order; index reads (`I1`, `I2`) carry the sample
+barcodes. Files are gzipped and stay gzipped; every tool reads them
+compressed.
+
+```bash
+zcat sample_R1_001.fastq.gz | head -8
+
+zcat sample_R1_001.fastq.gz | awk 'NR%4==2' | head -1000 | awk '{print length($0)}' | sort -n | uniq -c   # read lengths
+```
+
+A read count is lines divided by four; `seqkit stats` does it properly.
+Illumina's naming is `<sample>_S<n>_L00<lane>_<read>_001.fastq.gz`; the
+part before `_S<n>` is the sample as the core named it.
+
+## Alignments {#alignments}
+
+**SAM** is one line per aligned read: name, flag, chromosome, position,
+mapping quality, CIGAR string (how it aligns), mate information, the
+sequence and quality, then tags. **BAM** is its compressed binary form,
+sorted by coordinate and indexed (`.bai`) so a region can be fetched
+without reading the file; **CRAM** is smaller still but needs the
+reference to read [@li2009samtools; @danecek2021twelve].
+
+```bash
+module load samtools
+
+samtools flagstat sample.bam            # how many reads, mapped, paired, duplicates
+
+samtools view sample.bam chr1:1-10000 | head -3
+
+samtools idxstats sample.bam            # reads per chromosome (mitochondrial fraction in one line)
+```
+
+BAMs are the largest files in a project and almost always regenerable:
+delete them when nothing downstream needs them
+([Data management](../learn/data_management.qmd#keep)).
+
+## Intervals and signal {#intervals}
+
+**BED** is three or more tab-separated columns: chromosome, start, end,
+then optional name, score, strand. Peaks (`.narrowPeak` is BED with six
+extra columns), blacklists, and any list of regions are BED.
+`bedtools` is the toolkit (`intersect`, `merge`, `sort`). **bigWig** is
+indexed signal along the genome for a browser; `bedGraph` the text form.
+
+**Coordinate conventions.** GTF, GFF3, SAM and VCF count from **1** and
+include both ends. BED and BAM (internally) count from **0** with the
+end excluded. A feature on bases 1–100 is `1 100` in a GTF and `0 100`
+in a BED. Mixing them shifts everything by one base.
+
+## Compressed and indexed text: bgzip and tabix {#tabix}
+
+Large sorted text files (VCF, BED, fragment files) are compressed with
+`bgzip`, a block variant of gzip that `tabix` can index so a region can
+be read without decompressing the file. `zcat` still reads them; `gzip`
+cannot replace `bgzip` for an indexed file.
+
+```bash
+bgzip regions.bed && tabix -p bed regions.bed.gz
+
+tabix regions.bed.gz chr1:1-100000
+```
+
+## Variants {#variants}
+
+**VCF** is one line per variant site with fixed columns (chromosome,
+position, id, reference and alternate alleles, quality, filter, info)
+and one column per sample; **BCF** is its binary form. `bcftools` reads,
+filters and summarises both.
+
+## Tables {#tables}
+
+Sample sheets and result tables are **TSV** (tab-separated) or **CSV**.
+Edit sample sheets in a text editor or save from a spreadsheet as
+tab-delimited text; a spreadsheet can silently turn gene names like
+`MARCH1` into dates, strip leading zeros and add quotes. Check a table
+from the shell:
+
+```bash
+head -3 samples.tsv | cat -A        # tabs show as ^I, Windows line ends as ^M$
+
+column -t -s $'\t' samples.tsv | less -S
+
+awk -F'\t' '{print NF}' samples.tsv | sort -u    # every row has the same number of columns
+```
+
+## Large matrices and objects {#objects}
+
+**HDF5** (`.h5`) is a container for large arrays with metadata; `.h5ad`
+(AnnData, Python), `.loom` and 10x's matrix `.h5` are all HDF5. `h5ls`
+lists what is inside. **`.rds`** is a single saved R object
+(`saveRDS()`/`readRDS()`); an object written by a newer package version
+may not load in an older one, so record the version with the file. Keep
+these out of Git ([Git](../skills/git.qmd#conventions)).
+
+## Bundles and checksums {#bundles}
+
+```bash
+tar -czf run1_output.tgz analysis/output analysis/provenance     # make a bundle
+
+tar -tzf run1_output.tgz | head                                   # list without extracting
+
+sha256sum run1_output.tgz > run1_output.tgz.sha256                # checksum next to it
+
+sha256sum -c run1_output.tgz.sha256                               # verify after a copy
+```
+
+## Go deeper
+
+- Workshop [Appendix F]({{< var workshop >}}/Resources_Folder/Appendix_F_Bioinformatics_File_Formats.html) and [Appendix E]({{< var workshop >}}/Resources_Folder/Appendix_E_Databases_FileFormats.html); the [hts-specs](https://samtools.github.io/hts-specs/) for SAM, BAM, CRAM and VCF.
+- Glossary: [FASTA](glossary.qmd#f), [FASTQ](glossary.qmd#f), [BAM](glossary.qmd#b), [BED](glossary.qmd#b), [GFF3 / GTF](glossary.qmd#g), [tabix](glossary.qmd#t).

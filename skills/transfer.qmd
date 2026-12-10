@@ -1,0 +1,140 @@
+---
+title: "Moving files"
+subtitle: "ssh, scp, rsync, Globus, Open OnDemand and Dropbox: which to use for what, and the mistakes each one invites"
+---
+
+Four tools cover every transfer in the lab. The rule of thumb: **`scp`
+for a file, `rsync` for a folder, Globus for anything over a few
+gigabytes or between institutions, the Open OnDemand browser for a quick
+look.** None of them should run for more than a few minutes on a Talapas
+login node; a big `rsync` goes in a job ([run_tool.sh](run_tool.qmd)) or
+through Globus, which runs on its own servers.
+
+| Need | Tool | Why |
+|---|---|---|
+| A script, a config file, a figure | `scp` | one command, done |
+| A folder you will sync again (results to your laptop every week) | `rsync` | copies only what changed; resumes; can delete what you deleted |
+| FASTQs from GC3F, a run to the archive, data to a collaborator's cluster | **Globus** | checksums, retries, runs unattended, no laptop in the loop, fast between institutions |
+| Browse, download one result, upload one sample sheet | Open OnDemand *Files* | a browser, nothing to install |
+| Collaborating on documents, slides, small tables | Dropbox or Google Drive | not for data; see [the Dropbox trap](#dropbox) |
+
+## ssh: the connection everything else uses {#ssh}
+
+```bash
+ssh <duckid>@login.talapas.uoregon.edu       # a shell on a login node (Duo prompt follows)
+
+ssh talapas                                   # the same, once ~/.ssh/config has a Host entry
+```
+
+Off campus, connect to the UO VPN first. An SSH key replaces the password
+(Duo still applies once per connection):
+
+```bash
+ssh-keygen -t ed25519                         # once, on your own computer; accept the defaults
+
+ssh-copy-id <duckid>@login.talapas.uoregon.edu
+```
+
+The `Host talapas` entry that [tools/positron_setup.sh](positron_jupyter.qmd#connect)
+writes into `~/.ssh/config` also sets `ControlMaster`, so one Duo
+approval serves every window, `scp` and `rsync` for the next four hours.
+Keys belong to you, never in a shared folder or a repository; the
+public half (`.pub`) is the only part that leaves your computer.
+
+## scp: one file {#scp}
+
+```bash
+scp samples.tsv talapas:/projects/nereus/$USER/run1/config/      # up
+
+scp talapas:/projects/nereus/$USER/run1/analysis/run_report.html .   # down
+
+scp -r talapas:/projects/nereus/$USER/run1/analysis/output ./output   # a folder (rsync is better)
+```
+
+`scp` has no resume and no checksum: a dropped connection means starting
+over, which is why it is for small things.
+
+## rsync: a folder, repeatedly {#rsync}
+
+```bash
+rsync -avh --progress talapas:/projects/nereus/$USER/run1/analysis/output/ ./run1_output/
+
+rsync -avh --progress --dry-run ./scripts/ talapas:/projects/nereus/$USER/run1/workflow/scripts/
+```
+
+- `-a` keeps permissions and times, `-v` lists files, `-h` human sizes, `--progress` shows each file.
+- **The trailing slash matters.** `output/` copies the *contents* of `output` into the target; `output` (no slash) creates `output` inside the target.
+- `--dry-run` first, always, when the command has `--delete` in it. `--delete` makes the target match the source, including removing files; it is how a mirror is kept exact and how a folder is emptied by mistake.
+- `--exclude '*.bam'` skips what you do not want (BAMs, checkpoints).
+- A second run copies only what changed, so a weekly pull of results costs seconds.
+
+For more than a few gigabytes between two Talapas folders, run it as a
+job: `tools/run_tool.sh --time 04:00:00 rsync -a src/ dst/`.
+
+## Globus: large and unattended {#globus}
+
+[Globus](https://app.globus.org) moves data between *endpoints*
+(collections) through its own servers: you set up the transfer in a
+browser, close the laptop, and get an e-mail when it is done, with every
+file checksummed and every failure retried. It is RACS's recommendation
+for anything large and the only sensible way between institutions.
+
+1. Sign in at [app.globus.org](https://app.globus.org) with your UO account (choose *University of Oregon* as the organisation).
+2. In the *File Manager*, choose the collection `uoregon#talapas` on one side and navigate to your folder. Authenticate when asked (Duo).
+3. On the other side, choose the other endpoint: another institution's collection, a GC3F collection if they share one, or **Globus Connect Personal** on your own computer (a small program you install once; it turns your laptop or a lab workstation into an endpoint).
+4. Select files or folders, tick *sync* if the target may already hold some of it, and *Start*.
+
+Globus keeps the task list under *Activity*; a transfer that fails
+because an endpoint went offline resumes when it is back. Shared
+collections (a folder you make visible to a collaborator's Globus
+identity) are how the lab receives and sends data without accounts on
+each other's clusters; ask RACS to enable sharing on a folder under
+`/projects/nereus`.
+
+## Open OnDemand: a browser {#ondemand}
+
+[ondemand.talapas.uoregon.edu](https://ondemand.talapas.uoregon.edu),
+*Files*: browse `/projects/nereus/<duckid>`, view a text file, upload or
+download a file with a click. It is the route from a borrowed computer
+and the quickest way to look at a `web_summary.html` or a PDF without
+copying it. Not for anything over a gigabyte.
+
+## Dropbox and Google Drive: documents, not data {#dropbox}
+
+The lab's Dropbox is for documents, figures and small tables. Three
+things go wrong when data goes there:
+
+- **Sync clients fight with Git and with large files.** A repository inside Dropbox gets corrupted `.git` folders when two machines sync at once; a 50 GB FASTQ folder fills the laptop that syncs it.
+- **A spreadsheet opened from Dropbox rewrites your sample sheet** (dates, gene names, quotes). Keep the TSV in the project repository and edit it in Positron ([File formats](../reference/file_formats.qmd#tables)).
+- **It is not the lab's data record.** Raw data has two copies: yours on Talapas and the lab manager's in UO long-term storage ([the data rule](../learn/gc3f.qmd)). Dropbox is neither.
+
+## Checksums: knowing a copy is a copy {#checksums}
+
+Every large transfer ends with a checksum. GC3F ships an `md5` file with
+each delivery; the archive bundle carries a `.sha256`:
+
+```bash
+md5sum -c md5sum.txt                  # in the delivery folder; prints OK per file
+
+sha256sum -c run1_v0.12.0.tar.sha256  # after copying an archive
+
+md5sum *.fastq.gz > my_md5.txt        # make your own before sending something
+```
+
+A checksum over a 100 GB delivery takes a while: run it as a job
+([run_tool.sh](run_tool.qmd)), which is what the pipelines' stage check
+does.
+
+## Common mistakes
+
+- **Copying to the wrong filesystem.** Raw data goes under `/projects`, not `/scratch` (purged after 90 days) and not `/home` (small) ([storage](talapas.qmd#storage)).
+- **A transfer on the login node that takes an hour** gets killed, or gets you an e-mail from RACS. Globus or a job.
+- **`rsync --delete` without `--dry-run`.**
+- **Forgetting the group.** Files you copy into a lab folder must carry the PIRG group: `chgrp -R is.racs.pirg.nereus <folder>` ([storage](talapas.qmd#storage)).
+- **Sending a path instead of a file.** A collaborator cannot read `/projects/nereus/you/...`; share through Globus or send the file.
+
+## Go deeper
+
+- RACS: [Transferring data](https://uoracs.github.io/talapas2-knowledge-base/) (knowledge base, "data transfer" articles) and [Globus at UO](https://racs.uoregon.edu/).
+- [rsync manual](https://download.samba.org/pub/rsync/rsync.1), [Globus documentation](https://docs.globus.org/).
+- Glossary: [SSH](../reference/glossary.qmd#s), [SSH key](../reference/glossary.qmd#s), [Checksum](../reference/glossary.qmd#c).

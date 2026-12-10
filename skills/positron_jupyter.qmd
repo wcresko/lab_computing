@@ -1,0 +1,203 @@
+---
+title: "Positron and Jupyter"
+subtitle: "Connect the lab's editor to Talapas, run R and Python on a compute node, and work interactively without breaking anything"
+---
+
+The lab uses [Positron](https://positron.posit.co/) (Posit's successor to
+RStudio, built on VS Code, with R and Python as equals) on your own
+computer, connected to Talapas through Remote SSH: the window runs on
+your Mac, and the file explorer, the terminal and every R or Python
+session run on Talapas. Jupyter Lab through Open OnDemand is the
+alternative for Python-heavy work and for a borrowed laptop.
+
+::: callout-important
+## Three rules for interactive work
+
+- **Never save over a pipeline's files.** A pipeline's checkpoints are what it skips on; overwrite one and the next rerun silently builds on your experiment. Save to a folder of your own (`analysis/interactive/`, your home).
+- **Load, do not recompute.** Reading a saved object takes seconds; re-running an hour-long step in a session gives a slightly different answer and no record. If a setting needs to change, change it in the config and rerun the step.
+- **Record what you found.** A session result that changes a setting or a label goes in the project's decision log; provenance folders do not know about sessions.
+:::
+
+## Connect Positron to Talapas {#connect}
+
+Done once, about twenty minutes. Afterwards a Positron window's Explorer
+pane lists your Talapas folders, the editor saves straight to them, and
+the terminal is a Talapas shell.
+
+1. **Install Positron** on your Mac from
+   [positron.posit.co](https://positron.posit.co/download.html). Install
+   nothing on Talapas by hand; Positron does that itself.
+
+2. **Make an SSH key and give it to Talapas.** In the Mac's Terminal
+   (RACS recommends an ed25519 key; off campus, connect to the UO VPN first):
+
+   ```bash
+   ssh-keygen -t ed25519
+
+   ssh-copy-id <duckid>@login.talapas.uoregon.edu
+   ```
+
+   `ssh-copy-id` asks for your DuckID password and Duo once. From then on
+   the key logs you in. [RACS: logging in to Talapas](https://uoracs.github.io/talapas2-knowledge-base/docs/how-to_articles/how-to_login_to_talapas).
+
+3. **Write the two host entries** into `~/.ssh/config` on the Mac. The
+   helper <a href="../tools/positron_setup.sh" download>`tools/positron_setup.sh`</a>
+   prints them filled in with your DuckID and appends them when asked:
+
+   ```bash
+   bash tools/positron_setup.sh <duckid>            # show the entries
+
+   bash tools/positron_setup.sh <duckid> --write    # append them to ~/.ssh/config
+   ```
+
+   `talapas` is a login node, for editing and submitting. `talapas-node`
+   reaches a compute node you hold with `salloc`, for R and Python
+   sessions ([below](#node)). The entries also keep the connection alive
+   (`ServerAliveInterval`) and reuse one Duo approval for every window
+   (`ControlMaster`).
+
+4. **Connect.** In Positron, Command Palette (`Cmd+Shift+P`), *Remote-SSH:
+   Connect to Host*, choose `talapas`. The first connection installs
+   Positron's server into `~/.positron-server` on Talapas (about 300 MB,
+   from your 250 GB home quota) and takes a minute; later ones take seconds.
+
+5. **Open your folder.** *File, Open Folder*, type
+   `/projects/nereus/<duckid>/` and press Enter. The Explorer pane on the
+   left now shows that folder on Talapas; open a file, edit, save. *Terminal,
+   New Terminal* opens a shell on the login node in that folder, where
+   `squeue`, `sbatch` and `git` work as usual. Positron reopens the same
+   folder next time.
+
+6. **Pick the lab R and Python** the first time you start a session
+   (interpreter chooser, top right, *Enter path*), and only ever start a
+   session on `talapas-node`, never on the login node ([below](#node)).
+
+What it looks like when it worked: the bottom-left corner of the window
+says `SSH: talapas`, the Explorer lists `/projects/nereus/<duckid>`, and
+`hostname` in the terminal prints a `login` node. Three things that go
+wrong: the Mac app and the Talapas server disagree on version (update
+Positron on the Mac and reconnect); Duo times out while the server
+installs (connect once in a plain terminal first, then in Positron); or
+the home quota is full (`du -sh ~/.conda ~/.positron-server`, and move
+environments to `/projects`, [Environments](environments.qmd#where)).
+
+Two settings worth adding to Positron's `settings.json` (*Preferences,
+Open User Settings (JSON)*): `"kernelSupervisor.shutdownTimeout": "indefinitely"`
+keeps an R session alive on the node when your laptop sleeps or the Wi-Fi
+drops, so you reconnect to the same objects; and `"remoteSSH.transport": "native"`,
+which lets Positron use your `~/.ssh/config` with its `ProxyCommand` entry
+for the compute node.
+
+## R and Python on a compute node {#node}
+
+The connection above lands on a **login node**, which is fine for
+editing, `git` and `sbatch`, and not for R: anything longer than a few
+seconds does not belong there ([Talapas](talapas.qmd#citizen)). For a
+session that loads an object:
+
+1. **Hold a compute node.** In a Positron terminal on `talapas` (or any
+   SSH shell on a login node):
+
+   ```bash
+   salloc --account=nereus --partition=interactive --cpus-per-task=4 --mem=32G --time=4:00:00
+   ```
+
+   `salloc` prints the node it gave you (`n0123`) and keeps the allocation
+   while that terminal is open. 32 GB opens most objects; ask for 64 GB
+   for several at once. The `interactive` partition allows up to 12 hours.
+
+2. **Connect Positron to that node.** Command Palette, *Remote-SSH:
+   Connect to Host*, choose `talapas-node`. That host entry asks the login
+   node which node your job is on and tunnels there, so you never type a
+   node name. Open the project folder.
+
+3. **Pick the environment as the interpreter.** The interpreter chooser
+   at the top right lists what Positron found; if the environment you
+   want is not there, choose *Select Interpreter*, *Enter path*, and give
+   its `bin/R` or `bin/python` (under `~/.conda/envs/<name>/` or
+   `/projects/nereus/shared/envs/<name>/`). Positron remembers it.
+
+4. **Work.** Plots open in Positron's Plots pane; the Variables pane shows
+   the objects. When the allocation's time runs out the session dies, so
+   save figures as you go. Positron also opens `.ipynb` notebooks on
+   Talapas with the same kernels, if you prefer one tool.
+
+The analysis sites say which objects to open and how:
+[single-cell]({{< var sc >}}/learn/first_run.html#interactive),
+[bulk]({{< var bulk >}}/learn/first_run.html#interactive).
+
+## Jupyter Lab through Open OnDemand {#jupyter}
+
+[Open OnDemand](https://ondemand.talapas.uoregon.edu) is Talapas's web
+portal: a browser, a UO login and Duo, no SSH and nothing to install, so it
+is the route from a borrowed laptop and the natural home of Python
+objects. Under *Interactive Apps* choose **Jupyter Lab**, then:
+
+| Field | What to enter |
+|---|---|
+| Account | your PIRG (`nereus`) |
+| Partition | `interactive` (up to 12 h) or `compute` for longer |
+| Cores / Memory | 4 cores and 32 GB opens most objects; 64 GB for several |
+| Hours | what you will use; the session is killed at the limit |
+
+Jupyter sees an environment only once it is registered as a kernel. Do
+this once per environment, from any Talapas shell:
+
+```bash
+module load miniconda3/20260319
+
+conda activate <python-env>
+
+python -m ipykernel install --user --name <python-env> --display-name "Lab Python (<python-env>)"
+
+conda activate <r-env>
+
+Rscript -e 'IRkernel::installspec(name = "<r-env>", displayname = "Lab R (<r-env>)")'
+```
+
+The kernels then appear in the Jupyter launcher. (`ipykernel` and
+`IRkernel` must be in the recipes.)
+
+## A terminal session instead {#srun}
+
+For scripts, or to debug a failing step, a plain shell on a compute node
+is enough (Positron's terminal on `talapas-node` is one):
+
+```bash
+srun --account=nereus --partition=interactive --cpus-per-task=8 --mem=64G --time=4:00:00 --pty bash
+
+module load miniconda3/20260319
+
+conda activate <env>
+
+cd /projects/nereus/$USER/<project>
+
+R     # or python, or the failing command
+```
+
+This is also how you debug a failing job: load the last good input and
+run the failing script's lines one by one ([SLURM: debugging](slurm.qmd#debug)).
+
+## RStudio {#rstudio}
+
+The lab moved from RStudio to Positron in 2026; everything about R itself
+still applies. If you want RStudio, Open OnDemand's **Desktop** app (a
+full Linux desktop in the browser, on a compute node) has it under
+*Applications, Education*; point it at your environment's `bin/R` with
+`RSTUDIO_WHICH_R`. Turn off *Restore .RData into workspace at startup* so
+stale objects never come back.
+
+## Common questions
+
+- **The object is too big for my session.** Request more memory, or work on a subset.
+- **Positron says the server version does not match.** The Mac app and the server it installs on Talapas must be the same version; update Positron on the Mac and reconnect, it reinstalls `~/.positron-server`.
+- **No R interpreter is listed.** The remote shell did not load the conda module. Give the path by hand (step 3 above) or add `module load miniconda3/20260319` to `~/.bash_profile` on Talapas.
+- **The session vanished when my laptop slept.** Set `kernelSupervisor.shutdownTimeout` as above; the allocation itself still ends at its time limit.
+- **`talapas-node` says "no running job".** The `salloc` ended (time limit, or its terminal closed). Run it again.
+- **Sharing an object with someone without Talapas.** Copy the file and a note of the package version that wrote it; a laptop with the same environment opens it.
+
+## Go deeper
+
+- [Positron Remote SSH documentation](https://positron.posit.co/remote-ssh.html) and [Positron on an HPC cluster](https://rnabioco.github.io/remote-ssh-positron/) (the compute-node pattern `talapas-node` copies).
+- Workshop: [Chapter 9 §9.3]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) covers the same connection with VS Code, which works identically.
+- Glossary: [Positron](../reference/glossary.qmd#p), [Remote-SSH](../reference/glossary.qmd#r), [Interactive session](../reference/glossary.qmd#i), [Open OnDemand](../reference/glossary.qmd#o).

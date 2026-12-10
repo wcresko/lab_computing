@@ -1,0 +1,64 @@
+---
+title: "Getting help"
+subtitle: "Where to ask, what to include, and where to look things up"
+---
+
+## Ask in this order
+
+1. **The three sites.** Search (top right) for the error message or the
+   command. For a failed job, [SLURM: debugging](../skills/slurm.qmd#debug)
+   first; for an analysis step, that step's page on the analysis site
+   ([single-cell]({{< var sc >}}/Troubleshooting.html), [bulk]({{< var bulk >}}/Troubleshooting.html)).
+2. **The lab.** Ask in the lab's channel with the job ID, the command,
+   the last 20 lines of the `.err` log and the output of `seff <jobid>`.
+   Someone has probably hit it before.
+3. **Talapas problems** (accounts, storage, modules, nodes, a shared
+   environment or module tree for the lab, Globus sharing, `--fakeroot`):
+   RACS, through the
+   [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/)
+   or a ticket to the RACS Service Desk (the "Submit a ticket" link on the
+   knowledge base, or e-mail from your UO address). A ticket that gets
+   answered in one round names the job ID, the partition, the command
+   you ran, the full error text and whether it worked before. They cannot
+   help with the analysis itself.
+4. **Sequencing questions** (library prep, a strange delivery, a missing
+   file, the barcode map): GC3F, genomics@uoregon.edu, with the GC3F job
+   id from the delivery e-mail ([GC3F](../learn/gc3f.qmd)).
+5. **Tool problems**: the tool's own forum. Search first; when you post,
+   include `sessionInfo()` (R) or `pip list`/`conda list` (Python), a
+   minimal example and the full error.
+
+## What to include {#include}
+
+| For | Include |
+|---|---|
+| A failed job | job id, partition, the `sbatch` command, `seff` output, the last 40 lines of `.err`, whether it worked before and what changed |
+| An environment problem | the recipe, the full solver or install error, `conda info`, `which R`/`python` |
+| A Positron problem | Positron version (Mac), the host entry used, what the bottom-left corner says, the *Remote-SSH* output panel |
+| A transfer problem | source and target paths, the tool, the size, the error, Globus task id if any |
+
+## Communities
+
+- [Biostars](https://www.biostars.org/): general bioinformatics.
+- [Bioconductor support site](https://support.bioconductor.org/): package authors answer here.
+- [Stack Overflow](https://stackoverflow.com/) for R, Python and bash; [Unix & Linux Stack Exchange](https://unix.stackexchange.com/) for the shell.
+- [Posit Community](https://forum.posit.co/) for Positron, RStudio and Quarto.
+
+## Documentation
+
+| Tool | Docs |
+|---|---|
+| SLURM | [SLURM docs](https://slurm.schedmd.com/documentation.html) and the [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) |
+| conda, Bioconda | [conda user guide](https://docs.conda.io/projects/conda/en/latest/user-guide/), [Bioconda](https://bioconda.github.io/) |
+| Apptainer | [Apptainer user guide](https://apptainer.org/docs/user/latest/) |
+| Positron | [Positron docs](https://positron.posit.co/) |
+| Git | [Pro Git](https://git-scm.com/book), [GitHub docs](https://docs.github.com/) |
+| Quarto | [Quarto guide](https://quarto.org/docs/guide/) |
+| Globus | [Globus docs](https://docs.globus.org/) |
+
+## Courses and books for learning more
+
+- Software Carpentry: [The Unix shell](https://swcarpentry.github.io/shell-novice/), [Version control with Git](https://swcarpentry.github.io/git-novice/), [Programming with R](https://swcarpentry.github.io/r-novice-inflammation/).
+- HPC Carpentry: [Introduction to HPC](https://carpentries-incubator.github.io/hpc-intro/).
+- The lab's own [scRNA-seq workshop]({{< var workshop >}}): the primers, Chapter 9 (SLURM), Chapter 10 (reproducible workflows), Chapter 11 (environments) and the appendices.
+- [R for Data Science](https://r4ds.hadley.nz/) and [The Turing Way](https://book.the-turing-way.org/) on reproducible research.

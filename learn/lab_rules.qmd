@@ -1,0 +1,26 @@
+---
+title: "Lab rules for computing"
+subtitle: "The conventions every project in the Cresko Lab follows, and why each exists"
+---
+
+These are the rules the lab's pipelines enforce or assume, written for
+any project. Most of them exist because someone once lost a week to the
+alternative. Each links to the page that explains the details; the
+analysis sites add the rules specific to their steps
+([single-cell]({{< var sc >}}/learn/lab_rules.html), [bulk]({{< var bulk >}}/learn/lab_rules.html)).
+
+1. **Every delivery has a record.** Before anything is analysed, `delivery_record.txt` sits in the raw-data folder: the GC3F job, who downloaded it, the lab manager's duplicate copy, and the barcode-to-sample map. [GC3F and the lab's data rule](gc3f.qmd).
+2. **One project, one folder, one config.** A project lives in its own folder with its own copy of the workflow, its own config and sample sheet. Two experiments never share a folder. [Data management](data_management.qmd#layout).
+3. **Raw data is linked, never copied**, and never edited. The delivery folder stays as delivered, checksums included. [Data management](data_management.qmd#layout).
+4. **Settings live in a config file, not in scripts and not in your head.** A changed setting is a rerun, never an edited script. The project's provenance folder is the proof of what was used. [Reproducibility](reproducibility.qmd).
+5. **Nothing heavy runs on a login node.** Every analysis step is a SLURM job; one-off commands go through `run_tool.sh`. [Talapas: good citizen](../skills/talapas.qmd#citizen), [run_tool.sh](../skills/run_tool.qmd).
+6. **Software comes from a recipe.** Environments are built from a yml file kept in Git, frozen with a lock file, and shared under `/projects/nereus/shared/envs` when more than one person needs them. Nothing is installed by hand. [Environments](../skills/environments.qmd).
+7. **Interactive sessions explore; they do not produce the numbers in a figure.** When a session changes a label or a threshold, the change goes into the config and the step is rerun, and the reason goes in the decision log. [Positron and Jupyter](../skills/positron_jupyter.qmd).
+8. **Code lives in Git, data does not.** Every project has a repository under the lab's organisation; scripts, config, the decision log and the annotation tables are committed small and often; data, alignments and objects are ignored. [Git](../skills/git.qmd).
+9. **Milestone results are backed up.** Talapas is not backed up. After a result that will be in a talk or a paper: copy the outputs and provenance off the cluster, and package the archive bundle. [Data management](data_management.qmd#keep).
+10. **Scratch is temporary.** Files untouched for 90 days are deleted; nothing that matters lives only on `/scratch`, and everything there carries the PIRG group. [Talapas storage](../skills/talapas.qmd#storage).
+11. **The version is cited.** Methods sections name the pipeline version and commit from the project's provenance, and the public deposit happens before submission. [Reproducibility](reproducibility.qmd).
+12. **Changes to shared code go through a pull request** with the checks passing, a changelog entry and, for anything that changes numbers, a version bump. [Git: pull requests](../skills/git.qmd#pr).
+
+Raw data and unpublished results do not leave the lab without the PI's
+say-so. Human data has its own rules; ask before it touches Talapas.
