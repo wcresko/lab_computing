@@ -98,5 +98,6 @@ idea.
 ## Go deeper
 
 - [Lab rules](lab_rules.qmd); [Data management](data_management.qmd#deposit); [Environments: lock files and containers](../skills/environments.qmd#lockfiles).
-- Workshop: [Chapter 10, reproducible workflows]({{< var workshop >}}/Resources_Folder/Chapter_10_Reproducible_Workflows.html) and [Appendix G, methods template]({{< var workshop >}}/Resources_Folder/Appendix_G_Methods_Template.html).
+- The course book: [Chapter 16, reproducible documents with Quarto]({{< var course >}}/book/chapters/16-quarto-documents.html).
+- Workshop: [Chapter 18, FAIR principles and data sharing]({{< var workshop >}}/Resources_Folder/Chapter_18_FAIR.html) and [Appendix G, methods template]({{< var workshop >}}/Resources_Folder/Appendix_G_Methods_Template.html).
 - Glossary: [Provenance](../reference/glossary.qmd#p), [Reproducible computing](../reference/glossary.qmd#r), [Lockfile](../reference/glossary.qmd#l), [Decision log](../reference/glossary.qmd#d).

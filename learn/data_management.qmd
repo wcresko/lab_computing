@@ -100,8 +100,8 @@ config, sample sheet, software versions and the pipeline commit.
 []{#archive}
 
 **The archive.** A `<project>_<version>.tar` with a `.sha256` next to it
-goes to UO's long-term research storage (LSRS, through a RACS ticket;
-about $35 per TB per year). The analysis sites' `package_results.sh --archive`
+goes to RACS's Large-Scale Research Storage (LSRS: a *Research Storage
+Request* on the RACS Service Desk; $35 per TB per year). The analysis sites' `package_results.sh --archive`
 builds the bundle and the tar; by hand it is `tar -cf` of the three
 folders and `sha256sum`. Verify the copy after the transfer with
 `sha256sum -c`.

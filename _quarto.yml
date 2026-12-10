@@ -12,9 +12,10 @@ project:
     - "skills/*.qmd"
     - "learn/*.qmd"
     - "reference/*.qmd"
+  post-render:
+    - tools/anchors.py   # writes <output-dir>/anchors.txt for the analysis sites' link checker
   resources:
     - ".nojekyll"
-    - "anchors.txt"
     - "config/*"
     - "tools/*"
     - "LICENSE"

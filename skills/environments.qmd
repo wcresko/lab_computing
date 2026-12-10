@@ -92,12 +92,13 @@ conda env list                                              # the shared set, wi
 ```
 
 Maintainers build them with the site's build script
-(`bash envs/build_envs.sh all --shared` in either analysis repository;
-[the copy here](../tools/build_envs.sh)), which sets `umask 002` and
+(`bash envs/build_envs.sh all --shared` in the analysis repository;
+[a reference copy here](../tools/build_envs.sh) shows how, but it runs
+only inside that repository, next to its recipes and `config/config.sh`), which sets `umask 002` and
 the setgid bit so the group can update them. A module tree is the
 other half: `module use /projects/nereus/shared/modulefiles` and a small
 Lmod file per environment that sets `PATH`, so that
-`module load scrnaseq-wf-r` works without conda at all. RACS sets up a
+`module load popgen-2026` works without conda at all. RACS sets up a
 lab Lmod tree on request (a ticket; [Getting help](../reference/help.qmd)).
 
 Users who need their own variant build it under `~/.conda/envs` from the

@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """tools/anchors.py - list every page and anchor of the rendered site.
 
-In plain words: after `quarto render`, write docs/anchors.txt with one line
+In plain words: after `quarto render` (it runs as the project's post-render
+step, so every render writes it), write docs/anchors.txt with one line
 per page ("skills/slurm.html") and one per anchor ("skills/slurm.html#debug"),
 so that the analysis sites' link checker can verify their links to this
-site without crawling it. Run by preflight and by the GitHub Actions check.
-Usage: python3 tools/anchors.py [docs]
+site without crawling it. Also run by preflight and by the GitHub Actions check.
+Usage: python3 tools/anchors.py [docs]   (default: Quarto's output folder, else docs)
 """
 import os, re, sys
-root = sys.argv[1] if len(sys.argv) > 1 else "docs"
+root = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "docs")
 lines = []
 for d, _, fs in os.walk(root):
     for f in sorted(fs):

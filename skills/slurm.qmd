@@ -72,12 +72,13 @@ Submit it with `sbatch count_reads.sbatch`; SLURM prints the job id.
 
 | Partition | Max time | Nodes | Use it for |
 |---|---|---|---|
-| `compute` | 1 day | standard (up to ~500 GB RAM) | Most jobs. |
+| `compute` | 1 day | standard (128 cores, ~500 GB RAM) | Most jobs. |
 | `computelong` | 14 days | standard | Very deep alignments, huge index builds, long simulations. |
-| `memory` | 1 day | up to 4 TB RAM | The few jobs that need it (a 200 000-cell R object, a joint genotyping run). Scarce: use only when needed. |
+| `memory`, `memorylong` | 1 / 14 days | 1 to 4 TB RAM | The few jobs that need it (a 200 000-cell R object, a genome assembly, a joint genotyping run). Scarce: use only when needed. |
 | `gpu`, `gpulong` | 1 / 14 days | A100 GPUs | Deep-learning tools (scVI, CellBender, AlphaFold). Add `--gres=gpu:1`. |
-| `interactive` | 12 hours | standard | `srun --pty bash` and `salloc` sessions for exploring results. |
-| `preempt` | until pre-empted | spare nodes | Cheap reruns of checkpointed jobs you do not mind restarting. |
+| `interactive` | 12 hours | smaller, older nodes (28 cores, 128 to 256 GB) | `srun --pty bash` and `salloc` sessions for exploring results. |
+| `interactivegpu` | 8 hours | one A100 node | Trying out a GPU tool interactively. |
+| `preempt` | until pre-empted | most nodes, including other groups' condo nodes | Cheap reruns of checkpointed jobs you do not mind restarting; a job is cancelled when the nodes' owners need them. |
 
 Limits change; `sinfo -s` shows the current list. The lab's pipelines set
 a default partition in their config and a per-step override.

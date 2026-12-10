@@ -3,10 +3,11 @@
 The computing every Cresko Laboratory (University of Oregon) analysis rests
 on: the command line, the Talapas2 cluster and SLURM, software environments
 and containers, Positron, Git, moving files, data management from the
-sequencing core to the archive, and reproducibility. It is the first of the
-lab's three sites; the analyses themselves are on the single-cell and bulk
-sites rendered from [lab_rnaseq_atacseq](https://github.com/wcresko/lab_rnaseq_atacseq),
-which link back here.
+sequencing core to the archive, and reproducibility. It applies to every
+project in the lab, whatever the data. The analysis pipelines have sites of
+their own that link back here; today those are the single-cell and bulk
+RNA-seq/ATAC-seq sites rendered from
+[lab_rnaseq_atacseq](https://github.com/wcresko/lab_rnaseq_atacseq).
 
 **Site:** https://wcresko.github.io/lab_computing/ (rendered from `docs/`,
 served by GitHub Pages).
@@ -18,7 +19,7 @@ served by GitHub Pages).
 | `skills/` | one page per skill: first two weeks, command line, moving files, Talapas, SLURM, environments, Positron and Jupyter, Git, run_tool.sh |
 | `learn/` | why a cluster, data management, GC3F and the data rule, lab rules, reproducibility, offboarding |
 | `reference/` | cheat sheets, the computing glossary (from `config/glossary.tsv`), file formats, getting help, changelog |
-| `tools/` | `glossary_build.py`, `check_links.py`, `format_code_blocks.py`, `preflight.sh`, `anchors.py`; copies of `positron_setup.sh`, `run_tool.sh`, `build_envs.sh` for download |
+| `tools/` | `glossary_build.py`, `check_links.py`, `format_code_blocks.py`, `preflight.sh`, `anchors.py`; `positron_setup.sh` (runs anywhere); reference copies of the analysis repository's `run_tool.sh` and `build_envs.sh`, which run only inside that repository |
 | `config/` | `glossary.tsv` (term, tags, definition), `delivery_record_template.txt` |
 | `images/` | the Git and SLURM diagrams from the lab workshop |
 
@@ -28,7 +29,7 @@ served by GitHub Pages).
 python3 tools/glossary_build.py --site core --out reference/_glossary.md   # if config/glossary.tsv changed
 python3 tools/format_code_blocks.py        # one blank line between commands in every bash block
 bash tools/preflight.sh                    # syntax, generated files, links in the last render
-quarto render                              # builds docs/ and docs/anchors.txt
+quarto render                              # builds docs/; its post-render step writes docs/anchors.txt
 git add -A && git commit -m "render site" && git push
 ```
 

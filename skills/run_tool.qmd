@@ -10,7 +10,9 @@ belongs in a job. Writing a batch script for every such thing is a
 chore, so the lab's pipelines carry a wrapper,
 <a href="../tools/run_tool.sh" download>`tools/run_tool.sh`</a>, that
 turns one command into one job with the lab's account, partition and
-mail settings. Keep a copy in any project of your own.
+mail settings. It reads the pipeline's `config/config.sh`, so it runs
+only from a pipeline checkout; in any other project use the
+[plain `sbatch --wrap` version or the `job` shell function](#bare) below.
 
 ## Using it {#usage}
 

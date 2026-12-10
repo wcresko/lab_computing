@@ -5,8 +5,8 @@ subtitle: "Where to ask, what to include, and where to look things up"
 
 ## Ask in this order
 
-1. **The three sites.** Search (top right) for the error message or the
-   command. For a failed job, [SLURM: debugging](../skills/slurm.qmd#debug)
+1. **This site and the analysis sites.** Search (top right; each site
+   searches only itself) for the error message or the command. For a failed job, [SLURM: debugging](../skills/slurm.qmd#debug)
    first; for an analysis step, that step's page on the analysis site
    ([single-cell]({{< var sc >}}/Troubleshooting.html), [bulk]({{< var bulk >}}/Troubleshooting.html)).
 2. **The lab.** Ask in the lab's channel with the job ID, the command,
@@ -16,8 +16,8 @@ subtitle: "Where to ask, what to include, and where to look things up"
    environment or module tree for the lab, Globus sharing, `--fakeroot`):
    RACS, through the
    [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/)
-   or a ticket to the RACS Service Desk (the "Submit a ticket" link on the
-   knowledge base, or e-mail from your UO address). A ticket that gets
+   or a ticket on the [RACS Service Desk](https://hpcrcf.atlassian.net/servicedesk/customer/portal/1)
+   (or e-mail `racs@uoregon.edu` from your UO address). A ticket that gets
    answered in one round names the job ID, the partition, the command
    you ran, the full error text and whether it worked before. They cannot
    help with the analysis itself.

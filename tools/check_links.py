@@ -8,7 +8,7 @@ are checked too: against a local render when one is present under the given
 root (docs/sc, docs/bulk), otherwise against the anchors.txt that each site
 publishes (tools/anchors.py), fetched from the live site or given with
 --anchors URL=FILE. Exit 1 with a list of broken links otherwise. Used by
-preflight, tools/render_all.sh and .github/workflows/checks.yml.
+tools/preflight.sh and .github/workflows/checks.yml.
 Usage: python3 tools/check_links.py [docs] [--anchors https://…/lab_computing=/path/anchors.txt] [--offline]
 """
 import os, re, sys, html, urllib.request

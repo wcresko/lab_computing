@@ -14,7 +14,7 @@
 #
 # Afterwards, in Positron: Remote-SSH: Connect to Host -> talapas (editing) or
 # talapas-node (after `salloc ...` in a talapas terminal). See
-# learn/onboarding.qmd#positron and learn/interactive.qmd#positron.
+# skills/positron_jupyter.qmd#connect and skills/positron_jupyter.qmd#node.
 # =============================================================================
 set -euo pipefail
 duckid="${1:-}"

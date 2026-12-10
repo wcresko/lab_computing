@@ -12,8 +12,10 @@ managing data from the sequencing core to the archive. Every page here
 applies whether you are running the lab's single-cell pipeline, the bulk
 pipeline, a population-genomics job or a script of your own.
 
-The analyses themselves live on two sister sites, rendered from one
-repository, which link back here wherever a step needs one of these skills:
+Each of the lab's analysis pipelines has its own site, which links back
+here wherever a step needs one of these skills. Today there are two, the
+single-cell and bulk RNA-seq/ATAC-seq sites, rendered from one repository;
+pipelines for other kinds of data will get sites of their own.
 
 ::: {.grid}
 

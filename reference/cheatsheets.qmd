@@ -3,7 +3,9 @@ title: "Cheat sheets"
 subtitle: "One- or two-page references to keep open while you work"
 ---
 
-Collected from the [lab scRNA-seq workshop]({{< var workshop >}}/Cheat_Sheets.html).
+Collected from the [lab scRNA-seq workshop]({{< var workshop >}}/Cheat_Sheets.html)
+and the [course book's reference appendices]({{< var course >}}/book/) (Unix, regular
+expressions, R, Python, Git, SLURM).
 The analysis-specific sheets (Seurat, Signac, DESeq2, the bulk tools) are
 on the analysis sites: [single-cell]({{< var sc >}}/learn/cheatsheets.html),
 [bulk]({{< var bulk >}}/learn/cheatsheets.html).
@@ -39,7 +41,7 @@ on the analysis sites: [single-cell]({{< var sc >}}/learn/cheatsheets.html),
 
 ## Plotting & rendering {#plotting}
 
--   [`ggplot2` Cheat Sheet](https://rstudio.github.io/cheatsheets/data-visualization.pdf) — the grammar of graphics behind every figure in the tutorials.
+-   [`ggplot2` Cheat Sheet](https://rstudio.github.io/cheatsheets/data-visualization.pdf) — the grammar of graphics behind most of the lab's figures.
 -   [`dplyr` Data Transformation Cheat Sheet](https://rstudio.github.io/cheatsheets/data-transformation.pdf) — `filter`/`mutate`/`group_by`/`summarise`.
 -   [`tidyr` Data Tidying Cheat Sheet](https://rstudio.github.io/cheatsheets/tidyr.pdf) — `pivot_longer`/`pivot_wider` for reshaping result tables.
 -   [`patchwork` quick reference](https://patchwork.data-imaginist.com/articles/patchwork.html) — composing multi-panel figures (`p1 | p2`, `+ plot_layout()`).
@@ -47,7 +49,7 @@ on the analysis sites: [single-cell]({{< var sc >}}/learn/cheatsheets.html),
 
 ## Authoring, reproducibility & version control {#authoring}
 
--   [Quarto / Markdown Basics](https://quarto.org/docs/authoring/markdown-basics.html) — the markup the tutorials and this site are written in.
+-   [Quarto / Markdown Basics](https://quarto.org/docs/authoring/markdown-basics.html) — the markup the lab's reports and this site are written in.
 -   [RStudio Quarto Cheat Sheet (PDF)](https://rstudio.github.io/cheatsheets/quarto.pdf) — chunk options, YAML headers, output formats.
 -   [Git Cheat Sheet](https://education.github.com/git-cheat-sheet-education.pdf) — clone/commit/branch/push, the daily workflow.
 -   [LaTeX Math Cheat Sheet](https://wch.github.io/latexsheet/) — for equations in chapters and methods sections.

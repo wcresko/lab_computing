@@ -5,7 +5,8 @@ In plain words:
   The glossary is one tab-separated file (term, tags, definition). Each site
   shows the terms tagged for it: `sc` on the single-cell site, `bulk` on the
   bulk site, `core` on the lab computing handbook. This script writes the
-  markdown that learn/glossary.qmd includes, one section per letter, and
+  markdown that the glossary page includes (reference/glossary.qmd here,
+  learn/glossary.qmd on the analysis sites), one section per letter, and
   rewrites links in the definitions so that a term shown on one site never
   points at a page that only exists on another.
 
