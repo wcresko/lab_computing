@@ -23,6 +23,7 @@ jobs:
       - name: preflight (syntax, glossary, code blocks, versions)
         run: bash tools/preflight.sh
       - uses: quarto-dev/quarto-actions/setup@v2
+        with: { version: "1.9.38" }
       - name: render the site to a scratch folder
         run: quarto render --output-dir _site_check 2>&1 | tee render.log
       - name: no render warnings

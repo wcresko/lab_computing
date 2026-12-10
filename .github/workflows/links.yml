@@ -1,0 +1,34 @@
+# .github/workflows/links.yml - weekly check of every external link on the site
+#
+# In plain words: once a week (and on demand from the Actions tab), render
+# the site and try every outside link: RACS pages, Globus, the course, the
+# analysis sites, tool documentation. A link that has moved or died fails
+# the run, and GitHub e-mails the repository's watchers. Internal links are
+# checked on every push by checks.yml.
+name: external-links
+on:
+  schedule:
+    - cron: "17 15 * * 1"     # Mondays, 07:17 Pacific
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with: { version: "1.9.38" }
+      - name: render
+        run: quarto render --output-dir _site
+      - name: external links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 30 --max-retries 3
+            --accept 200,206,403,429
+            --exclude-path _site/site_libs
+            --exclude '^https://github.com/wcresko/lab_computing/(edit|issues/new)'
+            --exclude '^mailto:'
+            '_site/**/*.html'
+          fail: true
