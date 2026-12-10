@@ -1061,7 +1061,7 @@
     "href": "skills/git.html#clone",
     "title": "Git and GitHub",
     "section": "Starting a project from a lab repository",
-    "text": "Starting a project from a lab repository\ncd /projects/nereus/${USER}\n\nmkdir -p pipefish_embryo_2026_cmh && cd pipefish_embryo_2026_cmh\n\ngit clone git@github.com:wcresko/scrnaseq_pipeline.git workflow\n\ncd workflow\n\ngit log -1 --oneline        # note this commit\nThe analysis sites have a new_project.sh that does this and lays out the rest of the folder (Data management)."
+    "text": "Starting a project from a lab repository\ncd /projects/nereus/${USER}\n\nmkdir -p pipefish_embryo_2026_cmh && cd pipefish_embryo_2026_cmh\n\ngit clone git@github.com:wcresko/lab_rnaseq_atacseq.git workflow\n\ncd workflow\n\ngit log -1 --oneline        # note this commit\nThe analysis sites have a new_project.sh that does this and lays out the rest of the folder (Data management)."
   },
   {
     "objectID": "skills/git.html#pull",

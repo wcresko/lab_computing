@@ -55,7 +55,7 @@ cd /projects/nereus/${USER}
 
 mkdir -p pipefish_embryo_2026_cmh && cd pipefish_embryo_2026_cmh
 
-git clone git@github.com:wcresko/scrnaseq_pipeline.git workflow
+git clone git@github.com:wcresko/lab_rnaseq_atacseq.git workflow
 
 cd workflow
 

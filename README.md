@@ -5,7 +5,7 @@ on: the command line, the Talapas2 cluster and SLURM, software environments
 and containers, Positron, Git, moving files, data management from the
 sequencing core to the archive, and reproducibility. It is the first of the
 lab's three sites; the analyses themselves are on the single-cell and bulk
-sites rendered from [scrnaseq_pipeline](https://github.com/wcresko/scrnaseq_pipeline),
+sites rendered from [lab_rnaseq_atacseq](https://github.com/wcresko/lab_rnaseq_atacseq),
 which link back here.
 
 **Site:** https://wcresko.github.io/lab_computing/ (rendered from `docs/`,

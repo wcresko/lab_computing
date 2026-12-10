@@ -1,7 +1,7 @@
 # Cresko Lab computing handbook: the core computational skills site.
 # Render the whole site (docs/ is what GitHub Pages serves):
 #   quarto render
-# The analysis sites (single-cell, bulk) live in github.com/wcresko/scrnaseq_pipeline
+# The analysis sites (single-cell, bulk) live in github.com/wcresko/lab_rnaseq_atacseq
 # and link here; their URLs are in _variables.yml.
 
 project:
@@ -88,9 +88,9 @@ website:
             text: "Changelog and versions"
       - text: "Analysis sites"
         menu:
-          - href: https://wcresko.github.io/scrnaseq_pipeline/sc/
+          - href: https://wcresko.github.io/lab_rnaseq_atacseq/sc/
             text: "Single-cell analysis (scRNA-seq, scATAC-seq)"
-          - href: https://wcresko.github.io/scrnaseq_pipeline/bulk/
+          - href: https://wcresko.github.io/lab_rnaseq_atacseq/bulk/
             text: "Bulk analysis (RNA-seq, ATAC-seq)"
     right:
       - icon: github

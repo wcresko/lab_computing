@@ -1,7 +1,7 @@
 # Shared values for shortcodes: {{< var sc >}}, {{< var bulk >}}, {{< var workshop >}}, {{< var version >}}
-# The two analysis sites, rendered from github.com/wcresko/scrnaseq_pipeline. Change here if they move.
-sc: "https://wcresko.github.io/scrnaseq_pipeline/sc"
-bulk: "https://wcresko.github.io/scrnaseq_pipeline/bulk"
+# The two analysis sites, rendered from github.com/wcresko/lab_rnaseq_atacseq. Change here if they move.
+sc: "https://wcresko.github.io/lab_rnaseq_atacseq/sc"
+bulk: "https://wcresko.github.io/lab_rnaseq_atacseq/bulk"
 # The lab's scRNA-seq workshop site (github.com/wcresko/scRNAseq_tutorial).
 workshop: "https://wcresko.github.io/scRNAseq_tutorial"
 # Handbook version: keep equal to the VERSION file (bump both; see CHANGELOG.md).

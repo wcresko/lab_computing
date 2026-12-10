@@ -4341,11 +4341,11 @@ display: none;
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis-sites">    
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/sc/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/">
  <span class="dropdown-text">Single-cell analysis (scRNA-seq, scATAC-seq)</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://wcresko.github.io/scrnaseq_pipeline/bulk/">
+    <a class="dropdown-item" href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/">
  <span class="dropdown-text">Bulk analysis (RNA-seq, ATAC-seq)</span></a>
   </li>  
     </ul>
@@ -4418,7 +4418,7 @@ display: none;
 <section id="ask-in-this-order" class="level2">
 <h2 class="anchored" data-anchor-id="ask-in-this-order">Ask in this order</h2>
 <ol type="1">
-<li><strong>The three sites.</strong> Search (top right) for the error message or the command. For a failed job, <a href="../skills/slurm.html#debug">SLURM: debugging</a> first; for an analysis step, that step’s page on the analysis site (<a href="https://wcresko.github.io/scrnaseq_pipeline/sc/Troubleshooting.html">single-cell</a>, <a href="https://wcresko.github.io/scrnaseq_pipeline/bulk/Troubleshooting.html">bulk</a>).</li>
+<li><strong>The three sites.</strong> Search (top right) for the error message or the command. For a failed job, <a href="../skills/slurm.html#debug">SLURM: debugging</a> first; for an analysis step, that step’s page on the analysis site (<a href="https://wcresko.github.io/lab_rnaseq_atacseq/sc/Troubleshooting.html">single-cell</a>, <a href="https://wcresko.github.io/lab_rnaseq_atacseq/bulk/Troubleshooting.html">bulk</a>).</li>
 <li><strong>The lab.</strong> Ask in the lab’s channel with the job ID, the command, the last 20 lines of the <code>.err</code> log and the output of <code>seff &lt;jobid&gt;</code>. Someone has probably hit it before.</li>
 <li><strong>Talapas problems</strong> (accounts, storage, modules, nodes, a shared environment or module tree for the lab, Globus sharing, <code>--fakeroot</code>): RACS, through the <a href="https://uoracs.github.io/talapas2-knowledge-base/">Talapas Knowledge Base</a> or a ticket to the RACS Service Desk (the “Submit a ticket” link on the knowledge base, or e-mail from your UO address). A ticket that gets answered in one round names the job ID, the partition, the command you ran, the full error text and whether it worked before. They cannot help with the analysis itself.</li>
 <li><strong>Sequencing questions</strong> (library prep, a strange delivery, a missing file, the barcode map): GC3F, genomics@uoregon.edu, with the GC3F job id from the delivery e-mail (<a href="../learn/gc3f.html">GC3F</a>).</li>
