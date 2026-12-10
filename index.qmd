@@ -44,6 +44,20 @@ the shared differential expression engine, enrichment, deconvolution.
 
 :::
 
+## The lab's data, and where each workflow lives {#data-types}
+
+The skills here are the same for every kind of data. What differs is the
+analysis, and only some kinds have a lab pipeline with a site of its own.
+
+| Data | Analysis | Where to go |
+|---|---|---|
+| Single-cell RNA-seq, single-nucleus and scATAC-seq, Multiome | lab pipeline | [Single-cell site]({{< var sc >}}/) |
+| Bulk RNA-seq and bulk ATAC-seq | lab pipeline | [Bulk site]({{< var bulk >}}/) |
+| RAD-seq and other reduced-representation libraries, population genomics | your own project | [Starting a project](skills/new_project.qmd), then ask Bill which published workflow to follow |
+| Whole-genome resequencing, variant calling | your own project | [Starting a project](skills/new_project.qmd) |
+| Genome assembly and annotation (PacBio, Nanopore) | your own project | [Starting a project](skills/new_project.qmd); long jobs on `computelong` or `memory` ([SLURM](skills/slurm.qmd#partitions)) |
+| Imaging, morphometrics, phenotypes, anything else | your own project | [Starting a project](skills/new_project.qmd); most of it runs on a laptop ([when not to use the cluster](learn/why_cluster.qmd#not)) |
+
 ## Where to start
 
 ::: {.grid}
@@ -54,6 +68,11 @@ in order. It takes you from a terminal on your own computer to a job
 running on Talapas, with Positron connected and your data where it belongs.
 
 [Start here](skills/first_two_weeks.qmd){.btn .btn-primary}
+
+The fundamentals behind this site (the shell, R, Python, Git, Quarto,
+Talapas) are taught in Bill's graduate course,
+[Foundational Computational Tools for Bioengineers]({{< var course >}}/);
+its [book]({{< var course >}}/book/) is the place to learn any of them properly.
 :::
 
 ::: {.g-col-12 .g-col-md-6}
@@ -62,7 +81,8 @@ running on Talapas, with Positron connected and your data where it belongs.
 [Talapas](skills/talapas.qmd), [SLURM](skills/slurm.qmd),
 [environments and containers](skills/environments.qmd),
 [Positron and Jupyter](skills/positron_jupyter.qmd), [Git](skills/git.qmd),
-and [running one-off commands as jobs](skills/run_tool.qmd).
+[running one-off commands as jobs](skills/run_tool.qmd), and
+[starting a project of your own](skills/new_project.qmd).
 :::
 
 :::
@@ -72,7 +92,7 @@ and [running one-off commands as jobs](skills/run_tool.qmd).
 | Menu | What is in it | Read it when |
 |---|---|---|
 | **Skills** | How to do each thing: a page per skill, with the commands, the lab's conventions and what goes wrong | you need to do it |
-| **Learn** | Why: [why a cluster](learn/why_cluster.qmd), [data management](learn/data_management.qmd), [the sequencing core and the data rule](learn/gc3f.qmd), [lab rules](learn/lab_rules.qmd), [reproducibility](learn/reproducibility.qmd), [offboarding](learn/offboarding.qmd) | before the first real project, and before leaving |
+| **Learn** | Why: [why a cluster](learn/why_cluster.qmd), [data management](learn/data_management.qmd), [the sequencing core and the data rule](learn/gc3f.qmd), [lab rules](learn/lab_rules.qmd), [AI assistants and data](learn/ai_and_data.qmd), [reproducibility](learn/reproducibility.qmd), [offboarding](learn/offboarding.qmd) | before the first real project, and before leaving |
 | **Reference** | Lookup: [cheat sheets](reference/cheatsheets.qmd), the [computing glossary](reference/glossary.qmd), [file formats](reference/file_formats.qmd), [getting help](reference/help.qmd), the [changelog](reference/changelog.qmd) | while you work |
 
 ::: {.callout-tip}

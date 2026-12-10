@@ -7,34 +7,59 @@ Talapas login nodes are shared and small; anything that takes more than a
 few minutes or more than a few gigabytes of memory (a checksum over a
 delivery, a conda build, an index, a big `tar` or `rsync`, an R script)
 belongs in a job. Writing a batch script for every such thing is a
-chore, so the lab's pipelines carry a wrapper,
+chore, so the lab keeps a wrapper,
 <a href="../tools/run_tool.sh" download>`tools/run_tool.sh`</a>, that
-turns one command into one job with the lab's account, partition and
-mail settings. It reads the pipeline's `config/config.sh`, so it runs
-only from a pipeline checkout; in any other project use the
-[plain `sbatch --wrap` version or the `job` shell function](#bare) below.
+turns one command into one job with the lab's account and partition. It
+works in any folder: in a project of your own, in a lab pipeline
+checkout, or in your home directory.
+
+## Install it once {#install}
+
+```bash
+mkdir -p ~/bin
+
+curl -L -o ~/bin/run_tool.sh https://wcresko.github.io/lab_computing/tools/run_tool.sh
+
+chmod +x ~/bin/run_tool.sh
+```
+
+The default Talapas `~/.bash_profile` puts `~/bin` on `PATH`, so
+`run_tool.sh` now works from any folder; if `which run_tool.sh` prints
+nothing, add `export PATH=$HOME/bin:$PATH` to `~/.bash_profile`. The lab pipelines ship the same file as `tools/run_tool.sh`.
 
 ## Using it {#usage}
 
-From a pipeline checkout (it reads `config/config.sh` for the account,
-partition and log folder):
+Run it from the folder the command should run in; the job starts there:
 
 ```bash
-tools/run_tool.sh md5sum -c raw/GC3F_1234/md5sum.txt
+run_tool.sh md5sum -c raw/GC3F_1234/md5sum.txt
 
-tools/run_tool.sh --cpus 8 --mem 64G --time 12:00:00 tools/make_ortholog_table.R genespace
+run_tool.sh --cpus 8 --mem 64G --time 12:00:00 Rscript scripts/fit_models.R
 
-tools/run_tool.sh --env r Rscript tools/compare_runs.R runA runB      # activates the R environment first
+run_tool.sh --env popgen-2026 python scripts/summarise.py      # activates that conda environment first
 
-tools/run_tool.sh --time 04:00:00 rsync -a /projects/nereus/$USER/run1/analysis/output/ /projects/nereus/shared/archive/run1/
+run_tool.sh --time 04:00:00 rsync -a analysis/output/ /projects/nereus/shared/archive/run1/
+
+run_tool.sh --dry-run tar -cf run1.tar analysis/output         # print the sbatch command, submit nothing
 ```
 
-- Options before the command: `--cpus N --mem SIZE --time HH:MM:SS --env r|py|atac|bulk --name JOB`. Default: 4 CPUs, 16 GB, 4 hours.
+- Options before the command: `--cpus N --mem SIZE --time HH:MM:SS --env NAME --name JOB --partition P --dry-run`. Default: 4 CPUs, 16 GB, 4 hours, partition `compute`, account `nereus`.
 - `.sh`, `.R` and `.py` files are run with `bash`, `Rscript` and `python`; anything else is run as typed.
-- Output goes to `${LOGS}/tool_<name>_<jobid>.out`; the script prints the job id and the log path.
-- The partition is `PART_TOOLS` from the config (falls back to the default partition).
+- Output goes to `logs/tool_<name>_<jobid>.out` under the folder you ran it from; the script prints the job id and the log path.
+- Change the defaults for yourself in `~/.bash_profile`: `RUN_TOOL_ACCOUNT`, `RUN_TOOL_PARTITION`, `RUN_TOOL_LOGS`, and `RUN_TOOL_MAIL` for an e-mail when a job fails.
 
-## Without a pipeline checkout {#bare}
+## Inside a lab pipeline {#pipeline}
+
+In a checkout of a lab pipeline (a folder with `config/config.sh` and
+`scripts/`), the wrapper reads the pipeline's config instead: the account
+from `PIRG`, the partition from `PART_TOOLS`, the log folder from `LOGS`,
+and `--env r|py|atac|bulk` activates the environment the config names.
+
+```bash
+tools/run_tool.sh --env r Rscript tools/compare_runs.R runA runB
+```
+
+## Without the wrapper {#bare}
 
 The same thing with plain `sbatch --wrap`, which is all the wrapper does:
 
@@ -45,22 +70,13 @@ sbatch --account=nereus --partition=compute --cpus-per-task=4 --mem=16G --time=0
        --job-name=md5 --output=logs/md5_%j.out --wrap="cd $PWD && md5sum -c md5sum.txt"
 ```
 
-A shell function in `~/.bash_profile` makes it one word:
-
-```bash
-job() { sbatch --account=nereus --partition=compute --cpus-per-task=4 --mem=16G --time=04:00:00 \
-        --job-name="$1" --output="logs/$1_%j.out" --wrap="cd $PWD && ${*:2}"; }
-
-# then:
-job md5 md5sum -c md5sum.txt
-```
-
 ## When not to {#not}
 
 - Anything that needs you to type: an interactive session instead ([Positron and Jupyter](positron_jupyter.qmd#srun)).
-- Anything that is itself a pipeline step: the pipeline's own submit scripts, which chain the jobs and record provenance.
+- Anything that is itself a step of an analysis: a batch script of its own ([SLURM](slurm.qmd#script)), or the pipeline's submit scripts, which chain the jobs and record provenance.
 - `git`, editing, `ls`, `head`, `grep` on a small file: the login node is for these.
 
 ## Go deeper
 
 - [SLURM](slurm.qmd#commands) for `sbatch --wrap`, dependencies and arrays; [Talapas: good citizen](talapas.qmd#citizen) for which things go where.
+- The course book: [Chapter 20, HPC on Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) and [Appendix I, SLURM reference]({{< var course >}}/book/chapters/appendix-I-slurm.html).

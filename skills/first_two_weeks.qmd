@@ -9,12 +9,37 @@ connected to it, an environment built from a recipe, one job run through
 SLURM, and your project folder laid out the way the lab expects. The
 analysis-specific onboarding (a first run of a pipeline on test data) is
 on the analysis site you will use: [single-cell]({{< var sc >}}/learn/first_run.html)
-or [bulk]({{< var bulk >}}/learn/first_run.html).
+or [bulk]({{< var bulk >}}/learn/first_run.html); for any other kind of
+data, [Starting a project of your own](new_project.qmd).
+
+::: callout-tip
+## Before you start: the course
+
+This site teaches the lab's way of doing things, not the fundamentals.
+If you have not taken Bill's graduate course, work through its book
+alongside the first week: [Chapter 2, your toolkit]({{< var course >}}/book/chapters/02-your-toolkit.html)
+(installing Positron, R, Python and Git), and
+[Chapters 5 to 7]({{< var course >}}/book/chapters/05-unix-fundamentals.html)
+on the Unix shell. The rest of the [book]({{< var course >}}/book/) is
+the reference for every skill here.
+:::
+
+::: callout-note
+## On a Windows laptop
+
+The commands on this site are for a Unix shell. On Windows, install
+**WSL** (Windows Subsystem for Linux, with Ubuntu) and type them in its
+terminal; `ssh`, `scp`, `rsync` and `git` all work there. Install
+Positron, R and Python as ordinary Windows applications, not inside
+Ubuntu. The course's [Chapter 2]({{< var course >}}/book/chapters/02-your-toolkit.html#sec-which-side)
+explains which side of WSL your files are on. Where a page says *the
+Mac's Terminal*, use the Ubuntu terminal; where it says `Cmd`, use `Ctrl`.
+:::
 
 ## Week 1: the terminal, the cluster, your editor
 
 1. **Accounts.** A Talapas account under the lab's `nereus` PIRG, access
-   to the lab's GitHub organisation, the lab Slack.
+   to the lab's GitHub organisation, the lab's Microsoft Teams.
    [Getting started on Talapas](talapas.qmd#account).
 2. **The command line, on your own computer first.** [The command line](command_line.qmd):
    files and folders, paths, a handful of commands, pipes and wildcards.
@@ -39,9 +64,11 @@ or [bulk]({{< var bulk >}}/learn/first_run.html).
    request. Make one small documentation pull request to this site.
 9. **Lay out your project folder** the lab way, with raw data, a
    workflow checkout, outputs and provenance in their places.
-   [Data management](../learn/data_management.qmd#layout). Read the
+   [Starting a project of your own](new_project.qmd) makes it in one
+   command; [Data management](../learn/data_management.qmd#layout) says why. Read the
    [lab's data rule](../learn/gc3f.qmd) before any data arrives.
-10. **Read the [lab rules](../learn/lab_rules.qmd)** and
+10. **Read the [lab rules](../learn/lab_rules.qmd)**,
+    [AI assistants and the lab's data](../learn/ai_and_data.qmd) and
     [Reproducibility](../learn/reproducibility.qmd); they explain why the
     folder layout, the config files and the provenance folders look as
     they do.
@@ -72,3 +99,4 @@ Not everyone needs the whole two weeks.
 - The [cheat sheets](../reference/cheatsheets.qmd) are what you keep open while working.
 - [Getting help](../reference/help.qmd) says who to ask and what to include.
 - When a job fails: [SLURM: debugging a failed job](slurm.qmd#debug).
+- Before you paste anything into an AI assistant: [AI assistants and the lab's data](../learn/ai_and_data.qmd).

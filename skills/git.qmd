@@ -156,6 +156,7 @@ Commit small and often; push at the end of every working day
 
 ## Go deeper
 
+- The course book: [Chapter 19, version control with Git and GitHub]({{< var course >}}/book/chapters/19-git-github.html) and [Appendix H, Git reference]({{< var course >}}/book/chapters/appendix-H-git.html).
 - [Pro Git](https://git-scm.com/book) [@chacon2014progit], chapters 2 and 3; the [GitHub Git cheat sheet](https://education.github.com/git-cheat-sheet-education.pdf).
 - Workshop: [Appendix D]({{< var workshop >}}/Resources_Folder/Appendix_D_Git_GitHub.html).
 - Glossary: [Repository](../reference/glossary.qmd#r), [Commit](../reference/glossary.qmd#c), [Branch](../reference/glossary.qmd#b), [Pull request](../reference/glossary.qmd#p).

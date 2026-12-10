@@ -135,6 +135,7 @@ does.
 
 ## Go deeper
 
+- The course book: [Chapter 20]({{< var course >}}/book/chapters/20-hpc-talapas.html) (moving files on and off Talapas) and [Chapter 3]({{< var course >}}/book/chapters/03-computing-at-uo.html) (OneDrive, Dropbox and where to store work at UO).
 - RACS: [Transferring data](https://uoracs.github.io/talapas2-knowledge-base/) (knowledge base, "data transfer" articles) and [Globus at UO](https://racs.uoregon.edu/).
 - [rsync manual](https://download.samba.org/pub/rsync/rsync.1), [Globus documentation](https://docs.globus.org/).
 - Glossary: [SSH](../reference/glossary.qmd#s), [SSH key](../reference/glossary.qmd#s), [Checksum](../reference/glossary.qmd#c).

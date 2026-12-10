@@ -1,0 +1,71 @@
+---
+title: "AI assistants and the lab's data"
+subtitle: "Which data may go into which AI tool, how to use an assistant without being misled by it, and how its help is recorded"
+---
+
+AI coding assistants (Claude, ChatGPT, Copilot and the ones built into
+Positron and VS Code) are good at explaining an error, drafting a script
+and suggesting the command you forgot. They are also confidently wrong
+often enough that their output is a draft, never a result. This page is
+the lab's rules for using them: what may be pasted where, how generated
+code is checked, and how its use is recorded. The course book covers the
+same ground at length in
+[Chapter 18, coding with AI assistants]({{< var course >}}/book/chapters/18-ai-assisted-coding.html).
+
+## UO's data classes {#classes}
+
+UO classifies data by the harm its exposure would do, and the class
+decides where it may be stored and which tools may touch it. The
+authoritative list of which service is approved for which class is
+UO's [AI Service Offerings](https://service.uoregon.edu/TDClient/2030/Portal/KB/Article/140911/AI-Service-Offerings)
+page; the course's [Chapter 3]({{< var course >}}/book/chapters/03-computing-at-uo.html#sec-data-classification)
+summarises the policy.
+
+| Class | In this lab | May go into |
+|---|---|---|
+| **Green** (low risk) | your code and scripts, published data and sequences, public references, made-up example rows | any AI tool |
+| **Amber** (medium risk) | unpublished sequencing data and results, sample sheets and metadata, manuscript drafts, grant text, student records | only UO-supported tools signed in with your UO account (Microsoft Copilot Chat); never a personal account |
+| **Red** (high risk) | human-subjects data, protected health information, credentials | none; ask the PI and the IRB before such data touches any computer of the lab |
+
+Unpublished data is not yours alone to share: it belongs to the lab and
+its collaborators. Raw data and unpublished results do not leave the lab
+without the PI's say-so ([Lab rules](lab_rules.qmd)), and pasting them
+into a chat window is leaving the lab.
+
+## What never goes into an AI tool {#never}
+
+- **Unpublished data or results**, including a few rows of a real count matrix or a real sample sheet. Describe the shape of the data with a small made-up example instead.
+- **Credentials**: SSH private keys, GitHub tokens, passwords, `.Renviron` or `.env` files. A key that was pasted is compromised: revoke it and make a new one.
+- **Paths and names that identify people or unpublished projects**, when the tool is not UO-supported.
+- **Human-subjects data of any kind.**
+
+Assistants inside an editor send the open file, and sometimes nearby
+files and the terminal, with every request. Close sample sheets and data
+files before you ask, and keep secrets out of the project folder
+altogether.
+
+## Using an assistant well {#loop}
+
+1. **Say exactly what you have**: the language and version, the packages, the shape of the input (made-up rows), the output you want, and the full error text.
+2. **Read every line it returns.** A function you do not recognise gets looked up in its documentation before you run it; assistants invent functions, arguments and whole packages.
+3. **Run it on a tiny input whose answer you know** before it touches real data: a five-row table, a three-read FASTQ.
+4. **Check that nothing was lost**: row counts (`nrow()`, `wc -l`) before and after every filter, join or "cleanup"; what happened to missing values.
+5. **Be most suspicious of statistics and of anything that deletes or overwrites.** Assistants pick the wrong test, mix up standard deviation and standard error, and write `rm` lines with confidence.
+
+**Agents on Talapas.** Tools that run commands themselves (Claude Code,
+Copilot agents) run them as you, with your permissions on the lab's
+`/projects` space. Let one run only in a project folder under Git, never
+in `raw/` or the shared area, and read every command that writes,
+moves or deletes before you approve it. Nothing is backed up
+([Talapas storage](../skills/talapas.qmd#storage)).
+
+## Recording AI help {#recording}
+
+- **In the decision log**: when an assistant suggested an analysis choice (a test, a threshold, a model), the entry says so and says how you checked it ([Reproducibility](reproducibility.qmd#decisions)).
+- **In commit messages**: a commit whose code was largely drafted by an assistant says so in one line.
+- **In the methods and the code release**: one sentence, e.g. *"Portions of the analysis scripts were drafted with GitHub Copilot (2026) and reviewed, tested and modified by the authors."* Check the journal's or funder's own policy; AI tools are never authors, and the authors stay responsible for every line.
+
+## Go deeper
+
+- The course book: [Chapter 18, coding with AI assistants]({{< var course >}}/book/chapters/18-ai-assisted-coding.html) (the review checklist, prompting, what never to paste) and [Chapter 3, computing at UO]({{< var course >}}/book/chapters/03-computing-at-uo.html) (data classification, UO's AI services, backups).
+- [Lab rules](lab_rules.qmd); [Reproducibility](reproducibility.qmd).

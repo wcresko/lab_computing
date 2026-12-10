@@ -4,6 +4,41 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
+## [0.2.0] - 2026-12-10
+
+New pages and tools so the handbook serves every project in the lab,
+and the course is the place to learn the fundamentals.
+
+- New page **Starting a project of your own** and `tools/new_project.sh`:
+  one command lays out a non-pipeline project the lab way (config, sample
+  sheet, decision log, recipe, batch template, provenance script, Quarto
+  report, `.gitignore`, first commit).
+- New page **AI assistants and the lab's data**: UO's green/amber/red data
+  classes for the lab's data, what never goes into an AI tool, how to check
+  generated code, agents on Talapas, and how AI help is recorded. New lab
+  rule 12.
+- `tools/run_tool.sh` now works in any folder (lab defaults, `RUN_TOOL_*`
+  variables, `--env` with any environment, `--dry-run`) and still reads a
+  pipeline's `config/config.sh` inside a pipeline checkout. Install it in
+  `~/bin`.
+- `tools/shared_files.py` checks and syncs the files shared with
+  lab_rnaseq_atacseq; this repository owns `run_tool.sh`,
+  `positron_setup.sh`, the delivery record template and the core glossary
+  terms. The copy of `build_envs.sh` is gone; the page links to its owner.
+- Home page: a table of the lab's kinds of data and where each workflow
+  lives, and the course. Course book links on every skill and learn page,
+  in Getting help, the glossary and the menu.
+- From the course book, adapted for the lab: tidy rules for sample sheets
+  (File formats), SLURM defaults and job variables (SLURM), Miniforge and
+  Python virtual environments (Environments), deleting finished OnDemand
+  sessions (Positron and Jupyter), laptop backups and the 3-2-1 rule (Data
+  management), workflow managers (Reproducibility), Windows and WSL (First
+  two weeks, Command line).
+- The lab uses Microsoft Teams, not Slack.
+- The site is now rendered and published by GitHub Actions
+  (`publish.yml`); `docs/` is no longer committed. A weekly workflow
+  (`links.yml`) checks every external link.
+
 ## [0.1.1] - 2026-12-10
 
 Corrections after a review of the first release.

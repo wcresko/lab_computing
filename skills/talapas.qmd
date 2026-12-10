@@ -112,6 +112,7 @@ to size a request and how to read a failed job: [SLURM](slurm.qmd).
 
 ## Go deeper
 
+- The course book: [Chapter 20, high-performance computing with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) (architecture, access, storage, modules, sharing files with the lab group) and [Chapter 3, computing resources at UO]({{< var course >}}/book/chapters/03-computing-at-uo.html).
 - RACS: [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) and the [quick start](https://uoracs.github.io/talapas2-knowledge-base/docs/quickstart_guide.html).
 - Workshop: [Chapter 9, SLURM basics]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html).
 - Glossary: [Talapas](../reference/glossary.qmd#t), [PIRG](../reference/glossary.qmd#p), [Login node](../reference/glossary.qmd#l), [Compute node](../reference/glossary.qmd#c), [Module (Lmod)](../reference/glossary.qmd#m).

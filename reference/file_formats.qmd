@@ -136,7 +136,16 @@ filters and summarises both.
 
 ## Tables {#tables}
 
-Sample sheets and result tables are **TSV** (tab-separated) or **CSV**.
+Sample sheets and result tables are **TSV** (tab-separated) or **CSV**,
+and every one in the lab is **tidy** ([the course's Chapter 8]({{< var course >}}/book/chapters/08-tidy-data.html)):
+
+- **One row per sample** (or per observation), **one column per variable**, one table per kind of thing: a sample sheet does not also hold sequencing-run details that repeat for every sample; those go in a second table joined on a key.
+- **One header row**, names lower case with underscores (`sample_id`, `collection_date`), no spaces, units in the name (`mass_mg`).
+- **Values, not formatting.** No merged cells, no colour or bold that carries meaning, no notes in a value cell (a `notes` column instead), no totals rows.
+- **Dates as `YYYY-MM-DD`**, missing values as an empty cell or `NA` (one convention per table), never `0` or `-` for unknown.
+- **The sample id never changes** once the analysis starts ([naming](../learn/data_management.qmd#naming)).
+
+
 Edit sample sheets in a text editor or save from a spreadsheet as
 tab-delimited text; a spreadsheet can silently turn gene names like
 `MARCH1` into dates, strip leading zeros and add quotes. Check a table
@@ -173,5 +182,6 @@ sha256sum -c run1_output.tgz.sha256                               # verify after
 
 ## Go deeper
 
+- The course book: [Appendix C, common data formats and public repositories]({{< var course >}}/book/chapters/appendix-C-data-formats.html) and [Chapter 8, tidy data]({{< var course >}}/book/chapters/08-tidy-data.html).
 - Workshop [Appendix F]({{< var workshop >}}/Resources_Folder/Appendix_F_Bioinformatics_File_Formats.html) and [Appendix E]({{< var workshop >}}/Resources_Folder/Appendix_E_Databases_FileFormats.html); the [hts-specs](https://samtools.github.io/hts-specs/) for SAM, BAM, CRAM and VCF.
 - Glossary: [FASTA](glossary.qmd#f), [FASTQ](glossary.qmd#f), [BAM](glossary.qmd#b), [BED](glossary.qmd#b), [GFF3 / GTF](glossary.qmd#g), [tabix](glossary.qmd#t).

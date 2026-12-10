@@ -105,8 +105,34 @@ for 32 GB, and either 4 cores or a tool that uses all 8. Small requests
 start sooner (the scheduler back-fills them into gaps) and leave more for
 the lab. Memory is the one to get right: a job killed for memory wastes
 everything it did; a job with twice the memory it needs only waits a
-little longer. Time limits are generous by default; a job that hits
-`TIMEOUT` with checkpoints resumes, one without starts over.
+little longer. A job that hits `TIMEOUT` with checkpoints resumes, one
+without starts over. A two-pass habit works: the first run generous
+(`--mem=32G --time=04:00:00 --cpus-per-task=4` for an unknown step), every
+later run at about 1.2 times what `seff` reported.
+
+**What you get when you ask for nothing** (the course's
+[Chapter 20]({{< var course >}}/book/chapters/20-hpc-talapas.html#sec-default-values-worth-memorizing)):
+
+- **Memory:** without `--mem`, about 3.7 GB per core (the node's memory divided by its cores).
+- **Time:** without `--time`, the partition maximum (24 hours on `compute`), which makes a small job hard to backfill. Always give one.
+- **CPUs:** `--cpus-per-task` is 1. A multi-threaded tool needs more; a single-threaded script does not.
+- **Partition and account:** none that works for the lab; every job names `--account=nereus` and a partition.
+
+## Inside a job: SLURM's variables {#variables}
+
+SLURM tells a running job what it was given. Use these instead of
+repeating numbers from the `#SBATCH` header, so the two cannot drift apart:
+
+| Variable | Contains | Typical use |
+|---|---|---|
+| `SLURM_JOB_ID` | the job id | naming output files and temporary folders |
+| `SLURM_JOB_NAME` | the `--job-name` | log messages |
+| `SLURM_CPUS_PER_TASK` | the cores you were given | `samtools sort -@ ${SLURM_CPUS_PER_TASK}`, `bwa mem -t ...` |
+| `SLURM_MEM_PER_NODE` | memory in MB | sizing a Java heap or R `future` workers |
+| `SLURM_ARRAY_TASK_ID` | this task's index in an array | choosing the sample ([arrays](#chains)) |
+| `SLURM_ARRAY_JOB_ID` | the array's own job id | grouping array logs |
+| `SLURM_SUBMIT_DIR` | where you ran `sbatch` | `cd "${SLURM_SUBMIT_DIR}"` at the top of a script |
+| `SLURM_JOB_NODELIST` | the node(s) the job ran on | reporting a node-specific failure |
 
 ## Why is my job waiting? {#waiting}
 
@@ -207,6 +233,7 @@ sbatch --dependency=afterok:${jid2} summarise.sbatch
 
 ## Go deeper
 
+- The course book: [Chapter 20, HPC with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) (fair-share, right-sizing, arrays, workflow managers), [Chapter 21, parallel computing in R]({{< var course >}}/book/chapters/21-parallel-computing.html) (using the cores you asked for) and [Appendix I, SLURM reference]({{< var course >}}/book/chapters/appendix-I-slurm.html).
 - Workshop: [Chapter 9]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) (§9.7–9.10 how a scheduler shares the cluster, §9.14 right-sizing, §9.15 stuck jobs) and [Tutorial 09]({{< var workshop >}}/Exercise_Folder/Tutorial_09_SLURM_Basics.html).
 - [SLURM documentation](https://slurm.schedmd.com/documentation.html) and the two-page [command summary](https://slurm.schedmd.com/pdfs/summary.pdf); RACS: [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/).
 - Glossary: [SLURM](../reference/glossary.qmd#s), [Partition](../reference/glossary.qmd#p), [Job array](../reference/glossary.qmd#j), [Backfill](../reference/glossary.qmd#b), [Walltime](../reference/glossary.qmd#w).

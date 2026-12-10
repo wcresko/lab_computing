@@ -61,6 +61,8 @@ website:
             text: "Git and GitHub"
           - href: skills/run_tool.qmd
             text: "One-off commands as jobs: run_tool.sh"
+          - href: skills/new_project.qmd
+            text: "Starting a project of your own"
       - text: Learn
         menu:
           - href: learn/why_cluster.qmd
@@ -71,6 +73,8 @@ website:
             text: "GC3F and the lab's data rule"
           - href: learn/lab_rules.qmd
             text: "Lab rules"
+          - href: learn/ai_and_data.qmd
+            text: "AI assistants and the lab's data"
           - href: learn/reproducibility.qmd
             text: "Reproducibility"
           - href: learn/offboarding.qmd
@@ -93,6 +97,9 @@ website:
             text: "Single-cell analysis (scRNA-seq, scATAC-seq)"
           - href: https://wcresko.github.io/lab_rnaseq_atacseq/bulk/
             text: "Bulk analysis (RNA-seq, ATAC-seq)"
+          - text: "---"
+          - href: https://wcresko.github.io/BioE_Comp_Tools_Fa2026/book/
+            text: "The course book: Foundational Computational Tools"
     right:
       - icon: github
         href: https://github.com/wcresko/lab_computing
