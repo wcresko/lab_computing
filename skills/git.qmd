@@ -105,8 +105,9 @@ bump for anything that changes numbers).
 ## Your own project repository {#own}
 
 Scripts, notebooks, the config, the decision log and the annotation
-tables of a project live in a repository of their own under the lab's
-GitHub organisation, private until the paper is out:
+tables of a project live in a repository of their own on GitHub (lab repositories sit under
+Bill's `wcresko` account; ask him to add you as a collaborator), private
+until the paper is out:
 
 ```bash
 cd /projects/nereus/${USER}/pipefish_embryo_2026_cmh

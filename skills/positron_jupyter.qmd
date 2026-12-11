@@ -29,7 +29,8 @@ the terminal is a Talapas shell.
    nothing on Talapas by hand; Positron does that itself.
 
 2. **Make an SSH key and give it to Talapas.** In the Mac's Terminal
-   (RACS recommends an ed25519 key; off campus, connect to the UO VPN first):
+   (RACS recommends an ed25519 key; connect to the UO VPN first, because
+   the key only skips the password on the VPN):
 
    ```bash
    ssh-keygen -t ed25519
@@ -37,8 +38,8 @@ the terminal is a Talapas shell.
    ssh-copy-id <duckid>@login.talapas.uoregon.edu
    ```
 
-   `ssh-copy-id` asks for your DuckID password and Duo once. From then on
-   the key logs you in. [RACS: logging in to Talapas](https://uoracs.github.io/talapas2-knowledge-base/docs/how-to_articles/how-to_login_to_talapas).
+   `ssh-copy-id` asks for your DuckID password and Duo once. From then on,
+   on the VPN, the key logs you in. [RACS: logging in to Talapas](https://wiki.talapas.uoregon.edu/docs/connecting_to_talapas/how-to_login_to_talapas/).
 
 3. **Write the two host entries** into `~/.ssh/config` on the Mac. The
    helper <a href="../tools/positron_setup.sh" download>`tools/positron_setup.sh`</a>

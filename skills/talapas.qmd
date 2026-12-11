@@ -21,7 +21,7 @@ reasoning behind a cluster is on [Why a cluster](../learn/why_cluster.qmd).
 
 | Way | How | Good for |
 |---|---|---|
-| SSH | `ssh <duckid>@login.talapas.uoregon.edu`, then approve the Duo prompt. Off campus, connect to the UO VPN first. | Submitting and monitoring jobs |
+| SSH | `ssh <duckid>@login.talapas.uoregon.edu`, then approve the Duo prompt. Connect to the UO VPN first (RACS recommends it; SSH keys only work on it). | Submitting and monitoring jobs |
 | Positron Remote SSH | The lab's editor, on your own computer, connected to Talapas: the Explorer pane shows Talapas files, the terminal is a Talapas shell, R and Python sessions run on a compute node you hold. | Editing config files and scripts in place; exploring results |
 | Open OnDemand | [ondemand.talapas.uoregon.edu](https://ondemand.talapas.uoregon.edu/) in a browser | File transfers, Jupyter Lab sessions, a Linux desktop |
 
@@ -113,6 +113,6 @@ to size a request and how to read a failed job: [SLURM](slurm.qmd).
 ## Go deeper
 
 - The course book: [Chapter 20, high-performance computing with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) (architecture, access, storage, modules, sharing files with the lab group) and [Chapter 3, computing resources at UO]({{< var course >}}/book/chapters/03-computing-at-uo.html).
-- RACS: [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) and the [quick start](https://uoracs.github.io/talapas2-knowledge-base/docs/quickstart_guide.html).
+- RACS: [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/) and the [quick start](https://wiki.talapas.uoregon.edu/docs/quickstart_guide).
 - Workshop: [Chapter 9, SLURM basics]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html).
 - Glossary: [Talapas](../reference/glossary.qmd#t), [PIRG](../reference/glossary.qmd#p), [Login node](../reference/glossary.qmd#l), [Compute node](../reference/glossary.qmd#c), [Module (Lmod)](../reference/glossary.qmd#m).

@@ -67,5 +67,5 @@ data) exist to pay those costs once instead of every time
 
 - The course book: [Chapter 4, computer systems]({{< var course >}}/book/chapters/04-computer-systems.html) and [Chapter 20, HPC with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html).
 - Workshop: [Chapter 9, §9.7 to 9.10]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html), how a scheduler shares the cluster.
-- RACS: [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/), partitions and limits.
+- RACS: [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/), partitions and limits.
 - Glossary: [HPC cluster](../reference/glossary.qmd#h), [Scheduler](../reference/glossary.qmd#s), [Fair-share scheduling](../reference/glossary.qmd#f), [Backfill](../reference/glossary.qmd#b), [Parallel filesystem](../reference/glossary.qmd#p).

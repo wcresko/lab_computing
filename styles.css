@@ -78,11 +78,18 @@ div.callout.key-parameter > .callout-header .callout-icon-container {
   margin-top: auto;
   margin-bottom: 0;
 }
-.front-banner {
-  border-radius: 6px;
-  object-fit: cover;
-  max-height: 320px;
+/* Home page: intro text beside the population-genomics figure; stacked on phones. */
+.front-intro {
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
 }
+.front-intro-text { flex: 1 1 420px; }
+.front-intro .quarto-figure { flex: 0 1 380px; margin: 0 auto; }
+.front-intro .quarto-figure img { max-width: 100%; height: auto; }
+.front-intro figcaption { font-size: 0.85rem; }
 
 /* ------------------------------------------------------------------ */
 /* Wide pages: no "On this page" column; the content uses the width of  */
@@ -104,3 +111,6 @@ div.callout.key-parameter > .callout-header .callout-icon-container {
     padding-right: 1rem;
   }
 }
+
+/* Long URLs in the home-page cards wrap instead of running off a phone screen. */
+.site-cards a { overflow-wrap: anywhere; }

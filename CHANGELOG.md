@@ -4,6 +4,27 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
+## [0.2.2] - 2026-12-11
+
+Corrections from a final audit, and a new home-page figure.
+
+- Home page: the stickleback photo is replaced by the lab's circular
+  genome-wide F~ST~ plot, beside the introduction (stacked on phones).
+- Home page on phones: the long links in the bulk and single-cell cards
+  wrap instead of running off the screen.
+- Talapas Knowledge Base links now point at its current home,
+  wiki.talapas.uoregon.edu, with the page paths it uses now (the old
+  uoracs.github.io paths ending in `.html` or `how-to_articles/` no
+  longer match the knowledge base's pages).
+- Glossary: project storage is not backed up by RACS (it said it was);
+  an SSH key skips the password only over the UO VPN.
+- VPN wording on the Talapas, transfer and Positron pages matches RACS:
+  use the VPN on and off campus, because SSH keys only work on it.
+- `run_tool.sh` examples on the transfer and GC3F pages use the copy in
+  `~/bin`, not `tools/run_tool.sh`.
+- Project repositories live under Bill's `wcresko` GitHub account, not a
+  lab organisation.
+
 ## [0.2.1] - 2026-12-10
 
 Layout.

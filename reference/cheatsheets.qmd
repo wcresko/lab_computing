@@ -21,8 +21,8 @@ on the analysis sites: [single-cell]({{< var sc >}}/learn/cheatsheets.html),
 ## HPC, SLURM & Talapas {#slurm}
 
 -   [SLURM command & flag cheat sheet (official two-page summary)](https://slurm.schedmd.com/pdfs/summary.pdf) — `sbatch`/`srun`/`squeue`/`sacct` and the `#SBATCH` directives.
--   [UO Talapas Quick Start Guide](https://uoracs.github.io/talapas2-knowledge-base/docs/quickstart_guide.html) — the UO-specific account, partition, and module reference.
--   [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) — how-to articles, FAQs, and partition details for UO's cluster.
+-   [UO Talapas Quick Start Guide](https://wiki.talapas.uoregon.edu/docs/quickstart_guide) — the UO-specific account, partition, and module reference.
+-   [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/) — how-to articles, FAQs, and partition details for UO's cluster.
 -   [`module` / Lmod quick reference](https://lmod.readthedocs.io/en/latest/010_user.html) — `module avail` / `load` / `spider` for the software-module system.
 -   See also [Chapter 09 — SLURM Basics on Talapas]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) and the [SLURM page](../skills/slurm.qmd).
 

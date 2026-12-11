@@ -4,7 +4,9 @@ subtitle: "The computing every analysis in the lab rests on: the command line, T
 toc: false
 ---
 
-![Threespine stickleback, the lab's model fish. *Photo: Cresko Laboratory.*](images/stickleback_banner.jpg){.front-banner fig-alt="Two threespine stickleback swimming in a tank, one in focus in the foreground and one blurred above it" width="100%"}
+::: {.front-intro}
+
+::: {.front-intro-text}
 
 This site is the Cresko Laboratory's handbook for the computing that comes
 *before* any particular analysis: logging in to the University of Oregon's
@@ -18,6 +20,12 @@ Each of the lab's analysis pipelines has its own site, which links back
 here wherever a step needs one of these skills. Today there are two, the
 single-cell and bulk RNA-seq/ATAC-seq sites, rendered from one repository;
 pipelines for other kinds of data will get sites of their own.
+
+:::
+
+![Genome-wide differentiation (F~ST~′) along the 21 threespine stickleback linkage groups, from the lab's population genomics work. *Figure: Cresko Laboratory.*](images/popgen_fst_circle.jpg){.front-figure fig-alt="Circular plot of the 21 stickleback linkage groups, labelled I to XXI, with concentric rings coloured from green (low FST) to red (high FST); a few regions, such as on linkage group IV, stand out in red"}
+
+:::
 
 ::: {.grid .site-cards}
 

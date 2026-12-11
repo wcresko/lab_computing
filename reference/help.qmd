@@ -15,7 +15,7 @@ subtitle: "Where to ask, what to include, and where to look things up"
 3. **Talapas problems** (accounts, storage, modules, nodes, a shared
    environment or module tree for the lab, Globus sharing, `--fakeroot`):
    RACS, through the
-   [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/)
+   [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/)
    or a ticket on the [RACS Service Desk](https://hpcrcf.atlassian.net/servicedesk/customer/portal/1)
    (or e-mail `racs@uoregon.edu` from your UO address). A ticket that gets
    answered in one round names the job ID, the partition, the command
@@ -48,7 +48,7 @@ subtitle: "Where to ask, what to include, and where to look things up"
 
 | Tool | Docs |
 |---|---|
-| SLURM | [SLURM docs](https://slurm.schedmd.com/documentation.html) and the [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) |
+| SLURM | [SLURM docs](https://slurm.schedmd.com/documentation.html) and the [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/) |
 | conda, Bioconda | [conda user guide](https://docs.conda.io/projects/conda/en/latest/user-guide/), [Bioconda](https://bioconda.github.io/) |
 | Apptainer | [Apptainer user guide](https://apptainer.org/docs/user/latest/) |
 | Positron | [Positron docs](https://positron.posit.co/) |

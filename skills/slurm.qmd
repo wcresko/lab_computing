@@ -235,5 +235,5 @@ sbatch --dependency=afterok:${jid2} summarise.sbatch
 
 - The course book: [Chapter 20, HPC with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) (fair-share, right-sizing, arrays, workflow managers), [Chapter 21, parallel computing in R]({{< var course >}}/book/chapters/21-parallel-computing.html) (using the cores you asked for) and [Appendix I, SLURM reference]({{< var course >}}/book/chapters/appendix-I-slurm.html).
 - Workshop: [Chapter 9]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) (§9.7–9.10 how a scheduler shares the cluster, §9.14 right-sizing, §9.15 stuck jobs) and [Tutorial 09]({{< var workshop >}}/Exercise_Folder/Tutorial_09_SLURM_Basics.html).
-- [SLURM documentation](https://slurm.schedmd.com/documentation.html) and the two-page [command summary](https://slurm.schedmd.com/pdfs/summary.pdf); RACS: [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/).
+- [SLURM documentation](https://slurm.schedmd.com/documentation.html) and the two-page [command summary](https://slurm.schedmd.com/pdfs/summary.pdf); RACS: [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/).
 - Glossary: [SLURM](../reference/glossary.qmd#s), [Partition](../reference/glossary.qmd#p), [Job array](../reference/glossary.qmd#j), [Backfill](../reference/glossary.qmd#b), [Walltime](../reference/glossary.qmd#w).

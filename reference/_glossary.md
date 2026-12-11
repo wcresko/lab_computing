@@ -22,7 +22,7 @@
 ## B {#b}
 
 **Backfill**
-: A complementary SLURM technique in which the scheduler fills gaps between higher-priority jobs with smaller, shorter requests that fit within the available window; because of backfill, requesting only the resources a job genuinely needs not only is polite cluster etiquette but also results in faster queue placement. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: A complementary SLURM technique in which the scheduler fills gaps between higher-priority jobs with smaller, shorter requests that fit within the available window; because of backfill, requesting only the resources a job genuinely needs not only is polite cluster etiquette but also results in faster queue placement. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 **BAM**
 : Binary, compressed versions of SAM (Sequence Alignment/Map) files that store sequencing read alignments to a reference genome. BAM files contain the same information as SAM files — read sequences, quality scores, and alignment positions — but in a space-efficient format that enables faster processing and reduced storage requirements. [Learn more →](https://samtools.github.io/hts-specs/)
@@ -31,7 +31,7 @@
 : The Bourne-Again SHell — the default *shell* on most Linux systems and common on macOS. Bash interprets the commands you type in a *terminal*, runs programs, expands *wildcards*, and executes *shell scripts*. The same Bash commands work on your laptop and on an HPC cluster such as Talapas. [Learn more →](https://www.gnu.org/software/bash/)
 
 **Batch job**
-: A unit of work submitted to a *scheduler* via `sbatch` that runs unattended on a *compute node* — the job waits in the *queue*, runs when resources are granted, and writes its output to log files, so it survives logging out or closing the laptop; contrasted with an *interactive session*. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: A unit of work submitted to a *scheduler* via `sbatch` that runs unattended on a *compute node* — the job waits in the *queue*, runs when resources are granted, and writes its output to log files, so it survives logging out or closing the laptop; contrasted with an *interactive session*. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 **BED**
 : A tab-delimited format for genomic intervals (chromosome, start, end, plus optional name/score/strand columns) used for peaks, blacklists, and region annotations; unlike *GTF* and *VCF*, BED uses **0-based, half-open** coordinates (start inclusive, end exclusive). [Learn more →](https://genome.ucsc.edu/FAQ/FAQformat.html#format1)
@@ -78,7 +78,7 @@
 : A snapshot of a project's file state recorded by Git, identified by a unique hash, accompanied by an author, timestamp, and descriptive message; the fundamental unit of Git history. [Learn more →](https://en.wikipedia.org/wiki/Commit_(version_control))
 
 **Compute node**
-: A dedicated machine in an HPC *cluster* on which actual analysis runs; SLURM reserves one exclusively for your job after you declare your resource needs with `sbatch` or `srun`, providing CPUs, memory, and optionally GPUs that no other job shares during your allocation — contrasted with a *login node*. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: A dedicated machine in an HPC *cluster* on which actual analysis runs; SLURM reserves one exclusively for your job after you declare your resource needs with `sbatch` or `srun`, providing CPUs, memory, and optionally GPUs that no other job shares during your allocation — contrasted with a *login node*. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 **conda / mamba**
 : Cross-language package and environment managers (conda is the original; mamba is a faster drop-in replacement) that create isolated, versioned software environments; used in HPC contexts to install Python- or R-based tools that are not available as Lmod *environment modules*, and by *Bioconda* to distribute bioinformatics software. [Learn more →](https://docs.conda.io/)
@@ -125,7 +125,7 @@
 : An R package (part of the *tidyverse*) providing a grammar of data manipulation — six core verbs (`filter()`, `select()`, `mutate()`, `arrange()`, `group_by()`, `summarise()`) that cover most data-frame operations. All verbs work naturally with the pipe `|>`. [Learn more →](https://dplyr.tidyverse.org/)
 
 **Duck ID**
-: The UO-issued university account identifier (the part of a `@uoregon.edu` email before the `@`) used as the login name for SSH access to Talapas, VS Code Remote-SSH connection, and Duo two-factor authentication. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: The UO-issued university account identifier (the part of a `@uoregon.edu` email before the `@`) used as the login name for SSH access to Talapas, VS Code Remote-SSH connection, and Duo two-factor authentication. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 ## E {#e}
 
@@ -214,7 +214,7 @@
 : The personal directory assigned to each user on a Unix system, typically `/home/username` on Linux or `/Users/username` on macOS. Abbreviated `~` in shell paths. Your shell starts here by default; configuration files such as `.bashrc` live here. [Learn more →](https://en.wikipedia.org/wiki/Home_directory)
 
 **HPC cluster**
-: A network of individual machines (*nodes*) sharing a *parallel filesystem* and managed as a single system by a *scheduler* such as *SLURM*; users submit jobs that are routed to available *compute nodes*, while all navigation, editing, and job submission happen on *login nodes*. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: A network of individual machines (*nodes*) sharing a *parallel filesystem* and managed as a single system by a *scheduler* such as *SLURM*; users submit jobs that are routed to available *compute nodes*, while all navigation, editing, and job submission happen on *login nodes*. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 **HPC (high-performance computing)**
 : The use of clusters of powerful, networked computers — with many CPU cores, large RAM, and sometimes GPUs — to run analyses that exceed a single laptop's capacity in memory or time; the University of Oregon's HPC cluster is *Talapas*, managed by Research Advanced Computing Services (RACS). [Learn more →](https://en.wikipedia.org/wiki/High-performance_computing)
@@ -228,7 +228,7 @@
 : The key distinction for R beginners: `install.packages("pkg")` downloads and installs a package onto your machine (do this **once**; use `BiocManager::install()` for *Bioconductor* packages); `library(pkg)` loads an already-installed package into the current R session (do this **every session**). Restarting R requires re-loading but not re-installing. [Learn more →](https://r4ds.hadley.nz/workflow-scripts.html)
 
 **Interactive session**
-: A live shell running on a *compute node*, obtained via `srun --pty bash` or `salloc`, in which commands are typed and output appears immediately; appropriate for testing scripts, debugging, and short exploratory runs, but the node stays reserved whether or not you are actively typing, so `exit` immediately when done — contrasted with a *batch job*. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: A live shell running on a *compute node*, obtained via `srun --pty bash` or `salloc`, in which commands are typed and output appears immediately; appropriate for testing scripts, debugging, and short exploratory runs, but the node stays reserved whether or not you are actively typing, so `exit` immediately when done — contrasted with a *batch job*. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 ## J {#j}
 
@@ -264,7 +264,7 @@
 : A file (e.g., `renv.lock` for *renv*) that records the exact name, version, and source of every package in a project's software environment so that `renv::restore()` can recreate the identical library on any machine; committing the lockfile (but not the library cache) is the standard *reproducible computing* practice for R projects. [Learn more →](https://rstudio.github.io/renv/articles/lockfile.html)
 
 **Login node**
-: The shared gateway machine users land on when they SSH into a cluster (`login.talapas.uoregon.edu`); intended only for editing files, running short commands, and submitting jobs — never for heavy computation, because all users share it simultaneously; the *VS Code Remote-SSH* integrated terminal opens a shell on the login node. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: The shared gateway machine users land on when they SSH into a cluster (`login.talapas.uoregon.edu`); intended only for editing files, running short commands, and submitting jobs — never for heavy computation, because all users share it simultaneously; the *VS Code Remote-SSH* integrated terminal opens a shell on the login node. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 ## M {#m}
 
@@ -311,7 +311,7 @@
 : The Unix mechanism for connecting the *stdout* of one command to the *stdin* of the next, all in memory with no temporary file written to disk. Enables powerful one-line workflows by chaining simple, focused tools — e.g., `grep "^>" seqs.fasta | sort | uniq | wc -l`. Fundamental to the Unix philosophy. [Learn more →](https://en.wikipedia.org/wiki/Pipeline_(Unix))
 
 **PIRG (Principal Investigator Research Group)**
-: The administrative account unit on Talapas representing a research group; required in every SLURM job submission as `--account=<PIRG>` for usage tracking and fair-share accounting; PI requests an account for the lab, and members add it to their shell profile (`export SLURM_ACCOUNT=<PIRG>`) to avoid repeating the flag. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: The administrative account unit on Talapas representing a research group; required in every SLURM job submission as `--account=<PIRG>` for usage tracking and fair-share accounting; PI requests an account for the lab, and members add it to their shell profile (`export SLURM_ACCOUNT=<PIRG>`) to avoid repeating the flag. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 **Positron**
 : Posit's open-source data-science IDE, the successor to *RStudio*, built on the VS Code core with R and Python as equal first-class languages. The lab's editor since 2026: through its Remote SSH mode the window runs on your own computer while the files, terminal and R or Python sessions run on Talapas ([Positron and Jupyter](../skills/positron_jupyter.qmd)). [Learn more →](https://positron.posit.co/)
@@ -320,7 +320,7 @@
 : A running instance of a program — the *operating system* gives each process a slice of CPU time, a private region of *RAM*, and inherited *file permissions*. Running `R` in a terminal starts an R process; a multi-threaded aligner starts additional threads or child processes. On a shared cluster, many users' processes coexist and are managed by a scheduler. [Learn more →](https://en.wikipedia.org/wiki/Process_(computing))
 
 **Project storage**
-: The `/projects/<PIRG>/` filesystem on Talapas, providing shared storage for the research group with a default ~2 TB quota; backed up (unlike *scratch space*) and appropriate for shared datasets, analysis code, and final outputs that should persist. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: The `/projects/<PIRG>/` filesystem on Talapas, providing shared storage for the research group with a default 2 TB quota; not purged (unlike *scratch space*) but **not backed up** by RACS, and appropriate for shared datasets, analysis code, and final outputs that should persist. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 **Provenance**
 : The record of exactly how a result was produced: inputs, settings, software versions and when it ran. `run_R_steps.sbatch` writes it to `analysis/provenance/` at the end of each run.
@@ -348,7 +348,7 @@
 ## R {#r}
 
 **RACS (Research Advanced Computing Services)**
-: The University of Oregon unit that manages the Talapas HPC cluster, handles account provisioning (via [racs.uoregon.edu/request-access](https://racs.uoregon.edu/request-access)), provides documentation in the [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/), and runs office hours for user support.
+: The University of Oregon unit that manages the Talapas HPC cluster, handles account provisioning (via [racs.uoregon.edu/request-access](https://racs.uoregon.edu/request-access)), provides documentation in the [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/), and runs office hours for user support.
 
 **RAM (Random Access Memory)**
 : Fast, volatile working memory that holds the data and code the *CPU* is actively using. Data must fit in RAM while being analyzed — a 50,000-cell single-cell object or a large VCF loaded whole can occupy 8–16 GB. "Out of memory" errors (the most common bottleneck on a laptop) mean the dataset exceeds available RAM. Contrast with *disk* storage. [Learn more →](https://en.wikipedia.org/wiki/Random-access_memory)
@@ -410,7 +410,7 @@
 : Software that translates user resource requests (CPUs, memory, time, GPU) into exclusive reservations on specific *compute nodes*, ensuring fair sharing of a cluster among many simultaneous users; *SLURM* is the scheduler on Talapas and most academic HPC systems. [Learn more →](https://en.wikipedia.org/wiki/Job_scheduler)
 
 **Scratch space**
-: The `/scratch/<PIRG>/` filesystem on Talapas — large-quota, high-throughput working storage designed for intermediate files and large computation outputs; **not backed up** and automatically purged after 90 days of inactivity, so it is for transient working data only, never for scripts or final results. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: The `/scratch/<PIRG>/` filesystem on Talapas — large-quota, high-throughput working storage designed for intermediate files and large computation outputs; **not backed up** and automatically purged after 90 days of inactivity, so it is for transient working data only, never for scripts or final results. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 **Scripting language**
 : <!--adjacent--> A programming language that is interpreted line-by-line at runtime rather than compiled ahead of time, making it fast to write and iterate. Bash, R, and Python are all scripting languages. The shell scripts used to automate bioinformatics pipelines and the R scripts of an analysis are examples. [Learn more →](https://en.wikipedia.org/wiki/Scripting_language)
@@ -446,7 +446,7 @@
 : A storage device that uses NAND flash memory with no moving parts, offering much lower access latency (~0.1 ms) and higher throughput than an *HDD*. Keeping large input files on an SSD significantly speeds up loading them. [Learn more →](https://en.wikipedia.org/wiki/Solid-state_drive)
 
 **SSH key**
-: A cryptographic key pair (public + private) that authenticates SSH connections without a password; on Talapas, an ED25519 key pair can be generated with `ssh-keygen -t ed25519` and the public key added to `~/.ssh/authorized_keys` on the cluster to skip password entry (Duo two-factor authentication is still required by policy). [Learn more →](https://en.wikipedia.org/wiki/Public-key_cryptography)
+: A cryptographic key pair (public + private) that authenticates SSH connections without a password; on Talapas, an ED25519 key pair can be generated with `ssh-keygen -t ed25519` and the public key added to `~/.ssh/authorized_keys` on the cluster to skip password entry when connecting over the UO VPN (Duo two-factor authentication is still required by policy). [Learn more →](https://en.wikipedia.org/wiki/Public-key_cryptography)
 
 **SSH (Secure Shell)**
 : A cryptographic network protocol for authenticated, encrypted remote login; on Talapas, `ssh <duckid>@login.talapas.uoregon.edu` opens a shell on a *login node*, and *VS Code Remote-SSH* uses the same protocol to connect the editor's file browser and integrated terminal to the cluster. [Learn more →](https://en.wikipedia.org/wiki/Secure_Shell)
@@ -475,7 +475,7 @@
 : In Git, a named, immutable reference to a specific *commit*, most commonly used to mark release points (e.g., `v1.0`); unlike branches, tags do not move as new commits are added, making them suitable for citing a specific version in a publication or archival deposit. [Learn more →](https://en.wikipedia.org/wiki/Git#Tags)
 
 **Talapas**
-: The University of Oregon's flagship HPC *cluster*, named from the Chinook word for coyote; managed by *RACS*, it provides over 14,500 CPU cores, ~89 GPUs, and ~3 PB of storage, and is accessed via SSH or *Open OnDemand* using a Duck ID and Duo two-factor authentication. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
+: The University of Oregon's flagship HPC *cluster*, named from the Chinook word for coyote; managed by *RACS*, it provides over 14,500 CPU cores, ~89 GPUs, and ~3 PB of storage, and is accessed via SSH or *Open OnDemand* using a Duck ID and Duo two-factor authentication. [Learn more →](https://wiki.talapas.uoregon.edu/)
 
 **Terminal**
 : An application that provides a text window in which you interact with a *shell*. On macOS the built-in app is called Terminal; on Windows with WSL it is the WSL/Ubuntu terminal; VS Code has a built-in *integrated terminal* (`` Ctrl/Cmd+` ``). "Terminal" and "command line" are often used interchangeably in casual usage. [Learn more →](https://en.wikipedia.org/wiki/Terminal_emulator)

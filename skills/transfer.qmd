@@ -26,8 +26,9 @@ ssh <duckid>@login.talapas.uoregon.edu       # a shell on a login node (Duo prom
 ssh talapas                                   # the same, once ~/.ssh/config has a Host entry
 ```
 
-Off campus, connect to the UO VPN first. An SSH key replaces the password
-(Duo still applies once per connection):
+Connect to the UO VPN first (RACS recommends it on and off campus). On the
+VPN an SSH key replaces the password; off the VPN you still type it, and
+Duo still applies once per connection:
 
 ```bash
 ssh-keygen -t ed25519                         # once, on your own computer; accept the defaults
@@ -69,7 +70,7 @@ rsync -avh --progress --dry-run ./scripts/ talapas:/projects/nereus/$USER/run1/w
 - A second run copies only what changed, so a weekly pull of results costs seconds.
 
 For more than a few gigabytes between two Talapas folders, run it as a
-job: `tools/run_tool.sh --time 04:00:00 rsync -a src/ dst/`.
+job: `run_tool.sh --time 04:00:00 rsync -a src/ dst/`.
 
 ## Globus: large and unattended {#globus}
 
@@ -136,6 +137,6 @@ does.
 ## Go deeper
 
 - The course book: [Chapter 20]({{< var course >}}/book/chapters/20-hpc-talapas.html) (moving files on and off Talapas) and [Chapter 3]({{< var course >}}/book/chapters/03-computing-at-uo.html) (OneDrive, Dropbox and where to store work at UO).
-- RACS: [Transferring data](https://uoracs.github.io/talapas2-knowledge-base/) (knowledge base, "data transfer" articles) and [Globus at UO](https://racs.uoregon.edu/).
+- RACS: [Transferring data](https://wiki.talapas.uoregon.edu/docs/storage/transferring_data) (Talapas Knowledge Base) and [Globus at UO](https://racs.uoregon.edu/).
 - [rsync manual](https://download.samba.org/pub/rsync/rsync.1), [Globus documentation](https://docs.globus.org/).
 - Glossary: [SSH](../reference/glossary.qmd#s), [SSH key](../reference/glossary.qmd#s), [Checksum](../reference/glossary.qmd#c).

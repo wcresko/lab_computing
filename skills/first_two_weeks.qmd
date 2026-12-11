@@ -38,8 +38,8 @@ Mac's Terminal*, use the Ubuntu terminal; where it says `Cmd`, use `Ctrl`.
 
 ## Week 1: the terminal, the cluster, your editor
 
-1. **Accounts.** A Talapas account under the lab's `nereus` PIRG, access
-   to the lab's GitHub organisation, the lab's Microsoft Teams.
+1. **Accounts.** A Talapas account under the lab's `nereus` PIRG, collaborator
+   access to the lab's GitHub repositories (under `wcresko`), the lab's Microsoft Teams.
    [Getting started on Talapas](talapas.qmd#account).
 2. **The command line, on your own computer first.** [The command line](command_line.qmd):
    files and folders, paths, a handful of commands, pipes and wildcards.
