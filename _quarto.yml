@@ -93,10 +93,10 @@ website:
             text: "Changelog and versions"
       - text: "Analysis sites"
         menu:
-          - href: https://wcresko.github.io/lab_rnaseq_atacseq/sc/
-            text: "Single-cell analysis (scRNA-seq, scATAC-seq)"
           - href: https://wcresko.github.io/lab_rnaseq_atacseq/bulk/
             text: "Bulk analysis (RNA-seq, ATAC-seq)"
+          - href: https://wcresko.github.io/lab_rnaseq_atacseq/sc/
+            text: "Single-cell analysis (scRNA-seq, scATAC-seq)"
           - text: "---"
           - href: https://wcresko.github.io/BioE_Comp_Tools_Fa2026/book/
             text: "The course book: Foundational Computational Tools"
@@ -119,9 +119,8 @@ format:
       light: [cerulean, custom.scss]
       dark: darkly
     css: styles.css
-    toc: true
-    toc-location: left
-    toc-depth: 3
+    toc: false
+    page-layout: full
     embed-resources: true
     code-copy: true
     code-overflow: wrap

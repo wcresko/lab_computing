@@ -4,6 +4,8 @@ subtitle: "The computing every analysis in the lab rests on: the command line, T
 toc: false
 ---
 
+![Threespine stickleback, the lab's model fish. *Photo: Cresko Laboratory.*](images/stickleback_banner.jpg){.front-banner fig-alt="Two threespine stickleback swimming in a tank, one in focus in the foreground and one blurred above it" width="100%"}
+
 This site is the Cresko Laboratory's handbook for the computing that comes
 *before* any particular analysis: logging in to the University of Oregon's
 Talapas2 cluster, moving files, running jobs through SLURM, building
@@ -17,7 +19,18 @@ here wherever a step needs one of these skills. Today there are two, the
 single-cell and bulk RNA-seq/ATAC-seq sites, rendered from one repository;
 pipelines for other kinds of data will get sites of their own.
 
-::: {.grid}
+::: {.grid .site-cards}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note}
+## Bulk analysis
+
+Bulk RNA-seq and bulk ATAC-seq: fastp, salmon or STAR, bowtie2, peaks,
+the shared differential expression engine, enrichment, deconvolution.
+
+[{{< var bulk >}}]({{< var bulk >}}/)
+:::
+:::
 
 ::: {.g-col-12 .g-col-md-6}
 ::: {.callout-note}
@@ -31,17 +44,6 @@ and the joins between RNA and ATAC.
 :::
 :::
 
-::: {.g-col-12 .g-col-md-6}
-::: {.callout-note}
-## Bulk analysis
-
-Bulk RNA-seq and bulk ATAC-seq: fastp, salmon or STAR, bowtie2, peaks,
-the shared differential expression engine, enrichment, deconvolution.
-
-[{{< var bulk >}}]({{< var bulk >}}/)
-:::
-:::
-
 :::
 
 ## The lab's data, and where each workflow lives {#data-types}
@@ -51,8 +53,8 @@ analysis, and only some kinds have a lab pipeline with a site of its own.
 
 | Data | Analysis | Where to go |
 |---|---|---|
-| Single-cell RNA-seq, single-nucleus and scATAC-seq, Multiome | lab pipeline | [Single-cell site]({{< var sc >}}/) |
 | Bulk RNA-seq and bulk ATAC-seq | lab pipeline | [Bulk site]({{< var bulk >}}/) |
+| Single-cell RNA-seq, single-nucleus and scATAC-seq, Multiome | lab pipeline | [Single-cell site]({{< var sc >}}/) |
 | RAD-seq and other reduced-representation libraries, population genomics | your own project | [Starting a project](skills/new_project.qmd), then ask Bill which published workflow to follow |
 | Whole-genome resequencing, variant calling | your own project | [Starting a project](skills/new_project.qmd) |
 | Genome assembly and annotation (PacBio, Nanopore) | your own project | [Starting a project](skills/new_project.qmd); long jobs on `computelong` or `memory` ([SLURM](skills/slurm.qmd#partitions)) |

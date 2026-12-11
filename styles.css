@@ -50,3 +50,57 @@ div.callout.key-parameter > .callout-header .callout-icon-container {
 /* Connections boxes written by tools/crosswalk.py */
 .callout.crosswalk { font-size: 0.92rem; }
 .callout.crosswalk .callout-body p { margin: 0; }
+
+/* ------------------------------------------------------------------ */
+/* Home page: the two analysis-site cards are always the same height,  */
+/* with their links lined up at the bottom, and the banner photo.      */
+/* ------------------------------------------------------------------ */
+.site-cards {
+  margin-bottom: 2rem;
+}
+.site-cards > div {
+  display: flex;
+}
+.site-cards > div > .callout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.site-cards > div > .callout > .callout-body-container,
+.site-cards > div > .callout .callout-body-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.site-cards .callout-body-container > p:last-child {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+.front-banner {
+  border-radius: 6px;
+  object-fit: cover;
+  max-height: 320px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Wide pages: no "On this page" column; the content uses the width of  */
+/* the window up to a comfortable maximum, centred, with small gutters. */
+/* ------------------------------------------------------------------ */
+#quarto-content.page-layout-full main.content,
+#quarto-content.page-layout-full #title-block-header {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#quarto-content.page-layout-full {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+@media (max-width: 767.98px) {
+  #quarto-content.page-layout-full {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

@@ -20,12 +20,22 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      TZ: America/Los_Angeles      # "Modified" dates in Oregon time, not UTC
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # full history, for the per-page dates below
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: quarto-dev/quarto-actions/setup@v2
         with: { version: "1.9.38" }
+      - name: page dates from Git
+        # A fresh checkout gives every file today's date, so every page would say
+        # "Modified <today>". Set each source file's time to its last commit instead.
+        run: |
+          git ls-files -z -- '*.qmd' '*.md' | while IFS= read -r -d '' f; do
+            touch -d "$(git log -1 --format=%cI -- "$f")" "$f"
+          done
       - name: render
         run: quarto render --output-dir _site
       - name: internal links resolve

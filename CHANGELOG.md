@@ -4,6 +4,18 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
+## [0.2.1] - 2026-12-10
+
+Layout.
+
+- Wider pages: no "On this page" column, and the content uses the
+  window's width up to 1,400 px on every page.
+- Home page: a stickleback photo (Cresko Laboratory); the bulk and
+  single-cell cards are the same height, bulk on the left, with their
+  links lined up; bulk listed first in the menu and the data table too.
+- "Modified" dates are each page's last commit, in Oregon time; before,
+  the publish workflow gave every page the deploy date in UTC.
+
 ## [0.2.0] - 2026-12-10
 
 New pages and tools so the handbook serves every project in the lab,
