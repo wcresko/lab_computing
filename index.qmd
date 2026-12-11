@@ -23,7 +23,7 @@ pipelines for other kinds of data will get sites of their own.
 
 :::
 
-![Genome-wide F~ST~′ in Middleton Island stickleback, 50 years after the 1964 Alaska earthquake. *Lescak et al. 2015, [PNAS](https://doi.org/10.1073/pnas.1512020112).*](images/popgen_fst_circle.jpg){.front-figure fig-alt="Circular plot of the 21 stickleback linkage groups, labelled I to XXI, with concentric rings coloured from green (low FST) to red (high FST); a few regions, such as on linkage group IV, stand out in red"}
+![[Lescak et al. 2015, *PNAS*](https://doi.org/10.1073/pnas.1512020112)](images/popgen_fst_circle.jpg){.front-figure fig-alt="Circular plot of the 21 stickleback linkage groups, labelled I to XXI, with concentric rings coloured from green (low FST) to red (high FST); a few regions, such as on linkage group IV, stand out in red"}
 
 :::
 

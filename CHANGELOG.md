@@ -4,6 +4,12 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
+## [0.2.4] - 2026-12-11
+
+- Home page: the F~ST~ figure sits higher, beside the "Modified" line on
+  wide screens, so there is no white space under the introduction; the
+  caption is just the citation, linked to the paper.
+
 ## [0.2.3] - 2026-12-11
 
 - Home page: the F~ST~ figure is smaller, with a shorter caption, and the
