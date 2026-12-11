@@ -20,7 +20,7 @@ were followed along the way.
 7. **Shared resources you built.** References, databases, environments under `/projects/nereus/shared` stay. Add a line to their `SOURCES.md` saying what they are and when you built them.
 8. **Write the hand-over note.** One page in the decision log or the project README: the question, the state of each part, the open problems, the files that matter, and the person to ask. Send it to the PI and the person taking over.
 9. **Access.** Talapas accounts belong to the person, not the project: group ownership (`is.racs.pirg.nereus`) is what lets the lab read your files after you leave. Check with `ls -l` that your project folders carry the group and `g+r`; `chmod -R g+rX` and `chgrp -R is.racs.pirg.nereus` fix it.
-10. **Credentials and keys.** Remove your SSH keys from shared machines; revoke tokens you created for the project's repository or for Dryad; transfer ownership of any GitHub repository you own personally to the lab organisation.
+10. **Credentials and keys.** Remove your SSH keys from shared machines; revoke tokens you created for the project's repository or for Dryad; transfer ownership of any project repository you own personally to Bill's `wcresko` account.
 
 ## For the person taking over
 

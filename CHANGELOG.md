@@ -4,6 +4,11 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
+## [0.2.6] - 2026-12-11
+
+- Lab rule 8 and the offboarding checklist no longer mention a lab GitHub
+  organisation: project repositories sit under Bill's `wcresko` account.
+
 ## [0.2.5] - 2026-12-11
 
 - Home page subtitle: "Computational Quiver: the command line, Talapas
