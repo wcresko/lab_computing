@@ -22,6 +22,12 @@ here wherever a step needs one of these skills. Today there are two, the
 single-cell and bulk RNA-seq/ATAC-seq sites, rendered from one repository;
 pipelines for other kinds of data will get sites of their own.
 
+:::
+
+![[Lescak et al. 2015, *PNAS*](https://doi.org/10.1073/pnas.1512020112)](images/popgen_fst_circle.jpg){.front-figure fig-alt="Circular plot of the 21 stickleback linkage groups, labelled I to XXI, with concentric rings coloured from green (low FST) to red (high FST); a few regions, such as on linkage group IV, stand out in red"}
+
+:::
+
 ::: {.start-here}
 **New to the lab?** [Day-one checklist](skills/day_one.qmd), then
 [Your first two weeks](skills/first_two_weeks.qmd) in order.
@@ -31,12 +37,6 @@ pipelines for other kinds of data will get sites of their own.
 The fundamentals (the shell, R, Python, Git, Quarto) are taught in Bill's
 course, [Foundational Computational Tools]({{< var course >}}/); its
 [book]({{< var course >}}/book/) is the place to learn any of them properly.
-
-:::
-
-![[Lescak et al. 2015, *PNAS*](https://doi.org/10.1073/pnas.1512020112)](images/popgen_fst_circle.jpg){.front-figure fig-alt="Circular plot of the 21 stickleback linkage groups, labelled I to XXI, with concentric rings coloured from green (low FST) to red (high FST); a few regions, such as on linkage group IV, stand out in red"}
-
-:::
 
 ::: {.grid .site-cards}
 
