@@ -83,13 +83,14 @@ div.callout.key-parameter > .callout-header .callout-icon-container {
   margin-bottom: 1.5rem;
   display: flex;
   gap: 2rem;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
 }
 .front-intro-text { flex: 1 1 420px; }
-.front-intro .quarto-figure { flex: 0 1 380px; margin: 0 auto; }
+.front-intro .quarto-figure { flex: 0 1 250px; max-width: 250px; margin: 0 auto; }
 .front-intro .quarto-figure img { max-width: 100%; height: auto; }
-.front-intro figcaption { font-size: 0.85rem; }
+.front-intro figcaption { font-size: 0.8rem; margin-top: 0.25rem; }
+.front-intro .quarto-figure, .front-intro figure { margin-top: 0; margin-bottom: 0; }
 
 /* ------------------------------------------------------------------ */
 /* Wide pages: no "On this page" column; the content uses the width of  */
