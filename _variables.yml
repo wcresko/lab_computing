@@ -1,8 +1,12 @@
-# Shared values for shortcodes: {{< var sc >}}, {{< var bulk >}}, {{< var workshop >}}, {{< var version >}}
+# Shared values for shortcodes: {{< var sc >}}, {{< var bulk >}}, {{< var course >}}, {{< var workshop >}}, {{< var version >}}
 # The two analysis sites, rendered from github.com/wcresko/lab_rnaseq_atacseq. Change here if they move.
 sc: "https://wcresko.github.io/lab_rnaseq_atacseq/sc"
 bulk: "https://wcresko.github.io/lab_rnaseq_atacseq/bulk"
+# The graduate course Bill Cresko teaches, Computational Tools for Bioengineers (github.com/wcresko/BioE_Comp_Tools_Fa2026);
+# its book is at {{< var course >}}/book/. When a new year's course repository goes up, update this
+# line and the course link in the "Analysis sites" menu of _quarto.yml.
+course: "https://wcresko.github.io/BioE_Comp_Tools_Fa2026"
 # The lab's scRNA-seq workshop site (github.com/wcresko/scRNAseq_tutorial).
 workshop: "https://wcresko.github.io/scRNAseq_tutorial"
 # Handbook version: keep equal to the VERSION file (bump both; see CHANGELOG.md).
-version: "0.1.0"
+version: "0.2.0"

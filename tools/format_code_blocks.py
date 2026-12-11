@@ -68,8 +68,8 @@ def units(lines):
             if cur and depth == 0:
                 out.append(cur); cur = []
             i += 1; continue
-        if s.startswith("#") and depth == 0 and not cur:
-            cur.append(ln); i += 1; continue           # comment attaches to the next command
+        if s.startswith("#") and depth == 0 and all(c.strip().startswith("#") for c in cur):
+            cur.append(ln); i += 1; continue           # comments (a #! line, #SBATCH headers) attach to the next command
         cur.append(ln)
         m = re.search(r"<<-?\s*['\"]?(\w+)['\"]?", s)
         if m and not s.startswith("#"):
@@ -123,7 +123,7 @@ def process(text):
             res.append(lines[i]); i += 1
     return "\n".join(res), changed
 
-pages = sorted(p for p in glob.glob("*.qmd") + glob.glob("guides/*.qmd") + glob.glob("learn/*.qmd") + glob.glob("learn/species/*.qmd"))
+pages = sorted(p for d in ("", "skills/", "learn/", "reference/") for p in glob.glob(d + "*.qmd"))
 touched = []
 for p in pages:
     t = open(p, encoding="utf-8").read()

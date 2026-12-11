@@ -32,8 +32,10 @@ Every run of the lab's pipelines ends with `analysis/provenance/`:
 - the container checksum, when one was used;
 - a run history: which step ran when, which were skipped from checkpoints.
 
-A project of your own needs the same five things. Thirty lines at the
-end of a driver script write them:
+A project of your own needs the same five things. A project made with
+[`tools/new_project.sh`](../skills/new_project.qmd) has
+`scripts/provenance.sh`, which writes them; by hand it is a few lines at
+the end of a driver script:
 
 ```bash
 mkdir -p analysis/provenance
@@ -68,6 +70,26 @@ writes its own, and a driver skips steps whose output exists. A corrupt
 checkpoint from a job killed mid-write is the one trap: check the job's
 state before trusting its file ([SLURM: debugging](../skills/slurm.qmd#debug)).
 
+## Workflow managers {#workflow-managers}
+
+The lab's pipelines are bash scripts chained with `sbatch --dependency`,
+with checkpoints and a config file: a hand-rolled version of what a
+**workflow manager** does. **Snakemake** and **Nextflow** describe a
+pipeline as steps connected by their input and output files; the
+manager works out the order, reruns only what changed or is missing, runs
+independent samples in parallel, submits each step to SLURM with its own
+resources, and can build a conda environment or pull a container per
+step ([course Chapter 20]({{< var course >}}/book/chapters/20-hpc-talapas.html#sec-workflow-managers)).
+
+| Choose | When |
+|---|---|
+| A few batch scripts and a config (the lab's default) | up to about five steps; one person; the steps change often while you work out the analysis |
+| **Snakemake** | a pipeline you will rerun on new data, with many samples or many steps; Python-like rules; runs on Talapas with `snakemake --executor slurm` |
+| **Nextflow**, and an **nf-core** pipeline | a standard analysis that nf-core already maintains (RNA-seq, ATAC-seq, variant calling, assembly QC): use theirs rather than writing one, and record its version like any other tool |
+
+Whichever you choose, the rules on this page hold: one config, pinned
+software, provenance written at the end, and the decision log.
+
 ## Literate reports {#reports}
 
 A Quarto document that reads the outputs and renders the figures and
@@ -98,5 +120,6 @@ idea.
 ## Go deeper
 
 - [Lab rules](lab_rules.qmd); [Data management](data_management.qmd#deposit); [Environments: lock files and containers](../skills/environments.qmd#lockfiles).
-- Workshop: [Chapter 10, reproducible workflows]({{< var workshop >}}/Resources_Folder/Chapter_10_Reproducible_Workflows.html) and [Appendix G, methods template]({{< var workshop >}}/Resources_Folder/Appendix_G_Methods_Template.html).
+- The course book: [Chapter 16, reproducible documents with Quarto]({{< var course >}}/book/chapters/16-quarto-documents.html), [Chapter 17, LaTeX]({{< var course >}}/book/chapters/17-latex-basics.html), [Chapter 18, coding with AI assistants]({{< var course >}}/book/chapters/18-ai-assisted-coding.html) and [Chapter 20]({{< var course >}}/book/chapters/20-hpc-talapas.html) (workflow managers).
+- Workshop: [Chapter 18, FAIR principles and data sharing]({{< var workshop >}}/Resources_Folder/Chapter_18_FAIR.html) and [Appendix G, methods template]({{< var workshop >}}/Resources_Folder/Appendix_G_Methods_Template.html).
 - Glossary: [Provenance](../reference/glossary.qmd#p), [Reproducible computing](../reference/glossary.qmd#r), [Lockfile](../reference/glossary.qmd#l), [Decision log](../reference/glossary.qmd#d).

@@ -80,8 +80,8 @@ file checksummed and every failure retried. It is RACS's recommendation
 for anything large and the only sensible way between institutions.
 
 1. Sign in at [app.globus.org](https://app.globus.org) with your UO account (choose *University of Oregon* as the organisation).
-2. In the *File Manager*, choose the collection `uoregon#talapas` on one side and navigate to your folder. Authenticate when asked (Duo).
-3. On the other side, choose the other endpoint: another institution's collection, a GC3F collection if they share one, or **Globus Connect Personal** on your own computer (a small program you install once; it turns your laptop or a lab workstation into an endpoint).
+2. In the *File Manager*, search for the collection **University of Oregon - Talapas2** on one side and navigate to your folder. Authenticate when asked (Duo). It reaches `/home` and `/projects`; stage anything on `/scratch` into `/projects` first.
+3. On the other side, choose the other endpoint: another institution's collection, a GC3F collection if they share one, **University of Oregon - CephFS research storage** for the lab's LSRS archive, **University of Oregon - Dropbox** for the UO Dropbox, or **Globus Connect Personal** on your own computer (a small program you install once; it turns your laptop or a lab workstation into an endpoint).
 4. Select files or folders, tick *sync* if the target may already hold some of it, and *Start*.
 
 Globus keeps the task list under *Activity*; a transfer that fails
@@ -135,6 +135,7 @@ does.
 
 ## Go deeper
 
+- The course book: [Chapter 20]({{< var course >}}/book/chapters/20-hpc-talapas.html) (moving files on and off Talapas) and [Chapter 3]({{< var course >}}/book/chapters/03-computing-at-uo.html) (OneDrive, Dropbox and where to store work at UO).
 - RACS: [Transferring data](https://uoracs.github.io/talapas2-knowledge-base/) (knowledge base, "data transfer" articles) and [Globus at UO](https://racs.uoregon.edu/).
 - [rsync manual](https://download.samba.org/pub/rsync/rsync.1), [Globus documentation](https://docs.globus.org/).
 - Glossary: [SSH](../reference/glossary.qmd#s), [SSH key](../reference/glossary.qmd#s), [Checksum](../reference/glossary.qmd#c).

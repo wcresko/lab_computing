@@ -6,11 +6,14 @@ subtitle: "The shell, the filesystem, a dozen commands, pipes and wildcards: eno
 Every analysis in the lab is run from a shell: a program that reads a
 line you type, runs it, and prints what came back. Positron, Open
 OnDemand and Jupyter are windows onto the same thing. This page is the
-minimum to work on Talapas and to read the lab's scripts; the workshop's
-[computer systems primer]({{< var workshop >}}/Lecture_Folder/Lecture_P1_Computer_Systems.html)
-goes deeper on how the pieces fit together, and the Software Carpentry
-[Unix shell lesson](https://swcarpentry.github.io/shell-novice/) is the
-best self-paced course.
+minimum to work on Talapas and to read the lab's scripts. To learn the
+shell properly, work through the course book: [Chapter 4, computer
+systems]({{< var course >}}/book/chapters/04-computer-systems.html), [Chapters 5 to 7 on
+Unix]({{< var course >}}/book/chapters/05-unix-fundamentals.html), [Chapter 9 on grep, regular
+expressions, sed and awk]({{< var course >}}/book/chapters/09-grep-regex.html) and [Chapter 10 on shell
+scripting]({{< var course >}}/book/chapters/10-shell-scripting.html). The Software Carpentry
+[Unix shell lesson](https://swcarpentry.github.io/shell-novice/) is a good
+self-paced alternative.
 
 ## What a computer is, in four lines {#hardware}
 
@@ -30,7 +33,8 @@ best self-paced course.
 | Where | How |
 |---|---|
 | Your Mac | *Terminal* (in Applications, Utilities), or Positron's terminal panel |
-| Talapas, from your Mac | `ssh <duckid>@login.talapas.uoregon.edu` ([Talapas](talapas.qmd#login)), or Positron connected to Talapas ([Positron](positron_jupyter.qmd#connect)) |
+| Your Windows laptop | the **Ubuntu** terminal of WSL, the Windows Subsystem for Linux (install it once: course [Chapter 2]({{< var course >}}/book/chapters/02-your-toolkit.html)); Windows files are under `/mnt/c/Users/<you>/` |
+| Talapas, from your laptop | `ssh <duckid>@login.talapas.uoregon.edu` ([Talapas](talapas.qmd#login)), or Positron connected to Talapas ([Positron](positron_jupyter.qmd#connect)) |
 | Talapas, in a browser | [Open OnDemand](https://ondemand.talapas.uoregon.edu), *Clusters, Talapas Shell Access* |
 
 The prompt ends in `$`. You type a command, press Enter, the shell runs it
@@ -222,6 +226,7 @@ SLURM job instead ([why a cluster](../learn/why_cluster.qmd),
 
 ## Go deeper
 
+- The course book: [Chapter 5, Unix fundamentals]({{< var course >}}/book/chapters/05-unix-fundamentals.html), [Chapter 6, permissions, wildcards and the environment]({{< var course >}}/book/chapters/06-unix-environment.html), [Chapter 7, files, pipes and redirection]({{< var course >}}/book/chapters/07-files-pipes.html), [Chapter 9, grep and regular expressions]({{< var course >}}/book/chapters/09-grep-regex.html), [Chapter 10, shell scripting]({{< var course >}}/book/chapters/10-shell-scripting.html); [Appendix B, Unix reference]({{< var course >}}/book/chapters/appendix-B-unix.html) and [Appendix D, regular expressions]({{< var course >}}/book/chapters/appendix-D-regex.html).
 - Software Carpentry, [The Unix shell](https://swcarpentry.github.io/shell-novice/) and the lab [cheat sheets](../reference/cheatsheets.qmd#shell).
 - The workshop's [computer systems primer]({{< var workshop >}}/Lecture_Folder/Lecture_P1_Computer_Systems.html) and [Appendix C: grep, regular expressions and the shell]({{< var workshop >}}/Resources_Folder/Appendix_C_GREP_Regex_Shell.html).
 - Glossary: [Shell](../reference/glossary.qmd#s), [PATH](../reference/glossary.qmd#p), [Wildcard](../reference/glossary.qmd#w), [stdin / stdout / stderr](../reference/glossary.qmd#s).

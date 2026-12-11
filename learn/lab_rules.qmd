@@ -20,7 +20,8 @@ analysis sites add the rules specific to their steps
 9. **Milestone results are backed up.** Talapas is not backed up. After a result that will be in a talk or a paper: copy the outputs and provenance off the cluster, and package the archive bundle. [Data management](data_management.qmd#keep).
 10. **Scratch is temporary.** Files untouched for 90 days are deleted; nothing that matters lives only on `/scratch`, and everything there carries the PIRG group. [Talapas storage](../skills/talapas.qmd#storage).
 11. **The version is cited.** Methods sections name the pipeline version and commit from the project's provenance, and the public deposit happens before submission. [Reproducibility](reproducibility.qmd).
-12. **Changes to shared code go through a pull request** with the checks passing, a changelog entry and, for anything that changes numbers, a version bump. [Git: pull requests](../skills/git.qmd#pr).
+12. **Data goes only where its class allows.** Unpublished data, sample sheets and drafts are amber under UO's classification: they never go into an AI tool that is not UO-supported, or into a personal account of any kind. [AI assistants and the lab's data](ai_and_data.qmd).
+13. **Changes to shared code go through a pull request** with the checks passing, a changelog entry and, for anything that changes numbers, a version bump. [Git: pull requests](../skills/git.qmd#pr).
 
 Raw data and unpublished results do not leave the lab without the PI's
 say-so. Human data has its own rules; ask before it touches Talapas.

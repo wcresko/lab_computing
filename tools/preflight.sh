@@ -14,6 +14,7 @@
 # 4. shellcheck (warning level) on every shell file, when installed
 # 5. VERSION, _variables.yml and CHANGELOG.md agree on the version
 # 6. every internal link of the last render resolves (tools/check_links.py docs), when docs/ exists
+# 7. (informational) the files shared with ../lab_rnaseq_atacseq match (tools/shared_files.py)
 # Exit 1 on any failure.
 # =============================================================================
 set -uo pipefail
@@ -48,5 +49,9 @@ if [ -d docs ] && [ -e docs/index.html ]; then
   if python3 -I tools/check_links.py docs >/tmp/links_out.txt 2>&1; then ok "$(head -1 /tmp/links_out.txt)"; else sed 's/^/  /' /tmp/links_out.txt | head -40; bad "broken links in docs/ (re-render, then fix)"; fi
   python3 -I tools/anchors.py docs | sed 's/^/  /'
 else echo "  (docs/ not rendered: skipped)"; fi
+
+echo "== 7. files shared with the analysis repository (informational)"
+if [ -d ../lab_rnaseq_atacseq ]; then python3 -I tools/shared_files.py --check ../lab_rnaseq_atacseq | sed 's/^/  /' || echo "  (differences above: run tools/shared_files.py --sync ../lab_rnaseq_atacseq when ready)"
+else echo "  (../lab_rnaseq_atacseq not checked out next to this repository: skipped)"; fi
 
 [ $fail -eq 0 ] && echo "PREFLIGHT OK" || { echo "PREFLIGHT FAILED (see FAIL lines)"; exit 1; }

@@ -5,7 +5,7 @@
 ## A {#a}
 
 **Absolute path**
-: The full address of a file or directory from the filesystem root (`/` on Unix/macOS, `C:\` on Windows), unambiguous regardless of where you are when you type it — e.g., `/home/wcresko/scRNAseq_tutorial/data/counts.rds`. Contrast with *relative path*. [Learn more →](https://en.wikipedia.org/wiki/Path_(computing))
+: The full address of a file or directory from the filesystem root (`/` on Unix/macOS, `C:\` on Windows), unambiguous regardless of where you are when you type it — e.g., `/projects/nereus/<duckid>/<project>/raw/samples.tsv`. Contrast with *relative path*. [Learn more →](https://en.wikipedia.org/wiki/Path_(computing))
 
 **Algorithm**
 : A pre-defined set of instructions to solve a problem. [Learn more →](https://en.wikipedia.org/wiki/Algorithm)
@@ -14,10 +14,10 @@
 : The HPC-safe successor to Singularity that runs OCI/Docker *container images* on shared clusters without requiring root; on Talapas it is loaded with `module load apptainer` and used to `apptainer pull` an image from Docker Hub and then `apptainer exec <image.sif> Rscript ...` inside a batch job, giving stronger environment isolation than *renv* alone. [Learn more →](https://apptainer.org/)
 
 **Argument**
-: A value passed to a *function* or a shell *command* that tells it what to act on or how to behave. In R, arguments can be positional (order-matters) or named (e.g., `log(x, base = 10)`); named arguments are preferred in scRNA-seq code because function signatures are long. In the shell, arguments follow the command name after any *flags*, e.g., `grep "ACGT" sequences.txt`. [Learn more →](https://en.wikipedia.org/wiki/Parameter_(computer_programming))
+: A value passed to a *function* or a shell *command* that tells it what to act on or how to behave. In R, arguments can be positional (order-matters) or named (e.g., `log(x, base = 10)`); named arguments are preferred in analysis code because many function signatures are long. In the shell, arguments follow the command name after any *flags*, e.g., `grep "ACGT" sequences.txt`. [Learn more →](https://en.wikipedia.org/wiki/Parameter_(computer_programming))
 
 **Array job**
-: See *Job array*. One `sbatch` submission that runs the same script many times with a different `SLURM_ARRAY_TASK_ID`; the pipeline uses one task per sample for Cell Ranger (02) and velocyto (11).
+: See *Job array*. One `sbatch` submission that runs the same script many times with a different `SLURM_ARRAY_TASK_ID`; the standard way to run one task per sample.
 
 ## B {#b}
 
@@ -49,7 +49,7 @@
 : A channel for the conda/mamba package manager that provides pre-built bioinformatics tools (aligners, quality-control utilities, R and Python packages) in isolated, versioned environments; often combined with *Snakemake* or *Nextflow* and *Apptainer* to build fully reproducible HPC workflows. [Learn more →](https://bioconda.github.io/)
 
 **Bioconductor**
-: An open-source repository and ecosystem of R packages for the analysis and comprehension of high-throughput genomic data, hosted at [bioconductor.org](https://www.bioconductor.org/). Packages are installed with `BiocManager::install()` rather than `install.packages()`. Key workshop packages from Bioconductor include *DESeq2*, *clusterProfiler*, *celldex*, and *SingleR*.
+: An open-source repository and ecosystem of R packages for the analysis and comprehension of high-throughput genomic data, hosted at [bioconductor.org](https://www.bioconductor.org/). Packages are installed with `BiocManager::install()` rather than `install.packages()`. Packages the lab uses from Bioconductor include *DESeq2*, *clusterProfiler* and *SingleR*.
 
 **Branch**
 : In Git, an independent line of development diverging from a common commit history; branches let collaborators add features or test ideas without affecting the `main` branch, and are later *merged* back when ready. [Learn more →](https://en.wikipedia.org/wiki/Branching_(version_control))
@@ -60,13 +60,13 @@
 : A small, very fast memory layer built into the CPU that holds recently used data and instructions so the processor does not have to fetch them from slower *RAM* on every cycle. L1, L2, and L3 caches sit between the processor cores and main memory in the storage hierarchy. [Learn more →](https://en.wikipedia.org/wiki/CPU_cache)
 
 **Checkpoint (pipeline)**
-: An intermediate output file — typically an `.rds` or `.h5ad` object — written to disk after each stage of a chained pipeline so that a later stage can be re-run from that point without repeating all preceding steps; the workshop's `01`–`08` scripts use `.rds` checkpoints as hand-offs between *batch jobs*. [Learn more →](https://en.wikipedia.org/wiki/Application_checkpointing)
+: An intermediate output file — typically an `.rds` or `.h5ad` object — written to disk after each stage of a chained pipeline so that a later stage can be re-run from that point without repeating all preceding steps; the lab's pipelines use `.rds` checkpoints as hand-offs between *batch jobs*. [Learn more →](https://en.wikipedia.org/wiki/Application_checkpointing)
 
 **Checksum**
 : A short fingerprint (e.g. an MD5 hash) computed from a file's contents. If a copied file's checksum matches the original's, the copy is intact. Step 00 verifies GC3F's checksums and writes `fastq_manifest.md5`. [Learn more →](https://en.wikipedia.org/wiki/Checksum)
 
 **Clock speed**
-: The rate at which a CPU executes its basic fetch-decode-execute cycle, measured in gigahertz (GHz). A higher clock speed means each individual operation completes faster, but for parallel single-cell workloads the number of *cores* is usually the more important spec. [Learn more →](https://en.wikipedia.org/wiki/Clock_rate)
+: The rate at which a CPU executes its basic fetch-decode-execute cycle, measured in gigahertz (GHz). A higher clock speed means each individual operation completes faster, but for parallel bioinformatics workloads the number of *cores* is usually the more important spec. [Learn more →](https://en.wikipedia.org/wiki/Clock_rate)
 
 **Clone**
 : The Git operation (`git clone`) that downloads a complete copy of a remote *repository* — including its full commit history, branches, and tags — to a local machine. [Learn more →](https://en.wikipedia.org/wiki/Git)
@@ -90,10 +90,10 @@
 : The immutable, versioned file (`.sif` for Apptainer, a layer archive for Docker) from which container instances are launched; pulling a specific image tag and committing it to disk is the strongest reproducibility guarantee because the entire software stack is frozen at that version. [Learn more →](https://docs.docker.com/)
 
 **Core**
-: An independent processing unit within a *CPU*. A quad-core CPU can genuinely run four tasks simultaneously. R uses a single core by default; parallel operations require explicit setup (e.g., `BiocParallel`, `future`). Having more cores matters when you run Cell Ranger or SLURM jobs that use multiple threads. [Learn more →](https://en.wikipedia.org/wiki/Multi-core_processor)
+: An independent processing unit within a *CPU*. A quad-core CPU can genuinely run four tasks simultaneously. R uses a single core by default; parallel operations require explicit setup (e.g., `BiocParallel`, `future`). Having more cores matters when you run aligners, assemblers or other SLURM jobs that use multiple threads. [Learn more →](https://en.wikipedia.org/wiki/Multi-core_processor)
 
 **CPU (Central Processing Unit)**
-: The chip that executes the instructions in a program. It contains one or more *cores*, runs at a given *clock speed*, and has several layers of *cache* memory. For most Modules 00–08 the CPU is the primary compute resource; the *GPU* becomes relevant for deep-learning steps. [Learn more →](https://en.wikipedia.org/wiki/Central_processing_unit)
+: The chip that executes the instructions in a program. It contains one or more *cores*, runs at a given *clock speed*, and has several layers of *cache* memory. For most analyses the CPU is the primary compute resource; the *GPU* becomes relevant for deep-learning steps. [Learn more →](https://en.wikipedia.org/wiki/Central_processing_unit)
 
 **CRAN**
 : The Comprehensive R Archive Network — the official repository for general-purpose R packages, accessed with `install.packages()`. Contrast with *Bioconductor* (genomics-specific packages) and GitHub (development versions). [Learn more →](https://cran.r-project.org/)
@@ -104,7 +104,7 @@
 ## D {#d}
 
 **Data frame**
-: R's primary tabular data structure — a rectangular table where each column is a *vector* of a single type and each row is an observation. Different columns may hold different types (character, numeric, factor). In Seurat, per-cell metadata (`seu@meta.data`) is a data frame with one row per cell. [Learn more →](https://r4ds.hadley.nz/data-frames)
+: R's primary tabular data structure — a rectangular table where each column is a *vector* of a single type and each row is an observation. Different columns may hold different types (character, numeric, factor). A sample sheet read into R (`read.delim("samples.tsv")`) is a data frame with one row per sample. [Learn more →](https://r4ds.hadley.nz/data-frames)
 
 **Decision log**
 : The per-run table (`config/decisions.md`) of settings chosen, the evidence and what was rejected; the memory a methods section and a reviewer need. [The decision log]({{< var sc >}}/learn/review.html#decisions).
@@ -122,7 +122,7 @@
 : The dominant container platform on laptops and in the cloud; Docker images can be pulled from registries such as Docker Hub or GHCR and converted to *Apptainer* `.sif` files for use on HPC clusters that do not allow Docker's daemon (which requires root). [Learn more →](https://docs.docker.com/)
 
 **dplyr**
-: An R package (part of the *tidyverse*) providing a grammar of data manipulation — six core verbs (`filter()`, `select()`, `mutate()`, `arrange()`, `group_by()`, `summarise()`) that cover most data-frame operations in the workshop tutorials. All verbs work naturally with the pipe `|>`. [Learn more →](https://dplyr.tidyverse.org/)
+: An R package (part of the *tidyverse*) providing a grammar of data manipulation — six core verbs (`filter()`, `select()`, `mutate()`, `arrange()`, `group_by()`, `summarise()`) that cover most data-frame operations. All verbs work naturally with the pipe `|>`. [Learn more →](https://dplyr.tidyverse.org/)
 
 **Duck ID**
 : The UO-issued university account identifier (the part of a `@uoregon.edu` email before the `@`) used as the login name for SSH access to Talapas, VS Code Remote-SSH connection, and Duo two-factor authentication. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
@@ -171,7 +171,7 @@
 : A consumable device used in sequencing platforms on which DNA or RNA fragments are sequenced. It has a glass or polymer surface with lanes or channels coated with oligonucleotides that capture and anchor fragments. During sequencing, fragments are amplified into clusters and their sequences are determined by fluorescent signal detection. [Learn more →](https://en.wikipedia.org/wiki/Flow_cell)
 
 **Function**
-: A named, reusable block of code that takes *arguments*, performs a computation, and returns a result. In R, defined with `name <- function(args) { body }`; the last evaluated expression is returned. Writing small wrapper functions around Seurat or Bioconductor calls is a common pattern throughout the workshop. [Learn more →](https://r4ds.hadley.nz/functions.html)
+: A named, reusable block of code that takes *arguments*, performs a computation, and returns a result. In R, defined with `name <- function(args) { body }`; the last evaluated expression is returned. Wrapping a step you repeat (per sample, per population) in a small function is how a script stays short and testable. [Learn more →](https://r4ds.hadley.nz/functions.html)
 
 ## G {#g}
 
@@ -179,10 +179,10 @@
 : NCBI's public repository for processed gene expression data; nearly every published RNA-seq study deposits a count matrix and metadata here under a `GSE######` accession, making it the default first stop for retrieving a published dataset. [Learn more →](https://www.ncbi.nlm.nih.gov/geo/)
 
 **GFF3 / GTF**
-: Tab-delimited, nine-column annotation formats describing genomic features (genes, transcripts, exons, CDS) on a reference; GTF is the older format required by Cell Ranger and STAR, while GFF3 is the modern fully-specified format used by Ensembl and NCBI — both must match the chromosome naming of the reference *FASTA* and aligned *BAM*. [Learn more →](https://www.ensembl.org/info/website/upload/gff.html)
+: Tab-delimited, nine-column annotation formats describing genomic features (genes, transcripts, exons, CDS) on a reference; GTF is the older format most aligners and counters (STAR, Cell Ranger, featureCounts) require, while GFF3 is the modern fully-specified format used by Ensembl and NCBI — both must match the chromosome naming of the reference *FASTA* and aligned *BAM*. [Learn more →](https://www.ensembl.org/info/website/upload/gff.html)
 
 **ggplot2**
-: An R package implementing the grammar of graphics — plots are built by specifying a data frame, aesthetic mappings (`aes()`), and geometric layers (`geom_point()`, `geom_violin()`, etc.) connected with `+`. The standard for publication-quality figures in this workshop. [Learn more →](https://ggplot2.tidyverse.org/)
+: An R package implementing the grammar of graphics — plots are built by specifying a data frame, aesthetic mappings (`aes()`), and geometric layers (`geom_point()`, `geom_violin()`, etc.) connected with `+`. The lab's standard for publication-quality figures. [Learn more →](https://ggplot2.tidyverse.org/)
 
 **GitHub**
 : A web-based hosting service for Git *repositories* that adds collaboration features — pull requests, issues, code review, Actions (CI/CD), and GitHub Pages — and provides cloud backup for version-controlled projects. [Learn more →](https://docs.github.com/)
@@ -194,13 +194,13 @@
 : A plain-text file in a Git *repository* that lists file patterns (e.g., `*.fastq`, `*.Rhistory`, `.DS_Store`) Git should never track; essential for keeping large data files, credentials, and temporary outputs out of version control. [Learn more →](https://git-scm.com/docs/gitignore)
 
 **GPU (Graphics Processing Unit)**
-: A processor with thousands of small, simple cores designed for massive data parallelism rather than sequential logic. Relevant for deep-learning-based scRNA-seq tools and for the Talapas Friday modules; most of Modules 00–08 run entirely on the *CPU*. [Learn more →](https://en.wikipedia.org/wiki/Graphics_processing_unit)
+: A processor with thousands of small, simple cores designed for massive data parallelism rather than sequential logic. Relevant for deep-learning tools (scVI, CellBender, AlphaFold, basecalling of long reads) on Talapas's `gpu` partitions; most analysis runs entirely on the *CPU*. [Learn more →](https://en.wikipedia.org/wiki/Graphics_processing_unit)
 
 **grep**
 : A Unix command-line tool that searches files or input streams for lines matching a pattern — originally standing for "Global Regular Expression Print." Supports literal strings and *regular expressions*; the `-v` flag inverts the match, `-c` counts matches, and `-n` shows line numbers. Ubiquitous in bioinformatics for inspecting FASTA, FASTQ, and annotation files. [Learn more →](https://en.wikipedia.org/wiki/Grep)
 
 **GUI (Graphical User Interface)**
-: <!--adjacent--> A point-and-click visual interface to a computer, as opposed to a *command line*. Most scRNA-seq tools are command-line or script-based rather than GUI-based because GUIs cannot be scripted, version-controlled, or run non-interactively on an HPC cluster. [Learn more →](https://en.wikipedia.org/wiki/Graphical_user_interface)
+: <!--adjacent--> A point-and-click visual interface to a computer, as opposed to a *command line*. Most bioinformatics tools are command-line or script-based rather than GUI-based because GUIs cannot be scripted, version-controlled, or run non-interactively on an HPC cluster. [Learn more →](https://en.wikipedia.org/wiki/Graphical_user_interface)
 
 ## H {#h}
 
@@ -222,7 +222,7 @@
 ## I {#i}
 
 **IDE (Integrated Development Environment)**
-: A software application that bundles a code editor, terminal, debugger, and version-control interface into one window. *RStudio* and *VS Code* are the two IDEs used in this workshop; both provide syntax highlighting, code completion, and an integrated terminal for running R and shell commands. [Learn more →](https://en.wikipedia.org/wiki/Integrated_development_environment)
+: A software application that bundles a code editor, terminal, debugger, and version-control interface into one window. *Positron* is the lab's IDE; *RStudio* and *VS Code* are the common alternatives, and all provide syntax highlighting, code completion, and an integrated terminal for running R and shell commands. [Learn more →](https://en.wikipedia.org/wiki/Integrated_development_environment)
 
 **install.packages() vs library()**
 : The key distinction for R beginners: `install.packages("pkg")` downloads and installs a package onto your machine (do this **once**; use `BiocManager::install()` for *Bioconductor* packages); `library(pkg)` loads an already-installed package into the current R session (do this **every session**). Restarting R requires re-loading but not re-installing. [Learn more →](https://r4ds.hadley.nz/workflow-scripts.html)
@@ -236,7 +236,7 @@
 : A unit of work submitted to the *SLURM* scheduler, consisting of a resource declaration (`--cpus-per-task`, `--mem`, `--time`, `--account`) and the commands to run; each job receives a unique *job ID* and runs on a reserved *compute node*. [Learn more →](https://slurm.schedmd.com/sbatch.html)
 
 **Job array**
-: A SLURM mechanism (`#SBATCH --array=1-N`) that submits N independent sub-jobs from a single script, each receiving a unique `$SLURM_ARRAY_TASK_ID`; the standard pattern for per-sample parallel work (e.g., running Cell Ranger on N samples) without writing N separate scripts; `--array=1-N%M` caps M simultaneously running sub-jobs to avoid monopolizing the queue. [Learn more →](https://slurm.schedmd.com/job_array.html)
+: A SLURM mechanism (`#SBATCH --array=1-N`) that submits N independent sub-jobs from a single script, each receiving a unique `$SLURM_ARRAY_TASK_ID`; the standard pattern for per-sample parallel work (e.g., aligning N samples) without writing N separate scripts; `--array=1-N%M` caps M simultaneously running sub-jobs to avoid monopolizing the queue. [Learn more →](https://slurm.schedmd.com/job_array.html)
 
 **Job dependency**
 : A SLURM condition that holds a job until others finish (`sbatch --dependency=afterok:<jobid>`). `submit_all.sh` chains the pipeline this way; if a job fails, its dependents show `DependencyNeverSatisfied`.
@@ -252,10 +252,10 @@
 ## L {#l}
 
 **list (R)**
-: R's most flexible data container — each slot can hold any type of object (a *vector*, a *data frame*, another list, a function), and slots need not be the same length or type. Seurat and `SingleCellExperiment` objects are lists under the hood. Access named slots with `$name` or `[["name"]]`; access by index with `[[i]]`. [Learn more →](https://r4ds.hadley.nz/rectangling.html)
+: R's most flexible data container — each slot can hold any type of object (a *vector*, a *data frame*, another list, a function), and slots need not be the same length or type. Most Bioconductor and model objects (an `lm()` fit, a Seurat object) are lists under the hood. Access named slots with `$name` or `[["name"]]`; access by index with `[[i]]`. [Learn more →](https://r4ds.hadley.nz/rectangling.html)
 
 **Literate programming**
-: A style of writing where code and prose explanation are interleaved in the same document, so the document itself is both readable narrative and executable program. *Quarto* `.qmd` files implement literate programming — every workshop tutorial is a `.qmd` that mixes Markdown text, R code *chunks*, and their rendered output. [Learn more →](https://en.wikipedia.org/wiki/Literate_programming)
+: A style of writing where code and prose explanation are interleaved in the same document, so the document itself is both readable narrative and executable program. *Quarto* `.qmd` files implement literate programming — a lab report or this handbook's pages are `.qmd` files that mix Markdown text, code *chunks*, and their rendered output. [Learn more →](https://en.wikipedia.org/wiki/Literate_programming)
 
 **Lmod**
 : The hierarchical environment-module system used on Talapas (and most modern HPC clusters) to manage centrally installed software; key commands are `module spider <name>` (find available versions), `module avail` (list loadable modules), `module load <name>/<version>` (activate software), `module list` (show loaded modules), and `module purge` (reset to defaults). [Learn more →](https://lmod.readthedocs.io/en/latest/)
@@ -290,7 +290,7 @@
 ## P {#p}
 
 **Package**
-: A bundled collection of R *functions*, data, and documentation that extends base R. Installed once from *CRAN* (`install.packages()`) or *Bioconductor* (`BiocManager::install()`), then loaded each session with `library()`. The workshop relies on packages such as Seurat, *DESeq2*, and the *tidyverse*. [Learn more →](https://r4ds.hadley.nz/workflow-scripts.html)
+: A bundled collection of R *functions*, data, and documentation that extends base R. Installed once from *CRAN* (`install.packages()`) or *Bioconductor* (`BiocManager::install()`), then loaded each session with `library()`. Lab analyses rely on packages such as the *tidyverse*, *DESeq2* and Seurat; list them in the environment's recipe rather than installing by hand. [Learn more →](https://r4ds.hadley.nz/workflow-scripts.html)
 
 **Parallel filesystem**
 : A shared, high-bandwidth storage system (e.g., IBM GPFS/Spectrum Scale on Talapas) visible identically from every *login node* and *compute node* in the cluster, so files written on one node are immediately readable on another; enables data-passing between pipeline steps across different compute nodes. [Learn more →](https://en.wikipedia.org/wiki/Clustered_file_system)
@@ -305,7 +305,7 @@
 : Also called a workflow. A pre-specified selection of steps that are commonly executed in order. [Learn more →](https://en.wikipedia.org/wiki/Pipeline_(computing))
 
 **Pipe (R `|>`)**
-: The native R pipe operator (introduced in R 4.1; the older `magrittr` pipe `%>%` also works) that passes the result of the left-hand expression as the first argument of the right-hand expression, enabling left-to-right chains of *dplyr* verbs without nested calls or intermediate variables. Every workshop tutorial from Module 01 onward uses `|>`. [Learn more →](https://r4ds.hadley.nz/workflow-pipes.html)
+: The native R pipe operator (introduced in R 4.1; the older `magrittr` pipe `%>%` also works) that passes the result of the left-hand expression as the first argument of the right-hand expression, enabling left-to-right chains of *dplyr* verbs without nested calls or intermediate variables. The lab's R code uses `|>`. [Learn more →](https://r4ds.hadley.nz/workflow-pipes.html)
 
 **Pipe (shell `|`)**
 : The Unix mechanism for connecting the *stdout* of one command to the *stdin* of the next, all in memory with no temporary file written to disk. Enables powerful one-line workflows by chaining simple, focused tools — e.g., `grep "^>" seqs.fasta | sort | uniq | wc -l`. Fundamental to the Unix philosophy. [Learn more →](https://en.wikipedia.org/wiki/Pipeline_(Unix))
@@ -317,7 +317,7 @@
 : Posit's open-source data-science IDE, the successor to *RStudio*, built on the VS Code core with R and Python as equal first-class languages. The lab's editor since 2026: through its Remote SSH mode the window runs on your own computer while the files, terminal and R or Python sessions run on Talapas ([Positron and Jupyter](../skills/positron_jupyter.qmd)). [Learn more →](https://positron.posit.co/)
 
 **Process**
-: A running instance of a program — the *operating system* gives each process a slice of CPU time, a private region of *RAM*, and inherited *file permissions*. Running `R` in a terminal starts an R process; Cell Ranger starts additional child processes. On a shared cluster, many users' processes coexist and are managed by a scheduler. [Learn more →](https://en.wikipedia.org/wiki/Process_(computing))
+: A running instance of a program — the *operating system* gives each process a slice of CPU time, a private region of *RAM*, and inherited *file permissions*. Running `R` in a terminal starts an R process; a multi-threaded aligner starts additional threads or child processes. On a shared cluster, many users' processes coexist and are managed by a scheduler. [Learn more →](https://en.wikipedia.org/wiki/Process_(computing))
 
 **Project storage**
 : The `/projects/<PIRG>/` filesystem on Talapas, providing shared storage for the research group with a default ~2 TB quota; backed up (unlike *scratch space*) and appropriate for shared datasets, analysis code, and final outputs that should persist. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
@@ -340,7 +340,7 @@
 : A SLURM limit layer that caps how much one user or group can hold simultaneously (e.g., maximum running jobs, maximum total cores); when a job sits in the queue with reason `QOSMaxJobsPerUserLimit`, earlier jobs must finish before the next starts — no action is needed beyond waiting. [Learn more →](https://slurm.schedmd.com/documentation.html)
 
 **Quarto**
-: An open-source scientific publishing system (successor to R Markdown) that renders plain-text `.qmd` files — mixing Markdown prose, R/Python/Bash *code chunks*, and their outputs — into HTML, PDF, or slides. Every workshop tutorial and lecture slide deck is a `.qmd` file; rendering it re-runs all the code, ensuring *reproducibility*. [Learn more →](https://quarto.org/)
+: An open-source scientific publishing system (successor to R Markdown) that renders plain-text `.qmd` files — mixing Markdown prose, R/Python/Bash *code chunks*, and their outputs — into HTML, PDF, or slides. This handbook and the lab's run reports are `.qmd` files; rendering one re-runs all the code, ensuring *reproducibility*. [Learn more →](https://quarto.org/)
 
 **Queue**
 : The ordered list of jobs waiting to run on a *scheduler*; jobs enter when submitted with `sbatch` and leave when SLURM finds a matching *compute node*; monitored with `squeue -u $USER`, and job priority is determined by *fair-share scheduling*. [Learn more →](https://slurm.schedmd.com/documentation.html)
@@ -351,7 +351,7 @@
 : The University of Oregon unit that manages the Talapas HPC cluster, handles account provisioning (via [racs.uoregon.edu/request-access](https://racs.uoregon.edu/request-access)), provides documentation in the [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/), and runs office hours for user support.
 
 **RAM (Random Access Memory)**
-: Fast, volatile working memory that holds the data and code the *CPU* is actively using. Data must fit in RAM while being analyzed — a Seurat object for 50,000 cells can occupy 8–16 GB. "Out of memory" errors (the most common single-cell bottleneck on a laptop) mean the dataset exceeds available RAM. Contrast with *disk* storage. [Learn more →](https://en.wikipedia.org/wiki/Random-access_memory)
+: Fast, volatile working memory that holds the data and code the *CPU* is actively using. Data must fit in RAM while being analyzed — a 50,000-cell single-cell object or a large VCF loaded whole can occupy 8–16 GB. "Out of memory" errors (the most common bottleneck on a laptop) mean the dataset exceeds available RAM. Contrast with *disk* storage. [Learn more →](https://en.wikipedia.org/wiki/Random-access_memory)
 
 **Reference genome**
 : The assembled DNA sequence (FASTA) of a species, plus a gene annotation (GTF), against which reads are aligned. Its quality, especially the completeness of genes' 3′ ends, limits what 10x data can count in non-model species.
@@ -372,7 +372,7 @@
 : The process by which *Quarto* (or R Markdown) executes all *code chunks* in a `.qmd` file, weaves the output into the document, and produces the final HTML, PDF, or slide output. Running `quarto render` or clicking the **Render** button in *VS Code* or *RStudio* triggers rendering. [Learn more →](https://quarto.org/docs/get-started/hello/rstudio.html)
 
 **renv**
-: An R package that captures a per-project snapshot of every installed package and its version in an `renv.lock` file; `renv::restore()` rebuilds the identical library on any machine (laptop or Talapas), and `renv::snapshot()` updates the lockfile after adding packages; the workshop ships an `renv.lock` at the repository root. [Learn more →](https://rstudio.github.io/renv/)
+: An R package that captures a per-project snapshot of every installed package and its version in an `renv.lock` file; `renv::restore()` rebuilds the identical library on any machine (laptop or Talapas), and `renv::snapshot()` updates the lockfile after adding packages; an `renv.lock` committed at a project's root is the R-only alternative to a conda lock file. [Learn more →](https://rstudio.github.io/renv/)
 
 **REPL (Read-Eval-Print Loop)**
 : <!--adjacent--> An interactive programming environment that reads one expression at a time, evaluates it, prints the result, and then waits for the next input. The R console in *RStudio* and the interactive R session in a *terminal* are both REPLs — they let you experiment with code line by line before committing it to a script. [Learn more →](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)
@@ -387,7 +387,7 @@
 : The practice of capturing the exact software environment, code, data, and parameters needed to reproduce a result, typically achieved in layers: *renv* lockfiles pin R package versions, *container images* pin the OS and system libraries, and *environment modules* or conda environments isolate tools; on a shared cluster, reproducibility is especially important because the default environment changes as the system is updated. [Learn more →](https://en.wikipedia.org/wiki/Reproducibility)
 
 **RStudio**
-: An *IDE* purpose-built for R, providing a Source pane (script editor), Console pane (live R session), Environment/History pane, and Files/Plots/Help pane. The workshop was written for it; the lab moved to *Positron* in 2026, and the R itself is unchanged. [Learn more →](https://posit.co/products/open-source/rstudio/)
+: An *IDE* purpose-built for R, providing a Source pane (script editor), Console pane (live R session), Environment/History pane, and Files/Plots/Help pane. The lab moved to *Positron* in 2026; the R itself is unchanged. [Learn more →](https://posit.co/products/open-source/rstudio/)
 
 ## S {#s}
 
@@ -413,7 +413,7 @@
 : The `/scratch/<PIRG>/` filesystem on Talapas — large-quota, high-throughput working storage designed for intermediate files and large computation outputs; **not backed up** and automatically purged after 90 days of inactivity, so it is for transient working data only, never for scripts or final results. [Learn more →](https://uoracs.github.io/talapas2-knowledge-base/)
 
 **Scripting language**
-: <!--adjacent--> A programming language that is interpreted line-by-line at runtime rather than compiled ahead of time, making it fast to write and iterate. Bash, R, and Python are all scripting languages. The shell scripts used to automate bioinformatics pipelines and the R scripts in every workshop module are examples. [Learn more →](https://en.wikipedia.org/wiki/Scripting_language)
+: <!--adjacent--> A programming language that is interpreted line-by-line at runtime rather than compiled ahead of time, making it fast to write and iterate. Bash, R, and Python are all scripting languages. The shell scripts used to automate bioinformatics pipelines and the R scripts of an analysis are examples. [Learn more →](https://en.wikipedia.org/wiki/Scripting_language)
 
 **`seff`**
 : A SLURM utility (not part of core SLURM but installed on most clusters) that prints a friendly summary of a completed job's resource usage — CPU efficiency, memory efficiency, peak memory, and wall time — as `seff <jobid>`; the primary tool for *right-sizing* future submissions. [Learn more →](https://slurm.schedmd.com/documentation.html)
@@ -443,7 +443,7 @@
 : The SLURM command to launch a job step or start an *interactive session* on a *compute node*; `srun --pty bash` is the standard incantation for requesting an interactive shell, with flags such as `--account`, `--partition`, `--mem`, and `--time` declaring the resource needs. [Learn more →](https://slurm.schedmd.com/srun.html)
 
 **SSD (Solid-State Drive)**
-: A storage device that uses NAND flash memory with no moving parts, offering much lower access latency (~0.1 ms) and higher throughput than an *HDD*. Keeping scRNA-seq input files on an SSD significantly speeds up the initial data-loading step. [Learn more →](https://en.wikipedia.org/wiki/Solid-state_drive)
+: A storage device that uses NAND flash memory with no moving parts, offering much lower access latency (~0.1 ms) and higher throughput than an *HDD*. Keeping large input files on an SSD significantly speeds up loading them. [Learn more →](https://en.wikipedia.org/wiki/Solid-state_drive)
 
 **SSH key**
 : A cryptographic key pair (public + private) that authenticates SSH connections without a password; on Talapas, an ED25519 key pair can be generated with `ssh-keygen -t ed25519` and the public key added to `~/.ssh/authorized_keys` on the cluster to skip password entry (Duo two-factor authentication is still required by policy). [Learn more →](https://en.wikipedia.org/wiki/Public-key_cryptography)
@@ -487,7 +487,7 @@
 : An enhanced *data frame* from the `tibble` package (part of the *tidyverse*) that prints more concisely (showing only as many rows as fit the console), never converts strings to factors by default, and gives cleaner error messages when columns are mistyped. `read_csv()` returns a tibble; `as_tibble()` converts an existing data frame. [Learn more →](https://tibble.tidyverse.org/)
 
 **tidyverse**
-: A collection of R packages — including `dplyr`, `ggplot2`, `tidyr`, `readr`, `purrr`, and `tibble` — designed around a consistent, pipe-friendly grammar for data import, tidying, transformation, and visualization. Loaded with `library(tidyverse)`; used in every workshop tutorial from Module 01 onward. [Learn more →](https://www.tidyverse.org/)
+: A collection of R packages — including `dplyr`, `ggplot2`, `tidyr`, `readr`, `purrr`, and `tibble` — designed around a consistent, pipe-friendly grammar for data import, tidying, transformation, and visualization. Loaded with `library(tidyverse)`; the lab's default for data wrangling and plotting in R. [Learn more →](https://www.tidyverse.org/)
 
 **TSV**
 : Tab-Separated Values — a plain-text file format like *CSV* but using tab characters as delimiters. Common for gene count tables and annotation files in bioinformatics because gene names themselves may contain commas. Read with `read_tsv()` in the *tidyverse*. [Learn more →](https://en.wikipedia.org/wiki/Tab-separated_values)
@@ -498,7 +498,7 @@
 : A tab-delimited format for recording genomic variant calls (SNVs, indels, structural variants) at specific positions relative to a reference, with a metadata header section, mandatory columns (CHROM, POS, REF, ALT, QUAL, FILTER, INFO), and per-sample genotype columns; BCF is the binary, indexed equivalent used for large cohorts. [Learn more →](https://samtools.github.io/hts-specs/VCFv4.2.pdf)
 
 **Vector**
-: R's fundamental data structure — an ordered sequence of values all of the same type (numeric, character, logical, or *factor*). Nearly all R operations are vectorized: arithmetic and comparisons apply element-wise to every value at once without an explicit loop, making code concise and fast for the thousands-of-genes or thousands-of-cells operations typical in single-cell analysis. [Learn more →](https://en.wikipedia.org/wiki/Array_(data_structure))
+: R's fundamental data structure — an ordered sequence of values all of the same type (numeric, character, logical, or *factor*). Nearly all R operations are vectorized: arithmetic and comparisons apply element-wise to every value at once without an explicit loop, making code concise and fast for the thousands-of-genes, thousands-of-samples or millions-of-sites operations typical in genomics. [Learn more →](https://en.wikipedia.org/wiki/Array_(data_structure))
 
 **Vectorization**
 : The property of R (and many scientific languages) whereby operations automatically apply element-wise to every element of a *vector* or column of a *data frame*, with no explicit loop required. For example, `counts > 4` tests every element of `counts` in one expression. Vectorization is why R handles thousands of cells or genes efficiently in a single expression. [Learn more →](https://en.wikipedia.org/wiki/Array_programming)
@@ -510,7 +510,7 @@
 : <!--adjacent--> A software emulation of an entire computer — hardware, *operating system*, and installed programs — that runs inside another host computer. VMs are used to run Linux on a Windows laptop or to create reproducible computing environments; *containers* (e.g., Docker) are a lighter-weight alternative increasingly used for portable bioinformatics pipelines. [Learn more →](https://en.wikipedia.org/wiki/Virtual_machine)
 
 **VS Code (Visual Studio Code)**
-: A free, open-source, cross-platform *IDE* from Microsoft that supports R, Python, Bash, and *Quarto* through extensions, and includes *syntax highlighting*, autocompletion, Git integration, and an *integrated terminal*. Used throughout this workshop for editing `.qmd` files and for connecting to Talapas via Remote-SSH. [Learn more →](https://code.visualstudio.com/docs)
+: A free, open-source, cross-platform *IDE* from Microsoft that supports R, Python, Bash, and *Quarto* through extensions, and includes *syntax highlighting*, autocompletion, Git integration, and an *integrated terminal*. Positron is built on it, and its Remote-SSH connection to Talapas works the same way. [Learn more →](https://code.visualstudio.com/docs)
 
 ## W {#w}
 
@@ -535,4 +535,4 @@
 ## Y {#y}
 
 **YAML header**
-: The block of configuration metadata at the top of a *Quarto* `.qmd` file, delimited by `---` lines, written in YAML (Yet Another Markup Language). It sets document title, author, output format, and chunk-execution options (`eval: false`, `echo: true`, etc.). Every workshop `.qmd` file begins with a YAML header. [Learn more →](https://en.wikipedia.org/wiki/YAML)
+: The block of configuration metadata at the top of a *Quarto* `.qmd` file, delimited by `---` lines, written in YAML (Yet Another Markup Language). It sets document title, author, output format, and chunk-execution options (`eval: false`, `echo: true`, etc.). Every `.qmd` file begins with a YAML header. [Learn more →](https://en.wikipedia.org/wiki/YAML)

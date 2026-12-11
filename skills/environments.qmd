@@ -92,12 +92,13 @@ conda env list                                              # the shared set, wi
 ```
 
 Maintainers build them with the site's build script
-(`bash envs/build_envs.sh all --shared` in either analysis repository;
-[the copy here](../tools/build_envs.sh)), which sets `umask 002` and
+(`bash envs/build_envs.sh all --shared` in the analysis repository;
+[the script on GitHub](https://github.com/wcresko/lab_rnaseq_atacseq/blob/main/envs/build_envs.sh)),
+which sets `umask 002` and
 the setgid bit so the group can update them. A module tree is the
 other half: `module use /projects/nereus/shared/modulefiles` and a small
 Lmod file per environment that sets `PATH`, so that
-`module load scrnaseq-wf-r` works without conda at all. RACS sets up a
+`module load popgen-2026` works without conda at all. RACS sets up a
 lab Lmod tree on request (a ticket; [Getting help](../reference/help.qmd)).
 
 Users who need their own variant build it under `~/.conda/envs` from the
@@ -152,6 +153,37 @@ Commit the lock file next to the recipe with every version of a project.
 Every run of the lab's pipelines writes one into its provenance folder
 ([Reproducibility](../learn/reproducibility.qmd)).
 
+## On your laptop, and small Python projects {#laptop}
+
+**Conda on a laptop: Miniforge.** On Talapas, conda comes from the RACS
+module. On your own computer install [Miniforge](https://conda-forge.org/download/),
+the community installer that uses the free conda-forge channel; Anaconda
+and Miniconda default to Anaconda's commercial channel, which needs a
+paid licence at an organisation the size of UO. The same
+`environment.yml` builds on both.
+
+**Pure-Python work: a virtual environment.** A project that needs only
+Python packages (no `samtools`, no R) can use Python's own `venv` instead
+of conda ([course Chapter 12]({{< var course >}}/book/chapters/12-python-programming.html#sec-py-venv)):
+
+```bash
+python3 -m venv .venv                       # once, in the project folder; add .venv/ to .gitignore
+
+source .venv/bin/activate                   # every session (and in every batch script)
+
+pip install pandas matplotlib               # install into it
+
+pip freeze > requirements.txt               # the lock file: commit it
+
+pip install -r requirements.txt             # rebuild it elsewhere
+```
+
+`uv` does the same thing much faster (`uv venv`, `uv pip install`). The
+moment a project needs a compiled tool or R, use a conda environment
+instead: no `pip install` produces a working aligner. The course's
+[Chapter 20]({{< var course >}}/book/chapters/20-hpc-talapas.html#sec-env-ecosystem)
+compares conda, mamba, pixi, venv and uv.
+
 ## Containers: Apptainer {#containers}
 
 Conda environments drift: a rebuild next year resolves to different
@@ -196,6 +228,7 @@ container.
 
 ## Go deeper
 
+- The course book: [Chapter 12, Python]({{< var course >}}/book/chapters/12-python-programming.html) (virtual environments) and [Chapter 20, HPC with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) (the three software layers, conda in depth, the environment-tool ecosystem).
 - The lab's longer notes, `notes/Talapas_conda_environments.qmd` in the [workshop repository](https://github.com/wcresko/scRNAseq_tutorial) (sharing envs, Open OnDemand Jupyter, Lmod + conda hybrids).
 - Workshop [Chapter 11]({{< var workshop >}}/Resources_Folder/Chapter_11_Environments.html) and [Tutorial 11]({{< var workshop >}}/Exercise_Folder/Tutorial_11_Environments.html); [Bioconda](https://bioconda.github.io/) [@gruning2018bioconda]; [Apptainer documentation](https://apptainer.org/docs/user/latest/).
 - The analysis sites' recipes and build scripts: [single-cell]({{< var sc >}}/learn/environments.html), [bulk]({{< var bulk >}}/learn/environments.html).

@@ -8,3 +8,8 @@ __pycache__/
 .Rhistory
 
 **/*.quarto_ipynb
+
+# rendered site: a local preview only; GitHub Actions renders and publishes (.github/workflows/publish.yml)
+/docs/
+/_site/
+/_site_check/

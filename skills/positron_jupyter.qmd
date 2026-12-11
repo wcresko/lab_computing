@@ -158,6 +158,16 @@ Rscript -e 'IRkernel::installspec(name = "<r-env>", displayname = "Lab R (<r-env
 The kernels then appear in the Jupyter launcher. (`ipykernel` and
 `IRkernel` must be in the recipes.)
 
+::: callout-warning
+## Delete the session when you are done
+
+An OnDemand app is a SLURM job: it **keeps running after you close the
+browser tab**, holding its cores and memory until its time limit. When
+you finish, go to *My Interactive Sessions* and delete it. The same goes
+for an `salloc` you no longer need (`scancel <jobid>`) and an `srun`
+shell (`exit`).
+:::
+
 ## A terminal session instead {#srun}
 
 For scripts, or to debug a failing step, a plain shell on a compute node
@@ -198,6 +208,7 @@ stale objects never come back.
 
 ## Go deeper
 
+- The course book: [Chapter 2, your computational toolkit]({{< var course >}}/book/chapters/02-your-toolkit.html) (installing Positron, VS Code and RStudio; Jupyter versus Quarto; Windows and WSL), [Chapter 11, R]({{< var course >}}/book/chapters/11-r-programming.html), [Chapter 12, Python]({{< var course >}}/book/chapters/12-python-programming.html) and [Appendix A, keyboard shortcuts]({{< var course >}}/book/chapters/appendix-A-shortcuts.html).
 - [Positron Remote SSH documentation](https://positron.posit.co/remote-ssh.html) and [Positron on an HPC cluster](https://rnabioco.github.io/remote-ssh-positron/) (the compute-node pattern `talapas-node` copies).
 - Workshop: [Chapter 9 §9.3]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) covers the same connection with VS Code, which works identically.
 - Glossary: [Positron](../reference/glossary.qmd#p), [Remote-SSH](../reference/glossary.qmd#r), [Interactive session](../reference/glossary.qmd#i), [Open OnDemand](../reference/glossary.qmd#o).

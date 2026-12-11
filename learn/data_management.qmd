@@ -36,7 +36,8 @@ Three rules hold it together: **raw data is never copied, only linked**;
 **one project, one folder, one config**; and **regenerable things live
 apart from things that must be kept**, so that cleaning up is a matter
 of deleting whole folders. The analysis sites' `new_project.sh` creates
-this layout; make it by hand for anything else.
+this layout for a pipeline run; for anything else,
+[`tools/new_project.sh`](../skills/new_project.qmd) makes it in one command.
 
 ## The data lifecycle {#lifecycle}
 
@@ -81,6 +82,26 @@ outputs.
 - Never put data inside `workflow/` or any Git repository; `.gitignore` will not save you from committing a BAM.
 - `/scratch` is for the large and temporary; keep the PIRG group on it (`chgrp -R is.racs.pirg.nereus`) or the quota and purge misbehave.
 
+## Your laptop: backups {#backups}
+
+Talapas holds the data; your laptop holds the drafts, figures, slides and
+notes that are not yet anywhere else. Keep them by the **3-2-1 rule**
+([course Chapter 3]({{< var course >}}/book/chapters/03-computing-at-uo.html#sec-backups)): three copies,
+on two kinds of storage, one of them off site.
+
+- **Versioned local backup:** Time Machine on a Mac (File History on Windows) to an external drive, running all the time.
+- **Off site:** the lab's Dropbox or OneDrive, for documents and small tables ([Dropbox: documents, not data](../skills/transfer.qmd#dropbox)).
+- **Code:** pushed to GitHub at the end of every working day; every push is a backup with history.
+
+A synced folder is not a backup: a file you delete or overwrite is
+deleted or overwritten everywhere within seconds. Restore one file from
+Time Machine once, now, so you know it works. And encrypt the laptop
+(FileVault, or BitLocker on Windows): unpublished data on a stolen laptop
+is a breach, not an inconvenience.
+
+**Which data may go where** follows UO's green/amber/red classes;
+unpublished data is amber ([AI assistants and the lab's data](ai_and_data.qmd#classes)).
+
 ## Naming {#naming}
 
 - Projects: `<species>_<tissue>_<year>_<initials>` (e.g. `pipefish_embryo_2026_cmh`); the analysis sites' registry uses it as the key.
@@ -100,8 +121,8 @@ config, sample sheet, software versions and the pipeline commit.
 []{#archive}
 
 **The archive.** A `<project>_<version>.tar` with a `.sha256` next to it
-goes to UO's long-term research storage (LSRS, through a RACS ticket;
-about $35 per TB per year). The analysis sites' `package_results.sh --archive`
+goes to RACS's Large-Scale Research Storage (LSRS: a *Research Storage
+Request* on the RACS Service Desk; $35 per TB per year). The analysis sites' `package_results.sh --archive`
 builds the bundle and the tar; by hand it is `tar -cf` of the three
 folders and `sha256sum`. Verify the copy after the transfer with
 `sha256sum -c`.
@@ -116,5 +137,6 @@ collection rather than an e-mail with a path
 
 ## Go deeper
 
+- The course book: [Chapter 3]({{< var course >}}/book/chapters/03-computing-at-uo.html) (data classification, backups, where to store work), [Chapter 8, tidy data]({{< var course >}}/book/chapters/08-tidy-data.html), [Chapter 22, databases]({{< var course >}}/book/chapters/22-databases.html) and [Appendix C, data formats and public repositories]({{< var course >}}/book/chapters/appendix-C-data-formats.html).
 - [GC3F and the lab's data rule](gc3f.qmd); [Talapas storage](../skills/talapas.qmd#storage); [Reproducibility](reproducibility.qmd).
 - The FAIR principles [@wilkinson2016fair]; SRA [@leinonen2011sra] and GEO [@barrett2013geo].

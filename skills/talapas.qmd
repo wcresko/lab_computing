@@ -42,10 +42,10 @@ nodes**, which you reach only through SLURM ([SLURM](slurm.qmd)).
 | `/projects/nereus/<duckid>` | shared lab quota (2 TB per PIRG) | **Your analyses**: raw data, run folders, results, provenance. |
 | `/projects/nereus/shared` | part of the same 2 TB | **The lab's shared area**: reference genomes and indexes, databases, shared environments and containers, the run registry. Built once, used by everyone ([Data management](../learn/data_management.qmd#layout)). |
 | `/scratch/nereus/<duckid>` | 20 TB per PIRG | Large temporary data: alignments, BAMs, intermediate files. **Files not accessed for 90 days are deleted**, and files must carry the group `is.racs.pirg.nereus` or the quota and purge rules misbehave (`chgrp -R is.racs.pirg.nereus <folder>`). |
-| LSRS (RACS long-term research storage) | paid, about $35 per TB per year | Archive copies of raw data and finished runs; the lab manager's duplicate of every GC3F delivery lives in UO long-term storage ([GC3F](../learn/gc3f.qmd)). Ask RACS for a share. |
+| LSRS (RACS Large-Scale Research Storage, outside Talapas) | paid, $35 per TB per year | Archive copies of raw data and finished runs; the lab manager's duplicate of every GC3F delivery lives in UO long-term storage ([GC3F](../learn/gc3f.qmd)). Request it with a *Research Storage Request* on the [RACS Service Desk](https://hpcrcf.atlassian.net/servicedesk/customer/portal/1). |
 
 **Moving data:** `scp`/`rsync` for small transfers, **Globus**
-(`uoregon#talapas` collection) for anything over a few GB or between
+(the *University of Oregon - Talapas2* collection) for anything over a few GB or between
 institutions, the Open OnDemand file browser for a quick look:
 [Moving files](transfer.qmd). The full lifecycle (which copy lives where,
 for how long) is on [Data management](../learn/data_management.qmd#lifecycle).
@@ -112,6 +112,7 @@ to size a request and how to read a failed job: [SLURM](slurm.qmd).
 
 ## Go deeper
 
+- The course book: [Chapter 20, high-performance computing with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) (architecture, access, storage, modules, sharing files with the lab group) and [Chapter 3, computing resources at UO]({{< var course >}}/book/chapters/03-computing-at-uo.html).
 - RACS: [Talapas Knowledge Base](https://uoracs.github.io/talapas2-knowledge-base/) and the [quick start](https://uoracs.github.io/talapas2-knowledge-base/docs/quickstart_guide.html).
 - Workshop: [Chapter 9, SLURM basics]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html).
 - Glossary: [Talapas](../reference/glossary.qmd#t), [PIRG](../reference/glossary.qmd#p), [Login node](../reference/glossary.qmd#l), [Compute node](../reference/glossary.qmd#c), [Module (Lmod)](../reference/glossary.qmd#m).

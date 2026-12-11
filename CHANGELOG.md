@@ -4,6 +4,68 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
+## [0.2.0] - 2026-12-10
+
+New pages and tools so the handbook serves every project in the lab,
+and the course is the place to learn the fundamentals.
+
+- New page **Starting a project of your own** and `tools/new_project.sh`:
+  one command lays out a non-pipeline project the lab way (config, sample
+  sheet, decision log, recipe, batch template, provenance script, Quarto
+  report, `.gitignore`, first commit).
+- New page **AI assistants and the lab's data**: UO's green/amber/red data
+  classes for the lab's data, what never goes into an AI tool, how to check
+  generated code, agents on Talapas, and how AI help is recorded. New lab
+  rule 12.
+- `tools/run_tool.sh` now works in any folder (lab defaults, `RUN_TOOL_*`
+  variables, `--env` with any environment, `--dry-run`) and still reads a
+  pipeline's `config/config.sh` inside a pipeline checkout. Install it in
+  `~/bin`.
+- `tools/shared_files.py` checks and syncs the files shared with
+  lab_rnaseq_atacseq; this repository owns `run_tool.sh`,
+  `positron_setup.sh`, the delivery record template and the core glossary
+  terms. The copy of `build_envs.sh` is gone; the page links to its owner.
+- Home page: a table of the lab's kinds of data and where each workflow
+  lives, and the course. Course book links on every skill and learn page,
+  in Getting help, the glossary and the menu.
+- From the course book, adapted for the lab: tidy rules for sample sheets
+  (File formats), SLURM defaults and job variables (SLURM), Miniforge and
+  Python virtual environments (Environments), deleting finished OnDemand
+  sessions (Positron and Jupyter), laptop backups and the 3-2-1 rule (Data
+  management), workflow managers (Reproducibility), Windows and WSL (First
+  two weeks, Command line).
+- The lab uses Microsoft Teams, not Slack.
+- The site is now rendered and published by GitHub Actions
+  (`publish.yml`); `docs/` is no longer committed. A weekly workflow
+  (`links.yml`) checks every external link.
+
+## [0.1.1] - 2026-12-10
+
+Corrections after a review of the first release.
+
+- Fixed a broken link: the workshop has no "Chapter 10, reproducible
+  workflows"; Reproducibility now points to the course book's Quarto
+  chapter and the workshop's FAIR chapter. New `course` variable in
+  `_variables.yml` for the graduate course site.
+- Brought Talapas facts in line with the RACS knowledge base: the Globus
+  collection is *University of Oregon - Talapas2* (the old
+  `uoregon#talapas` name is gone), LSRS is Large-Scale Research Storage
+  requested through the Service Desk, and the partition table adds
+  `memorylong` and `interactivegpu` and describes `interactive` and
+  `preempt` correctly.
+- `anchors.txt` is now written by every `quarto render` (a post-render
+  step) and published, so the analysis sites' link checker can verify
+  their links here; before, it was never in `docs/`.
+- `format_code_blocks.py` now checks `skills/` and `reference/` (it
+  looked in folders this site does not have) and keeps a `#!` line and
+  its `#SBATCH` header together.
+- Removed leftover single-cell workshop wording from 32 core glossary
+  definitions, and the home page and README no longer present the
+  RNA-seq/ATAC-seq sites as the only analyses the handbook serves.
+- `run_tool.sh` and `build_envs.sh` pages now say the copies here only
+  run inside the analysis repository; stale page paths in
+  `positron_setup.sh` and in tool docstrings fixed.
+
 ## [0.1.0] - 2026-12-10
 
 First release. The computing pages of the lab's bulk and single-cell

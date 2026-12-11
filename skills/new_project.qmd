@@ -1,0 +1,69 @@
+---
+title: "Starting a project of your own"
+subtitle: "One command lays out a project the lab way: config, sample sheet, decision log, recipe, batch template, provenance, report, Git"
+---
+
+The lab's pipelines create their projects for you. Everything else (a
+population-genomics analysis, a morphometrics study, a one-off
+re-analysis of public data) starts from
+<a href="../tools/new_project.sh" download>`tools/new_project.sh`</a>,
+which makes the same layout in one command, so that every project in
+the lab looks alike and the [lab rules](../learn/lab_rules.qmd) come for
+free. If no lab pipeline covers your data, start here.
+
+## Make the project {#make}
+
+On Talapas, in a login shell:
+
+```bash
+mkdir -p ~/bin
+
+curl -L -o ~/bin/new_project.sh https://wcresko.github.io/lab_computing/tools/new_project.sh
+
+bash ~/bin/new_project.sh stickleback_gill_2027_abc --raw /projects/nereus/$USER/raw/GC3F_1234
+```
+
+The name follows the lab's convention, `<species>_<tissue>_<year>_<initials>`
+([naming](../learn/data_management.qmd#naming)). The project goes in
+`/projects/nereus/$USER/` unless you give `--root`; each `--raw` links a
+delivery folder in as `raw/<delivery>`, so raw data is never copied. The
+script runs `git init` and makes a first commit (`--no-git` to skip).
+
+## What you get {#layout}
+
+```
+stickleback_gill_2027_abc/
+  README.md                  the question, the people, the state of the project
+  config/config.sh           every setting: paths, PIRG, seed, environment name
+  config/samples.tsv         the sample sheet, one row per sample
+  config/decisions.md        the decision log
+  environment.yml            the software recipe
+  scripts/00_template.sbatch a batch script that reads the config and skips finished work
+  scripts/provenance.sh      writes analysis/provenance/<date>/ at the end of a run
+  report.qmd                 the Quarto report that reads analysis/output/
+  raw/                       links to the deliveries            (never in Git)
+  analysis/data/             intermediate objects               (regenerable, never in Git)
+  analysis/output/           tables and figures                 (archive)
+  analysis/provenance/       config, versions, lock files       (archive, in Git)
+  logs/                      SLURM logs
+  .gitignore                 keeps data, objects and logs out of Git
+```
+
+## The first day's work {#first-day}
+
+1. **Fill the sample sheet.** One row per sample, one column per variable; the [tidy-table rules](../reference/file_formats.qmd#tables) apply.
+2. **Edit the recipe and build the environment** ([Environments](environments.qmd#conda)), then commit `environment.yml` with its lock file.
+3. **Copy the batch template** for each step (`01_align.sbatch`, `02_call.sbatch`); each one sources `config/config.sh`, so a setting lives in one place. Submit from the project root with `sbatch scripts/01_align.sbatch`, or chain them ([SLURM: chains](slurm.qmd#chains)).
+4. **Create the repository on GitHub**, private, and push: `git remote add origin git@github.com:<owner>/stickleback_gill_2027_abc.git` then `git push -u origin main` ([Git: your own project](git.qmd#own)).
+5. **Write the first entry in the decision log** when you make the first choice that changes a number.
+
+After every run, `bash scripts/provenance.sh` records the config,
+sample sheet, commit, lock file and `sessionInfo()`; commit the new
+provenance folder ([Reproducibility](../learn/reproducibility.qmd#provenance)).
+When the project grows past a handful of steps, consider a workflow
+manager ([Reproducibility: workflow managers](../learn/reproducibility.qmd#workflow-managers)).
+
+## Go deeper
+
+- [Data management](../learn/data_management.qmd#layout) for why the layout is what it is; [Offboarding](../learn/offboarding.qmd) for what the README must say when you hand the project over.
+- The course book: [Chapter 8, tidy data]({{< var course >}}/book/chapters/08-tidy-data.html), [Chapter 10, shell scripting]({{< var course >}}/book/chapters/10-shell-scripting.html) and [Chapter 16, Quarto]({{< var course >}}/book/chapters/16-quarto-documents.html).
