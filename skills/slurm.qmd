@@ -1,6 +1,6 @@
 ---
 title: "SLURM: running and debugging jobs"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Batch scripts, the commands, partitions, sizing a request, why a job waits, and how to read one that failed"
 ---
 

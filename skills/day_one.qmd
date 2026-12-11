@@ -1,6 +1,6 @@
 ---
 title: "Day-one checklist"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Accounts, access and software to sort out before anything else, on one page you can print"
 toc: false
 ---

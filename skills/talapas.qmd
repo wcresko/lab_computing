@@ -1,6 +1,6 @@
 ---
 title: "Getting started on Talapas"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Account, logging in, where files go, modules, and being a good citizen of a shared cluster"
 ---
 

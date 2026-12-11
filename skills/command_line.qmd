@@ -1,6 +1,6 @@
 ---
 title: "The command line"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "The shell, the filesystem, a dozen commands, pipes and wildcards: enough to work on Talapas and read any script in the lab"
 ---
 

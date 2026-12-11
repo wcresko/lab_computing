@@ -1,6 +1,6 @@
 ---
 title: "Moving files"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "ssh, scp, rsync, Globus, Open OnDemand and Dropbox: which to use for what, and the mistakes each one invites"
 ---
 

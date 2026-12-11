@@ -1,6 +1,6 @@
 ---
 title: "Your first two weeks"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "A path through this site for a new lab member, in order, from a terminal to a job on Talapas"
 ---
 

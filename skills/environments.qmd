@@ -1,6 +1,6 @@
 ---
 title: "Environments and containers"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Why software lives in environments, how to build one from a recipe, the lab's shared environments, and when a container is the right tool"
 ---
 

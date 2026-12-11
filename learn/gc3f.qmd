@@ -1,6 +1,6 @@
 ---
 title: "GC3F: sequencing at UO and the lab's data rule"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Platforms, hand-off, the e-mail that says the data are ready, and the two copies every delivery gets"
 ---
 

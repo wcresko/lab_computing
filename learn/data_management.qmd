@@ -1,6 +1,6 @@
 ---
 title: "Data management"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Where raw data, references, projects and results live, what to keep and for how long, how things are named, and how a project is archived"
 ---
 

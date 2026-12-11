@@ -1,6 +1,6 @@
 ---
 title: "Why a cluster, and when not"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "What Talapas gives you that a laptop cannot, how a scheduler shares it, and the jobs that still belong on your own machine"
 ---
 

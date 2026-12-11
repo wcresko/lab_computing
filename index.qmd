@@ -1,6 +1,6 @@
 ---
 title: "Cresko Lab computing handbook"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Computational Quiver: the command line, Talapas and SLURM, environments, Positron, Git, and keeping data in order"
 toc: false
 ---

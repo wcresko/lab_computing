@@ -77,7 +77,7 @@ repository:
 2. Check the Talapas facts (partitions, quotas, module versions, VPN and
    login) against the [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/).
 3. Read each page; fix what is out of date and set its `date:` to the day
-   you reviewed it. Preflight step 8 lists pages not reviewed for a year.
+   you reviewed it (Oregon date, `YYYY-MM-DD`). Preflight step 8 lists pages not reviewed for a year.
 4. Bump the version and add a changelog entry.
 
 ## Versions and licence

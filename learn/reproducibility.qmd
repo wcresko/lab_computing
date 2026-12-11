@@ -1,6 +1,6 @@
 ---
 title: "Reproducibility"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "What it takes for someone else, or you in three years, to get the same numbers: config, versions, provenance, and a record of decisions"
 ---
 

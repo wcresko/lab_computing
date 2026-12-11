@@ -1,6 +1,6 @@
 ---
 title: "Lab rules for computing"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "The conventions every project in the Cresko Lab follows, and why each exists"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Starting a project of your own"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "One command lays out a project the lab way: config, sample sheet, decision log, recipe, batch template, provenance, report, Git"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "AI assistants and the lab's data"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Which data may go into which AI tool, how to use an assistant without being misled by it, and how its help is recorded"
 ---
 

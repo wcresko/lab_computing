@@ -1,6 +1,6 @@
 ---
 title: "Getting help"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Where to ask, what to include, and where to look things up"
 ---
 

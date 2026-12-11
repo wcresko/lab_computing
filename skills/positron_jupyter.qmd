@@ -1,6 +1,6 @@
 ---
 title: "Positron and Jupyter"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "Connect the lab's editor to Talapas, run R and Python on a compute node, and work interactively without breaking anything"
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Git and GitHub"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "The handful of commands, the lab's conventions, and how a change gets into a shared repository"
 ---
 

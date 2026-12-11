@@ -1,6 +1,6 @@
 ---
 title: "One-off commands as jobs: run_tool.sh"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "The habit that keeps login nodes free: wrap any command that takes more than a few minutes in a short batch job"
 ---
 

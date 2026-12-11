@@ -4,12 +4,18 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
-## [0.3.1] - 2026-12-11
+## [0.3.2] - 2026-12-10
+
+- "Last reviewed" dates were a day ahead (stamped in UTC); every page and
+  this changelog now use the Oregon date. Preflight works out "today" in
+  Oregon time and flags a review date in the future.
+
+## [0.3.1] - 2026-12-10
 
 - Home page: the F~ST~ figure is about 20% smaller, and the "New to the
   lab?" box and the course note sit below it, across the full width.
 
-## [0.3.0] - 2026-12-11
+## [0.3.0] - 2026-12-10
 
 Easier to find your way around.
 
@@ -28,30 +34,30 @@ Easier to find your way around.
   as well as when it was last edited; preflight lists pages not reviewed
   for a year. The README describes the review each fall.
 
-## [0.2.6] - 2026-12-11
+## [0.2.6] - 2026-12-10
 
 - Lab rule 8 and the offboarding checklist no longer mention a lab GitHub
   organisation: project repositories sit under Bill's `wcresko` account.
 
-## [0.2.5] - 2026-12-11
+## [0.2.5] - 2026-12-10
 
 - Home page subtitle: "Computational Quiver: the command line, Talapas
   and SLURM, environments, Positron, Git, and keeping data in order". The
   figure sits a little lower so it clears the now one-line subtitle.
 
-## [0.2.4] - 2026-12-11
+## [0.2.4] - 2026-12-10
 
 - Home page: the F~ST~ figure sits higher, beside the "Modified" line on
   wide screens, so there is no white space under the introduction; the
   caption is just the citation, linked to the paper.
 
-## [0.2.3] - 2026-12-11
+## [0.2.3] - 2026-12-10
 
 - Home page: the F~ST~ figure is smaller, with a shorter caption, and the
   introduction starts at the top beside it instead of floating in white
   space.
 
-## [0.2.2] - 2026-12-11
+## [0.2.2] - 2026-12-10
 
 Corrections from a final audit, and a new home-page figure.
 

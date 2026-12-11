@@ -1,6 +1,6 @@
 ---
 title: "Offboarding: leaving a project in order"
-date: 2026-12-11
+date: 2026-12-10
 subtitle: "What to do in the last two weeks so the next person can pick the project up"
 ---
 
