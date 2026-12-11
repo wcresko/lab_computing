@@ -118,5 +118,5 @@ div.callout.key-parameter > .callout-header .callout-icon-container {
 
 /* On wide screens the figure rises into the empty space beside the "Modified" line. */
 @media (min-width: 992px) {
-  .front-intro .quarto-figure { margin-top: -5.5rem; }
+  .front-intro .quarto-figure { margin-top: -3.5rem; }
 }

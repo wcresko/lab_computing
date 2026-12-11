@@ -4,6 +4,12 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
+## [0.2.5] - 2026-12-11
+
+- Home page subtitle: "Computational Quiver: the command line, Talapas
+  and SLURM, environments, Positron, Git, and keeping data in order". The
+  figure sits a little lower so it clears the now one-line subtitle.
+
 ## [0.2.4] - 2026-12-11
 
 - Home page: the F~ST~ figure sits higher, beside the "Modified" line on

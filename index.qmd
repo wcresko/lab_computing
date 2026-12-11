@@ -1,6 +1,6 @@
 ---
 title: "Cresko Lab computing handbook"
-subtitle: "The computing every analysis in the lab rests on: the command line, Talapas and SLURM, environments, Positron, Git, and keeping data in order"
+subtitle: "Computational Quiver: the command line, Talapas and SLURM, environments, Positron, Git, and keeping data in order"
 toc: false
 ---
 
