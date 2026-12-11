@@ -9,7 +9,9 @@ MAJOR for a reorganisation that changes URLs.
 Corrections from a final audit, and a new home-page figure.
 
 - Home page: the stickleback photo is replaced by the lab's circular
-  genome-wide F~ST~ plot, beside the introduction (stacked on phones).
+  genome-wide F~ST~ plot from Lescak et al. 2015 (PNAS), beside the
+  introduction (stacked on phones); the footer links to the current lab
+  website.
 - Home page on phones: the long links in the bulk and single-cell cards
   wrap instead of running off the screen.
 - Talapas Knowledge Base links now point at its current home,

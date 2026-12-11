@@ -23,7 +23,7 @@ pipelines for other kinds of data will get sites of their own.
 
 :::
 
-![Genome-wide differentiation (F~ST~′) along the 21 threespine stickleback linkage groups, from the lab's population genomics work. *Figure: Cresko Laboratory.*](images/popgen_fst_circle.jpg){.front-figure fig-alt="Circular plot of the 21 stickleback linkage groups, labelled I to XXI, with concentric rings coloured from green (low FST) to red (high FST); a few regions, such as on linkage group IV, stand out in red"}
+![Genome-wide differentiation (F~ST~′) along the 21 threespine stickleback linkage groups, in Middleton Island populations that evolved in the 50 years after the 1964 Alaska earthquake. *From Lescak et al. 2015, [PNAS 112:E7204](https://doi.org/10.1073/pnas.1512020112).*](images/popgen_fst_circle.jpg){.front-figure fig-alt="Circular plot of the 21 stickleback linkage groups, labelled I to XXI, with concentric rings coloured from green (low FST) to red (high FST); a few regions, such as on linkage group IV, stand out in red"}
 
 :::
 
@@ -119,4 +119,4 @@ its [book]({{< var course >}}/book/) is the place to learn any of them properly.
 
 *Questions or improvements: open an issue on
 [GitHub](https://github.com/wcresko/lab_computing), or find us at the
-[Cresko Lab](https://creskolab.uoregon.edu).*
+[Cresko Lab](https://wcresko.github.io/lab_website/).*
