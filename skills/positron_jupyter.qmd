@@ -1,5 +1,6 @@
 ---
 title: "Positron and Jupyter"
+date: 2026-12-11
 subtitle: "Connect the lab's editor to Talapas, run R and Python on a compute node, and work interactively without breaking anything"
 ---
 
@@ -7,7 +8,7 @@ The lab uses [Positron](https://positron.posit.co/) (Posit's successor to
 RStudio, built on VS Code, with R and Python as equals) on your own
 computer, connected to Talapas through Remote SSH: the window runs on
 your Mac, and the file explorer, the terminal and every R or Python
-session run on Talapas. Jupyter Lab through Open OnDemand is the
+session run on Talapas. Jupyter Lab through [Open OnDemand](../reference/glossary.qmd#term-open-ondemand "A web portal (ondemand.talapas.uoregon.edu) provided by RACS that gives browser-based access to the Talapas HPC cluster, including a file browser and…") is the
 alternative for Python-heavy work and for a borrowed laptop.
 
 ::: callout-important
@@ -15,7 +16,7 @@ alternative for Python-heavy work and for a borrowed laptop.
 
 - **Never save over a pipeline's files.** A pipeline's checkpoints are what it skips on; overwrite one and the next rerun silently builds on your experiment. Save to a folder of your own (`analysis/interactive/`, your home).
 - **Load, do not recompute.** Reading a saved object takes seconds; re-running an hour-long step in a session gives a slightly different answer and no record. If a setting needs to change, change it in the config and rerun the step.
-- **Record what you found.** A session result that changes a setting or a label goes in the project's decision log; provenance folders do not know about sessions.
+- **Record what you found.** A session result that changes a setting or a label goes in the project's [decision log](../reference/glossary.qmd#term-decision-log "The per-run table (config/decisions.md) of settings chosen, the evidence and what was rejected"); [provenance](../reference/glossary.qmd#term-provenance "The record of exactly how a result was produced: inputs, settings, software versions and when it ran") folders do not know about sessions.
 :::
 
 ## Connect Positron to Talapas {#connect}
@@ -28,7 +29,7 @@ the terminal is a Talapas shell.
    [positron.posit.co](https://positron.posit.co/download.html). Install
    nothing on Talapas by hand; Positron does that itself.
 
-2. **Make an SSH key and give it to Talapas.** In the Mac's Terminal
+2. **Make an [SSH key](../reference/glossary.qmd#term-ssh-key "A cryptographic key pair (public + private) that authenticates SSH connections without a password") and give it to Talapas.** In the Mac's Terminal
    (RACS recommends an ed25519 key; connect to the UO VPN first, because
    the key only skips the password on the VPN):
 
@@ -51,8 +52,8 @@ the terminal is a Talapas shell.
    bash tools/positron_setup.sh <duckid> --write    # append them to ~/.ssh/config
    ```
 
-   `talapas` is a login node, for editing and submitting. `talapas-node`
-   reaches a compute node you hold with `salloc`, for R and Python
+   `talapas` is a [login node](../reference/glossary.qmd#term-login-node "The shared gateway machine users land on when they SSH into a cluster (login.talapas.uoregon.edu)"), for editing and submitting. `talapas-node`
+   reaches a [compute node](../reference/glossary.qmd#term-compute-node "A dedicated machine in an HPC cluster on which actual analysis runs") you hold with `salloc`, for R and Python
    sessions ([below](#node)). The entries also keep the connection alive
    (`ServerAliveInterval`) and reuse one Duo approval for every window
    (`ControlMaster`).
@@ -105,7 +106,7 @@ session that loads an object:
 
    `salloc` prints the node it gave you (`n0123`) and keeps the allocation
    while that terminal is open. 32 GB opens most objects; ask for 64 GB
-   for several at once. The `interactive` partition allows up to 12 hours.
+   for several at once. The `interactive` [partition](../reference/glossary.qmd#term-partition "A SLURM concept grouping nodes by hardware class and maximum wall-clock time") allows up to 12 hours.
 
 2. **Connect Positron to that node.** Command Palette, *Remote-SSH:
    Connect to Host*, choose `talapas-node`. That host entry asks the login

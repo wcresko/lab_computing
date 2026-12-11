@@ -1,5 +1,7 @@
 ---
 title: "Computing glossary"
+date: 2026-12-11
+toc: false
 subtitle: "The computing terms used across the lab's sites: hardware, the shell, the cluster, environments, Git, file formats"
 ---
 

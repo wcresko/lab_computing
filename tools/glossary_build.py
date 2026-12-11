@@ -60,6 +60,14 @@ def fix_links(text, site):
     text = re.sub(r"\]\(\.\./([A-Za-z_]+)\.qmd(#[^)]+)?\)", lambda m: f"]({SC_URL}/{m.group(1)}.html{m.group(2) or ''})" if site == "core" else m.group(0), text)
     return text
 
+def term_id(term):
+    """Anchor for a term, so pages can link to it: 'PIRG (Principal ...)' -> 'term-pirg'."""
+    slug = lambda t: "term-" + re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+    base = re.sub(r"\s*\(.*\)$", "", term)
+    return slug(term) if base in AMBIGUOUS else slug(base)
+
+AMBIGUOUS = {"Pipe"}   # terms listed twice with a qualifier: keep the qualifier in the anchor
+
 def letter_of(term):
     t = re.sub(r"^[`.#]+", "", term).strip()
     return t[0].upper()
@@ -75,7 +83,7 @@ def build(site, tsv):
         L = letter_of(r["term"])
         if L != cur:
             out.append(f"## {L} {{#{L.lower()}}}"); out.append(""); cur = L
-        out.append(f"**{r['term']}**"); out.append(f": {fix_links(r['definition'], site)}"); out.append("")
+        out.append(f"[**{r['term']}**]{{#{term_id(r['term'])}}}"); out.append(f": {fix_links(r['definition'], site)}"); out.append("")
     return "\n".join(out), len(rows)
 
 targets = []

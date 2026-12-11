@@ -1,0 +1,44 @@
+---
+title: "Day-one checklist"
+date: 2026-12-11
+subtitle: "Accounts, access and software to sort out before anything else, on one page you can print"
+toc: false
+---
+
+Work down the list on your first day; most items take minutes, a few
+wait on someone else. Tick them off on a printout, then go on to
+[Your first two weeks](first_two_weeks.qmd), which assumes all of them.
+
+## Accounts and access
+
+- [ ] **[Duck ID](../reference/glossary.qmd#term-duck-id "The UO-issued university account identifier (the part of a @uoregon.edu email before the @) used as the login name for SSH access to Talapas, VS Code…") and Duo.** Your UO login works and Duo two-factor is set up on your phone. Everything below uses them.
+- [ ] **UO VPN.** Installed and working on your laptop ([UO VPN instructions](https://service.uoregon.edu/TDClient/2030/Portal/KB/ArticleDet?ID=31471)). Talapas SSH keys only work over it.
+- [ ] **Lab [PIRG](../reference/glossary.qmd#term-pirg "The administrative account unit on Talapas representing a research group").** Ask Bill to add you to the `nereus` PIRG on Talapas.
+- [ ] **Talapas account.** Request it at [racs.uoregon.edu/request-access](https://racs.uoregon.edu/request-access) once you are in the PIRG ([Talapas: account](talapas.qmd#account)).
+- [ ] **GitHub.** Make an account if you have none (your UO email is fine) and send Bill your username, so he can add you to the lab's repositories under `wcresko`.
+- [ ] **Microsoft Teams.** Ask Bill to add you to the lab's Team; it is where questions and announcements go.
+- [ ] **Lab Dropbox.** Ask for the shared lab folders you need, through your UO Dropbox account ([what Dropbox is for](transfer.qmd#dropbox)).
+- [ ] **Mark Currey.** Introduce yourself: Mark keeps the lab's second copy of raw sequencing data ([GC3F and the data rule](../learn/gc3f.qmd)).
+
+## Your laptop
+
+On Windows, install WSL with Ubuntu first and type the commands in its terminal ([first two weeks](first_two_weeks.qmd)).
+
+- [ ] **A terminal** opens and `ssh -V` prints a version ([The command line](command_line.qmd#terminal)).
+- [ ] **Positron**, **R** and **Python** installed ([course book, Chapter 2]({{< var course >}}/book/chapters/02-your-toolkit.html)).
+- [ ] **Git** installed, with your name and email set: `git config --global user.name "…"` and `git config --global user.email "…"` ([Git](git.qmd)).
+- [ ] **An [SSH key](../reference/glossary.qmd#term-ssh-key "A cryptographic key pair (public + private) that authenticates SSH connections without a password")** made and copied to Talapas, once your account exists ([Positron: connect](positron_jupyter.qmd#connect)).
+
+## First login
+
+- [ ] **Log in** with `ssh <duckid>@login.talapas.uoregon.edu` on the VPN and approve Duo ([Talapas: log in](talapas.qmd#login)).
+- [ ] **Find your folders**: `ls /projects/nereus` and `ls /scratch/nereus` ([where things go](talapas.qmd#storage)).
+- [ ] **Make your folder** if it does not exist: `mkdir -p /projects/nereus/$USER`.
+
+## Read before any data arrives
+
+- [ ] [Lab rules](../learn/lab_rules.qmd), two minutes.
+- [ ] [GC3F and the lab's data rule](../learn/gc3f.qmd).
+- [ ] [AI assistants and the lab's data](../learn/ai_and_data.qmd).
+
+Stuck on any of these? [Getting help](../reference/help.qmd) says who to ask.

@@ -120,3 +120,47 @@ div.callout.key-parameter > .callout-header .callout-icon-container {
 @media (min-width: 992px) {
   .front-intro .quarto-figure { margin-top: -3.5rem; }
 }
+
+/* "On this page": a compact box at the top of the page, in columns on wide screens. */
+#TOC {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  padding: 0.6rem 1rem 0.4rem;
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.9rem;
+}
+#TOC h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 0.3rem; border: none; }
+#TOC ul { padding-left: 0; margin-bottom: 0.2rem; }
+#TOC li { list-style: none; break-inside: avoid; padding: 0.1rem 0; }
+#TOC .nav-link { padding: 0; }
+@media (min-width: 768px) { #TOC > ul { columns: 2; column-gap: 2rem; } }
+@media (min-width: 1100px) { #TOC > ul { columns: 3; } }
+
+/* Glossary terms linked from the text: quiet dotted underline, hover shows the definition. */
+a[href*="glossary.html#term-"] {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+a[href*="glossary.html#term-"]:hover { color: var(--bs-link-color, #2780e3); }
+#TOC .toc-actions { border-top: 1px solid rgba(0, 0, 0, 0.08); margin-top: 0.4rem; padding-top: 0.3rem; font-size: 0.8rem; }
+#TOC .toc-actions ul { columns: 1 !important; display: flex; gap: 1.5rem; }
+#TOC .toc-actions li { padding: 0; }
+
+/* Home page: the new-member call to action, right under the introduction. */
+.start-here {
+  border-left: 4px solid var(--bs-primary, #2fa4e7);
+  background: rgba(47, 164, 231, 0.07);
+  padding: 0.6rem 1rem;
+  margin: 0.5rem 0 1rem;
+  border-radius: 4px;
+}
+.start-here p { margin: 0; }
+.start-here .btn { margin-left: 0.5rem; }
+
+/* Printing (the day-one checklist): page content only. */
+@media print {
+  .navbar, #quarto-header, #TOC, .nav-footer, .quarto-title-meta, .page-navigation { display: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+}

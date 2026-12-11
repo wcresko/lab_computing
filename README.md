@@ -59,6 +59,27 @@ python3 tools/shared_files.py --check ../lab_rnaseq_atacseq   # what differs (al
 python3 tools/shared_files.py --sync  ../lab_rnaseq_atacseq   # copy this repository's versions across
 ```
 
+## Glossary links
+
+`config/glossary.tsv` is the single source of the glossary. After adding a
+page or a term, `python3 tools/glossary_links.py` links the first use of
+each key term on each page to its glossary entry (the list of terms is at
+the top of the script); preflight step 8 lists any it would add.
+
+## The review each fall
+
+Each page shows *Last reviewed*, from `date:` in its front matter, beside
+*Last edited*, from Git. Once a year, when the course gets its new
+repository:
+
+1. Point `course` in `_variables.yml` at the new course site, and check
+   the chapter links (`python3 tools/check_links.py docs` after a render).
+2. Check the Talapas facts (partitions, quotas, module versions, VPN and
+   login) against the [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/).
+3. Read each page; fix what is out of date and set its `date:` to the day
+   you reviewed it. Preflight step 8 lists pages not reviewed for a year.
+4. Bump the version and add a changelog entry.
+
 ## Versions and licence
 
 `VERSION` and `_variables.yml` carry the version; `CHANGELOG.md` says what

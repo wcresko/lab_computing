@@ -1,5 +1,6 @@
 ---
 title: "Getting started on Talapas"
+date: 2026-12-11
 subtitle: "Account, logging in, where files go, modules, and being a good citizen of a shared cluster"
 ---
 
@@ -11,11 +12,11 @@ reasoning behind a cluster is on [Why a cluster](../learn/why_cluster.qmd).
 
 ## 1. Get an account {#account}
 
-1. **Join the lab's PIRG** (Principal Investigator Research Group). Ask
+1. **Join the lab's [PIRG](../reference/glossary.qmd#term-pirg "The administrative account unit on Talapas representing a research group")** (Principal Investigator Research Group). Ask
    Bill to add you to `nereus`.
 2. **Request access** at
    [racs.uoregon.edu/request-access](https://racs.uoregon.edu/request-access).
-   Your username is your Duck ID and your password is your UO password.
+   Your username is your [Duck ID](../reference/glossary.qmd#term-duck-id "The UO-issued university account identifier (the part of a @uoregon.edu email before the @) used as the login name for SSH access to Talapas, VS Code…") and your password is your UO password.
 
 ## 2. Log in {#login}
 
@@ -25,12 +26,12 @@ reasoning behind a cluster is on [Why a cluster](../learn/why_cluster.qmd).
 | Positron Remote SSH | The lab's editor, on your own computer, connected to Talapas: the Explorer pane shows Talapas files, the terminal is a Talapas shell, R and Python sessions run on a compute node you hold. | Editing config files and scripts in place; exploring results |
 | Open OnDemand | [ondemand.talapas.uoregon.edu](https://ondemand.talapas.uoregon.edu/) in a browser | File transfers, Jupyter Lab sessions, a Linux desktop |
 
-An SSH key saves typing your password each time (Duo still applies):
+An [SSH key](../reference/glossary.qmd#term-ssh-key "A cryptographic key pair (public + private) that authenticates SSH connections without a password") saves typing your password each time (Duo still applies):
 [Moving files: ssh](transfer.qmd#ssh). [Connect Positron to Talapas](positron_jupyter.qmd#connect)
 walks through the key, the `~/.ssh/config` entries and the first
 connection.
 
-What you land on is a **login node**: a small shared machine for editing,
+What you land on is a **[login node](../reference/glossary.qmd#term-login-node "The shared gateway machine users land on when they SSH into a cluster (login.talapas.uoregon.edu)")**: a small shared machine for editing,
 `git`, `sbatch` and looking at files. Computing happens on **compute
 nodes**, which you reach only through SLURM ([SLURM](slurm.qmd)).
 
@@ -46,7 +47,7 @@ nodes**, which you reach only through SLURM ([SLURM](slurm.qmd)).
 
 **Moving data:** `scp`/`rsync` for small transfers, **Globus**
 (the *University of Oregon - Talapas2* collection) for anything over a few GB or between
-institutions, the Open OnDemand file browser for a quick look:
+institutions, the [Open OnDemand](../reference/glossary.qmd#term-open-ondemand "A web portal (ondemand.talapas.uoregon.edu) provided by RACS that gives browser-based access to the Talapas HPC cluster, including a file browser and…") file browser for a quick look:
 [Moving files](transfer.qmd). The full lifecycle (which copy lives where,
 for how long) is on [Data management](../learn/data_management.qmd#lifecycle).
 
@@ -63,7 +64,7 @@ Check how much you are using: `du -sh /projects/nereus/$USER/*` and
 
 ## 4. Software: modules and environments {#modules}
 
-Talapas offers centrally installed software through **modules** (Lmod):
+Talapas offers centrally installed software through **modules** ([Lmod](../reference/glossary.qmd#term-lmod "The hierarchical environment-module system used on Talapas (and most modern HPC clusters) to manage centrally installed software")):
 
 ```bash
 module avail                    # everything installed
@@ -86,9 +87,9 @@ yourself on Talapas; always use the RACS module.
 
 ## 5. Running jobs {#jobs}
 
-Everything heavier than a quick check goes to a compute node through
+Everything heavier than a quick check goes to a [compute node](../reference/glossary.qmd#term-compute-node "A dedicated machine in an HPC cluster on which actual analysis runs") through
 SLURM: `sbatch` for a script, `srun --pty bash` for an interactive shell,
-`salloc` to hold a node for Positron. The commands, the partitions, how
+`salloc` to hold a node for Positron. The commands, the [partitions](../reference/glossary.qmd#term-partition "A SLURM concept grouping nodes by hardware class and maximum wall-clock time"), how
 to size a request and how to read a failed job: [SLURM](slurm.qmd).
 
 ## 6. Be a good cluster citizen {#citizen}

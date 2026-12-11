@@ -1,5 +1,6 @@
 ---
 title: "File formats"
+date: 2026-12-11
 subtitle: "The general file types of sequencing work, how to look inside each, and the coordinate conventions that bite"
 ---
 

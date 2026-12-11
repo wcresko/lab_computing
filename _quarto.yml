@@ -42,6 +42,8 @@ website:
         text: Home
       - text: Skills
         menu:
+          - href: skills/day_one.qmd
+            text: "Day-one checklist"
           - href: skills/first_two_weeks.qmd
             text: "Your first two weeks"
           - text: "---"
@@ -111,15 +113,23 @@ website:
 bibliography: references.bib
 link-citations: true
 
+language:
+  title-block-published: "Last reviewed"
+  title-block-modified: "Last edited"
+
 format:
   html:
+    date-format: long
     date-modified: last-modified
     citations-hover: true
     theme:
       light: [cerulean, custom.scss]
       dark: darkly
     css: styles.css
-    toc: false
+    toc: true
+    toc-location: body
+    toc-depth: 2
+    toc-title: "On this page"
     page-layout: full
     embed-resources: true
     code-copy: true

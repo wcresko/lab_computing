@@ -1,5 +1,6 @@
 ---
 title: "Lab rules for computing"
+date: 2026-12-11
 subtitle: "The conventions every project in the Cresko Lab follows, and why each exists"
 ---
 
@@ -11,17 +12,17 @@ analysis sites add the rules specific to their steps
 
 1. **Every delivery has a record.** Before anything is analysed, `delivery_record.txt` sits in the raw-data folder: the GC3F job, who downloaded it, the lab manager's duplicate copy, and the barcode-to-sample map. [GC3F and the lab's data rule](gc3f.qmd).
 2. **One project, one folder, one config.** A project lives in its own folder with its own copy of the workflow, its own config and sample sheet. Two experiments never share a folder. [Data management](data_management.qmd#layout).
-3. **Raw data is linked, never copied**, and never edited. The delivery folder stays as delivered, checksums included. [Data management](data_management.qmd#layout).
-4. **Settings live in a config file, not in scripts and not in your head.** A changed setting is a rerun, never an edited script. The project's provenance folder is the proof of what was used. [Reproducibility](reproducibility.qmd).
-5. **Nothing heavy runs on a login node.** Every analysis step is a SLURM job; one-off commands go through `run_tool.sh`. [Talapas: good citizen](../skills/talapas.qmd#citizen), [run_tool.sh](../skills/run_tool.qmd).
-6. **Software comes from a recipe.** Environments are built from a yml file kept in Git, frozen with a lock file, and shared under `/projects/nereus/shared/envs` when more than one person needs them. Nothing is installed by hand. [Environments](../skills/environments.qmd).
-7. **Interactive sessions explore; they do not produce the numbers in a figure.** When a session changes a label or a threshold, the change goes into the config and the step is rerun, and the reason goes in the decision log. [Positron and Jupyter](../skills/positron_jupyter.qmd).
+3. **Raw data is linked, never copied**, and never edited. The delivery folder stays as delivered, [checksums](../reference/glossary.qmd#term-checksum "A short fingerprint (e.g") included. [Data management](data_management.qmd#layout).
+4. **Settings live in a config file, not in scripts and not in your head.** A changed setting is a rerun, never an edited script. The project's [provenance](../reference/glossary.qmd#term-provenance "The record of exactly how a result was produced: inputs, settings, software versions and when it ran") folder is the proof of what was used. [Reproducibility](reproducibility.qmd).
+5. **Nothing heavy runs on a [login node](../reference/glossary.qmd#term-login-node "The shared gateway machine users land on when they SSH into a cluster (login.talapas.uoregon.edu)").** Every analysis step is a SLURM job; one-off commands go through `run_tool.sh`. [Talapas: good citizen](../skills/talapas.qmd#citizen), [run_tool.sh](../skills/run_tool.qmd).
+6. **Software comes from a recipe.** Environments are built from a yml file kept in Git, frozen with a [lock file](../reference/glossary.qmd#term-lockfile "A file (e.g., renv.lock for renv) that records the exact name, version, and source of every package in a project's software environment so that…"), and shared under `/projects/nereus/shared/envs` when more than one person needs them. Nothing is installed by hand. [Environments](../skills/environments.qmd).
+7. **Interactive sessions explore; they do not produce the numbers in a figure.** When a session changes a label or a threshold, the change goes into the config and the step is rerun, and the reason goes in the [decision log](../reference/glossary.qmd#term-decision-log "The per-run table (config/decisions.md) of settings chosen, the evidence and what was rejected"). [Positron and Jupyter](../skills/positron_jupyter.qmd).
 8. **Code lives in Git, data does not.** Every project has its own repository on GitHub (lab repositories sit under Bill's `wcresko` account); scripts, config, the decision log and the annotation tables are committed small and often; data, alignments and objects are ignored. [Git](../skills/git.qmd).
 9. **Milestone results are backed up.** Talapas is not backed up. After a result that will be in a talk or a paper: copy the outputs and provenance off the cluster, and package the archive bundle. [Data management](data_management.qmd#keep).
-10. **Scratch is temporary.** Files untouched for 90 days are deleted; nothing that matters lives only on `/scratch`, and everything there carries the PIRG group. [Talapas storage](../skills/talapas.qmd#storage).
+10. **[Scratch](../reference/glossary.qmd#term-scratch-space "The /scratch/<PIRG>/ filesystem on Talapas — large-quota, high-throughput working storage designed for intermediate files and large computation outputs") is temporary.** Files untouched for 90 days are deleted; nothing that matters lives only on `/scratch`, and everything there carries the [PIRG](../reference/glossary.qmd#term-pirg "The administrative account unit on Talapas representing a research group") group. [Talapas storage](../skills/talapas.qmd#storage).
 11. **The version is cited.** Methods sections name the pipeline version and commit from the project's provenance, and the public deposit happens before submission. [Reproducibility](reproducibility.qmd).
 12. **Data goes only where its class allows.** Unpublished data, sample sheets and drafts are amber under UO's classification: they never go into an AI tool that is not UO-supported, or into a personal account of any kind. [AI assistants and the lab's data](ai_and_data.qmd).
-13. **Changes to shared code go through a pull request** with the checks passing, a changelog entry and, for anything that changes numbers, a version bump. [Git: pull requests](../skills/git.qmd#pr).
+13. **Changes to shared code go through a [pull request](../reference/glossary.qmd#term-pull-request "A GitHub feature that formally proposes merging one branch into another")** with the checks passing, a changelog entry and, for anything that changes numbers, a version bump. [Git: pull requests](../skills/git.qmd#pr).
 
 Raw data and unpublished results do not leave the lab without the PI's
 say-so. Human data has its own rules; ask before it touches Talapas.

@@ -1,13 +1,14 @@
 ---
 title: "Moving files"
+date: 2026-12-11
 subtitle: "ssh, scp, rsync, Globus, Open OnDemand and Dropbox: which to use for what, and the mistakes each one invites"
 ---
 
 Four tools cover every transfer in the lab. The rule of thumb: **`scp`
 for a file, `rsync` for a folder, Globus for anything over a few
-gigabytes or between institutions, the Open OnDemand browser for a quick
+gigabytes or between institutions, the [Open OnDemand](../reference/glossary.qmd#term-open-ondemand "A web portal (ondemand.talapas.uoregon.edu) provided by RACS that gives browser-based access to the Talapas HPC cluster, including a file browser and…") browser for a quick
 look.** None of them should run for more than a few minutes on a Talapas
-login node; a big `rsync` goes in a job ([run_tool.sh](run_tool.qmd)) or
+[login node](../reference/glossary.qmd#term-login-node "The shared gateway machine users land on when they SSH into a cluster (login.talapas.uoregon.edu)"); a big `rsync` goes in a job ([run_tool.sh](run_tool.qmd)) or
 through Globus, which runs on its own servers.
 
 | Need | Tool | Why |
@@ -27,7 +28,7 @@ ssh talapas                                   # the same, once ~/.ssh/config has
 ```
 
 Connect to the UO VPN first (RACS recommends it on and off campus). On the
-VPN an SSH key replaces the password; off the VPN you still type it, and
+VPN an [SSH key](../reference/glossary.qmd#term-ssh-key "A cryptographic key pair (public + private) that authenticates SSH connections without a password") replaces the password; off the VPN you still type it, and
 Duo still applies once per connection:
 
 ```bash
@@ -52,7 +53,7 @@ scp talapas:/projects/nereus/$USER/run1/analysis/run_report.html .   # down
 scp -r talapas:/projects/nereus/$USER/run1/analysis/output ./output   # a folder (rsync is better)
 ```
 
-`scp` has no resume and no checksum: a dropped connection means starting
+`scp` has no resume and no [checksum](../reference/glossary.qmd#term-checksum "A short fingerprint (e.g"): a dropped connection means starting
 over, which is why it is for small things.
 
 ## rsync: a folder, repeatedly {#rsync}
@@ -131,7 +132,7 @@ does.
 - **Copying to the wrong filesystem.** Raw data goes under `/projects`, not `/scratch` (purged after 90 days) and not `/home` (small) ([storage](talapas.qmd#storage)).
 - **A transfer on the login node that takes an hour** gets killed, or gets you an e-mail from RACS. Globus or a job.
 - **`rsync --delete` without `--dry-run`.**
-- **Forgetting the group.** Files you copy into a lab folder must carry the PIRG group: `chgrp -R is.racs.pirg.nereus <folder>` ([storage](talapas.qmd#storage)).
+- **Forgetting the group.** Files you copy into a lab folder must carry the [PIRG](../reference/glossary.qmd#term-pirg "The administrative account unit on Talapas representing a research group") group: `chgrp -R is.racs.pirg.nereus <folder>` ([storage](talapas.qmd#storage)).
 - **Sending a path instead of a file.** A collaborator cannot read `/projects/nereus/you/...`; share through Globus or send the file.
 
 ## Go deeper

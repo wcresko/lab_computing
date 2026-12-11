@@ -1,5 +1,6 @@
 ---
 title: "Starting a project of your own"
+date: 2026-12-11
 subtitle: "One command lays out a project the lab way: config, sample sheet, decision log, recipe, batch template, provenance, report, Git"
 ---
 
@@ -52,14 +53,14 @@ stickleback_gill_2027_abc/
 ## The first day's work {#first-day}
 
 1. **Fill the sample sheet.** One row per sample, one column per variable; the [tidy-table rules](../reference/file_formats.qmd#tables) apply.
-2. **Edit the recipe and build the environment** ([Environments](environments.qmd#conda)), then commit `environment.yml` with its lock file.
+2. **Edit the recipe and build the environment** ([Environments](environments.qmd#conda)), then commit `environment.yml` with its [lock file](../reference/glossary.qmd#term-lockfile "A file (e.g., renv.lock for renv) that records the exact name, version, and source of every package in a project's software environment so that…").
 3. **Copy the batch template** for each step (`01_align.sbatch`, `02_call.sbatch`); each one sources `config/config.sh`, so a setting lives in one place. Submit from the project root with `sbatch scripts/01_align.sbatch`, or chain them ([SLURM: chains](slurm.qmd#chains)).
 4. **Create the repository on GitHub**, private, and push: `git remote add origin git@github.com:<owner>/stickleback_gill_2027_abc.git` then `git push -u origin main` ([Git: your own project](git.qmd#own)).
-5. **Write the first entry in the decision log** when you make the first choice that changes a number.
+5. **Write the first entry in the [decision log](../reference/glossary.qmd#term-decision-log "The per-run table (config/decisions.md) of settings chosen, the evidence and what was rejected")** when you make the first choice that changes a number.
 
 After every run, `bash scripts/provenance.sh` records the config,
 sample sheet, commit, lock file and `sessionInfo()`; commit the new
-provenance folder ([Reproducibility](../learn/reproducibility.qmd#provenance)).
+[provenance](../reference/glossary.qmd#term-provenance "The record of exactly how a result was produced: inputs, settings, software versions and when it ran") folder ([Reproducibility](../learn/reproducibility.qmd#provenance)).
 When the project grows past a handful of steps, consider a workflow
 manager ([Reproducibility: workflow managers](../learn/reproducibility.qmd#workflow-managers)).
 

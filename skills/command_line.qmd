@@ -1,5 +1,6 @@
 ---
 title: "The command line"
+date: 2026-12-11
 subtitle: "The shell, the filesystem, a dozen commands, pipes and wildcards: enough to work on Talapas and read any script in the lab"
 ---
 
@@ -200,7 +201,7 @@ program that will "help" with gene names and dates
 ## Keeping a session alive {#tmux}
 
 A command you start in an SSH session dies when the connection drops.
-For anything that takes more than a few minutes on a login node (a conda
+For anything that takes more than a few minutes on a [login node](../reference/glossary.qmd#term-login-node "The shared gateway machine users land on when they SSH into a cluster (login.talapas.uoregon.edu)") (a conda
 build), run it inside `tmux`:
 
 ```bash

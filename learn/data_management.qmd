@@ -1,5 +1,6 @@
 ---
 title: "Data management"
+date: 2026-12-11
 subtitle: "Where raw data, references, projects and results live, what to keep and for how long, how things are named, and how a project is archived"
 ---
 
@@ -80,7 +81,7 @@ outputs.
 - Delete alignments once nothing downstream needs them and the paper is submitted; what they summarise is small and kept.
 - `analysis/data/` can be deleted once the final objects are copied; a rerun from the matrices takes a day.
 - Never put data inside `workflow/` or any Git repository; `.gitignore` will not save you from committing a BAM.
-- `/scratch` is for the large and temporary; keep the PIRG group on it (`chgrp -R is.racs.pirg.nereus`) or the quota and purge misbehave.
+- `/scratch` is for the large and temporary; keep the [PIRG](../reference/glossary.qmd#term-pirg "The administrative account unit on Talapas representing a research group") group on it (`chgrp -R is.racs.pirg.nereus`) or the quota and purge misbehave.
 
 ## Your laptop: backups {#backups}
 
@@ -106,7 +107,7 @@ unpublished data is amber ([AI assistants and the lab's data](ai_and_data.qmd#cl
 
 - Projects: `<species>_<tissue>_<year>_<initials>` (e.g. `pipefish_embryo_2026_cmh`); the analysis sites' registry uses it as the key.
 - Samples: lower case, underscores, no spaces, the condition and replicate in the name (`Dlum_ctrl_1`); the sequencing core returns the same name with dashes, which is fine, but never rename a sample after the analysis starts: the id is baked into every downstream file.
-- Files: what it is, not when you made it (`counts_peaks.tsv`, not `final_v2_new.tsv`); dates belong in folder names and provenance.
+- Files: what it is, not when you made it (`counts_peaks.tsv`, not `final_v2_new.tsv`); dates belong in folder names and [provenance](../reference/glossary.qmd#term-provenance "The record of exactly how a result was produced: inputs, settings, software versions and when it ran").
 - Nothing with spaces, accents or capitals that a shell will trip on.
 
 ## Deposit and archive {#deposit}

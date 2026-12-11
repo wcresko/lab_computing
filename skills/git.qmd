@@ -1,5 +1,6 @@
 ---
 title: "Git and GitHub"
+date: 2026-12-11
 subtitle: "The handful of commands, the lab's conventions, and how a change gets into a shared repository"
 ---
 
@@ -20,7 +21,7 @@ git config --global user.email "you@uoregon.edu"
 git config --global init.defaultBranch main
 ```
 
-On Talapas, GitHub needs either an SSH key registered in your GitHub
+On Talapas, GitHub needs either an [SSH key](../reference/glossary.qmd#term-ssh-key "A cryptographic key pair (public + private) that authenticates SSH connections without a password") registered in your GitHub
 account (*Settings, SSH and GPG keys*; the same `~/.ssh/id_ed25519.pub`
 you made for Talapas works) or a personal access token for HTTPS. SSH is
 simpler: clone with `git@github.com:wcresko/<repo>.git` URLs.
@@ -38,8 +39,8 @@ simpler: clone with `git@github.com:wcresko/<repo>.git` URLs.
    ```bash
    git log -1 --format='%h %ad' --date=short
    ```
-   The lab's pipelines write it into every run's provenance folder.
-4. **Change shared code on a branch**, test it, then open a pull request
+   The lab's pipelines write it into every run's [provenance](../reference/glossary.qmd#term-provenance "The record of exactly how a result was produced: inputs, settings, software versions and when it ran") folder.
+4. **Change shared code on a branch**, test it, then open a [pull request](../reference/glossary.qmd#term-pull-request "A GitHub feature that formally proposes merging one branch into another")
    so someone else looks before it reaches `main`.
 5. **Never commit data or results.** FASTQs, alignments, saved objects and
    logs are far too big and belong on Talapas and in a public archive.
@@ -104,7 +105,7 @@ bump for anything that changes numbers).
 
 ## Your own project repository {#own}
 
-Scripts, notebooks, the config, the decision log and the annotation
+Scripts, notebooks, the config, the [decision log](../reference/glossary.qmd#term-decision-log "The per-run table (config/decisions.md) of settings chosen, the evidence and what was rejected") and the annotation
 tables of a project live in a repository of their own on GitHub (lab repositories sit under
 Bill's `wcresko` account; ask him to add you as a collaborator), private
 until the paper is out:

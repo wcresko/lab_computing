@@ -1,5 +1,6 @@
 ---
 title: "Changelog and versions"
+date: 2026-12-11
 subtitle: "Current version {{< var version >}}"
 ---
 

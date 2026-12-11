@@ -1,9 +1,11 @@
 ---
 title: "Your first two weeks"
+date: 2026-12-11
 subtitle: "A path through this site for a new lab member, in order, from a terminal to a job on Talapas"
 ---
 
-Follow this in order. Each item is a page here or a short task, most an
+Do the [day-one checklist](day_one.qmd) first (accounts, VPN, software).
+Then follow this in order. Each item is a page here or a short task, most an
 hour or less. By the end you will have a working Talapas account, Positron
 connected to it, an environment built from a recipe, one job run through
 SLURM, and your project folder laid out the way the lab expects. The
@@ -38,13 +40,13 @@ Mac's Terminal*, use the Ubuntu terminal; where it says `Cmd`, use `Ctrl`.
 
 ## Week 1: the terminal, the cluster, your editor
 
-1. **Accounts.** A Talapas account under the lab's `nereus` PIRG, collaborator
+1. **Accounts.** A Talapas account under the lab's `nereus` [PIRG](../reference/glossary.qmd#term-pirg "The administrative account unit on Talapas representing a research group"), collaborator
    access to the lab's GitHub repositories (under `wcresko`), the lab's Microsoft Teams.
    [Getting started on Talapas](talapas.qmd#account).
 2. **The command line, on your own computer first.** [The command line](command_line.qmd):
    files and folders, paths, a handful of commands, pipes and wildcards.
    Work through it with a terminal open; an hour is enough for the basics.
-3. **Log in to Talapas** with `ssh`, look around, and set up an SSH key
+3. **Log in to Talapas** with `ssh`, look around, and set up an [SSH key](../reference/glossary.qmd#term-ssh-key "A cryptographic key pair (public + private) that authenticates SSH connections without a password")
    so you stop typing your password. [Talapas](talapas.qmd#login).
 4. **Connect Positron to Talapas** so you edit files on the cluster from
    your own computer: [Positron and Jupyter](positron_jupyter.qmd#connect).
@@ -61,9 +63,9 @@ Mac's Terminal*, use the Ubuntu terminal; where it says `Cmd`, use `Ctrl`.
    [Environments and containers](environments.qmd). Building the lab's
    R environment takes most of an hour of waiting; start it, then read on.
 8. **Git.** [Git and GitHub](git.qmd): clone, branch, commit, push, pull
-   request. Make one small documentation pull request to this site.
+   request. Make one small documentation [pull request](../reference/glossary.qmd#term-pull-request "A GitHub feature that formally proposes merging one branch into another") to this site.
 9. **Lay out your project folder** the lab way, with raw data, a
-   workflow checkout, outputs and provenance in their places.
+   workflow checkout, outputs and [provenance](../reference/glossary.qmd#term-provenance "The record of exactly how a result was produced: inputs, settings, software versions and when it ran") in their places.
    [Starting a project of your own](new_project.qmd) makes it in one
    command; [Data management](../learn/data_management.qmd#layout) says why. Read the
    [lab's data rule](../learn/gc3f.qmd) before any data arrives.
@@ -90,7 +92,7 @@ Not everyone needs the whole two weeks.
   analysis sites' "reading the figures" pages and the run reports are
   self-contained.
 - **Someone who already runs clusters elsewhere.** [Talapas](talapas.qmd)
-  for the names, partitions and storage; [Environments](environments.qmd#shared)
+  for the names, [partitions](../reference/glossary.qmd#term-partition "A SLURM concept grouping nodes by hardware class and maximum wall-clock time") and storage; [Environments](environments.qmd#shared)
   for the lab's shared environments; [Lab rules](../learn/lab_rules.qmd);
   [Data management](../learn/data_management.qmd). An afternoon.
 

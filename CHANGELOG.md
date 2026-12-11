@@ -4,6 +4,25 @@ All notable changes to the Cresko Lab computing handbook. Versions follow
 MAJOR.MINOR.PATCH: PATCH for corrections, MINOR for new pages or sections,
 MAJOR for a reorganisation that changes URLs.
 
+## [0.3.0] - 2026-12-11
+
+Easier to find your way around.
+
+- Every page with sections opens with a compact "On this page" box, in
+  columns on wide screens, so the page keeps its full width.
+- Home page: a "New to the lab?" box right under the introduction points
+  to the day-one checklist and Your first two weeks; the "Where to start"
+  and "three menus" sections are folded into two lines.
+- New page, Day-one checklist (Skills menu): accounts, VPN,
+  GitHub, Teams, Dropbox, laptop software and the first login, printable.
+- The first use of key terms on each page (PIRG, login node, scratch,
+  provenance, lock file and others) links to the glossary, with the
+  definition on hover. `tools/glossary_links.py` adds them; the glossary
+  now has an anchor for every term (`#term-pirg`).
+- Each page shows when it was last reviewed (`date:` in its front matter)
+  as well as when it was last edited; preflight lists pages not reviewed
+  for a year. The README describes the review each fall.
+
 ## [0.2.6] - 2026-12-11
 
 - Lab rule 8 and the offboarding checklist no longer mention a lab GitHub

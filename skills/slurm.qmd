@@ -1,10 +1,11 @@
 ---
 title: "SLURM: running and debugging jobs"
+date: 2026-12-11
 subtitle: "Batch scripts, the commands, partitions, sizing a request, why a job waits, and how to read one that failed"
 ---
 
 **Login nodes are for editing and submitting, not computing.** Anything
-heavier than a quick check goes to a compute node through SLURM, the
+heavier than a quick check goes to a [compute node](../reference/glossary.qmd#term-compute-node "A dedicated machine in an HPC cluster on which actual analysis runs") through SLURM, the
 scheduler that shares Talapas between everyone [@yoo2003slurm]. This page
 is the working knowledge; [Why a cluster](../learn/why_cluster.qmd) is
 the reasoning, and the workshop's [Chapter 9]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html)
@@ -43,7 +44,7 @@ cd /projects/nereus/$USER/run1
 samtools view -c -@ ${SLURM_CPUS_PER_TASK} data/sample1.bam
 ```
 
-- `--account` is the PIRG the time is charged to; `--partition` which pool of nodes ([below](#partitions)).
+- `--account` is the [PIRG](../reference/glossary.qmd#term-pirg "The administrative account unit on Talapas representing a research group") the time is charged to; `--partition` which pool of nodes ([below](#partitions)).
 - `--cpus-per-task`, `--mem` and `--time` are what you ask for; the job is killed when it exceeds `--mem` or `--time`.
 - `%x` is the job name and `%j` the job id in the log names; the `logs/` folder must exist before you submit.
 - A job starts on a fresh machine with nothing loaded: `module purge`, load, activate, `cd`, then the work. `set -euo pipefail` stops the job at the first failed command instead of carrying on.
@@ -81,7 +82,7 @@ Submit it with `sbatch count_reads.sbatch`; SLURM prints the job id.
 | `preempt` | until pre-empted | most nodes, including other groups' condo nodes | Cheap reruns of checkpointed jobs you do not mind restarting; a job is cancelled when the nodes' owners need them. |
 
 Limits change; `sinfo -s` shows the current list. The lab's pipelines set
-a default partition in their config and a per-step override.
+a default [partition](../reference/glossary.qmd#term-partition "A SLURM concept grouping nodes by hardware class and maximum wall-clock time") in their config and a per-step override.
 
 ## Right-sizing a request {#sizing}
 
@@ -233,7 +234,7 @@ sbatch --dependency=afterok:${jid2} summarise.sbatch
 
 ## Go deeper
 
-- The course book: [Chapter 20, HPC with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) (fair-share, right-sizing, arrays, workflow managers), [Chapter 21, parallel computing in R]({{< var course >}}/book/chapters/21-parallel-computing.html) (using the cores you asked for) and [Appendix I, SLURM reference]({{< var course >}}/book/chapters/appendix-I-slurm.html).
+- The course book: [Chapter 20, HPC with Talapas]({{< var course >}}/book/chapters/20-hpc-talapas.html) (fair-share, right-sizing, arrays, [workflow managers](../reference/glossary.qmd#term-workflow-manager "A tool (Snakemake, Nextflow) that represents a computational pipeline as an explicit dependency graph of inputs and outputs, tracking which steps are…")), [Chapter 21, parallel computing in R]({{< var course >}}/book/chapters/21-parallel-computing.html) (using the cores you asked for) and [Appendix I, SLURM reference]({{< var course >}}/book/chapters/appendix-I-slurm.html).
 - Workshop: [Chapter 9]({{< var workshop >}}/Resources_Folder/Chapter_09_SLURM_Basics.html) (§9.7–9.10 how a scheduler shares the cluster, §9.14 right-sizing, §9.15 stuck jobs) and [Tutorial 09]({{< var workshop >}}/Exercise_Folder/Tutorial_09_SLURM_Basics.html).
 - [SLURM documentation](https://slurm.schedmd.com/documentation.html) and the two-page [command summary](https://slurm.schedmd.com/pdfs/summary.pdf); RACS: [Talapas Knowledge Base](https://wiki.talapas.uoregon.edu/).
 - Glossary: [SLURM](../reference/glossary.qmd#s), [Partition](../reference/glossary.qmd#p), [Job array](../reference/glossary.qmd#j), [Backfill](../reference/glossary.qmd#b), [Walltime](../reference/glossary.qmd#w).

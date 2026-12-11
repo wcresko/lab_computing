@@ -1,5 +1,6 @@
 ---
 title: "Cheat sheets"
+date: 2026-12-11
 subtitle: "One- or two-page references to keep open while you work"
 ---
 

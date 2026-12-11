@@ -1,5 +1,6 @@
 ---
 title: "AI assistants and the lab's data"
+date: 2026-12-11
 subtitle: "Which data may go into which AI tool, how to use an assistant without being misled by it, and how its help is recorded"
 ---
 
@@ -61,7 +62,7 @@ moves or deletes before you approve it. Nothing is backed up
 
 ## Recording AI help {#recording}
 
-- **In the decision log**: when an assistant suggested an analysis choice (a test, a threshold, a model), the entry says so and says how you checked it ([Reproducibility](reproducibility.qmd#decisions)).
+- **In the [decision log](../reference/glossary.qmd#term-decision-log "The per-run table (config/decisions.md) of settings chosen, the evidence and what was rejected")**: when an assistant suggested an analysis choice (a test, a threshold, a model), the entry says so and says how you checked it ([Reproducibility](reproducibility.qmd#decisions)).
 - **In commit messages**: a commit whose code was largely drafted by an assistant says so in one line.
 - **In the methods and the code release**: one sentence, e.g. *"Portions of the analysis scripts were drafted with GitHub Copilot (2026) and reviewed, tested and modified by the authors."* Check the journal's or funder's own policy; AI tools are never authors, and the authors stay responsible for every line.
 

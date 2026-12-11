@@ -1,5 +1,6 @@
 ---
 title: "Reproducibility"
+date: 2026-12-11
 subtitle: "What it takes for someone else, or you in three years, to get the same numbers: config, versions, provenance, and a record of decisions"
 ---
 
@@ -28,8 +29,8 @@ Every run of the lab's pipelines ends with `analysis/provenance/`:
 
 - the config and sample sheet exactly as used;
 - the pipeline version and git commit;
-- the environment: a `conda list --explicit` lock file, `sessionInfo()` or `pip freeze`;
-- the container checksum, when one was used;
+- the environment: a `conda list --explicit` [lock file](../reference/glossary.qmd#term-lockfile "A file (e.g., renv.lock for renv) that records the exact name, version, and source of every package in a project's software environment so that…"), `sessionInfo()` or `pip freeze`;
+- the [container](../reference/glossary.qmd#term-container "A self-contained, portable package that bundles an operating system, runtime, and all software dependencies into a single image file, ensuring the same…") [checksum](../reference/glossary.qmd#term-checksum "A short fingerprint (e.g"), when one was used;
 - a run history: which step ran when, which were skipped from checkpoints.
 
 A project of your own needs the same five things. A project made with
@@ -51,7 +52,7 @@ Rscript -e 'writeLines(capture.output(sessionInfo()), "analysis/provenance/sessi
 
 ## The decision log {#decisions}
 
-Provenance records *what* was run; the decision log records *why*. One
+Provenance records *what* was run; the [decision log](../reference/glossary.qmd#term-decision-log "The per-run table (config/decisions.md) of settings chosen, the evidence and what was rejected") records *why*. One
 markdown file in the project (`config/decisions.md`), one dated entry
 per choice: the QC thresholds and the plot that justified them, the
 clustering resolution, a sample dropped and the reason, a label changed

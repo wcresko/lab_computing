@@ -54,4 +54,19 @@ echo "== 7. files shared with the analysis repository (informational)"
 if [ -d ../lab_rnaseq_atacseq ]; then python3 -I tools/shared_files.py --check ../lab_rnaseq_atacseq | sed 's/^/  /' || echo "  (differences above: run tools/shared_files.py --sync ../lab_rnaseq_atacseq when ready)"
 else echo "  (../lab_rnaseq_atacseq not checked out next to this repository: skipped)"; fi
 
+echo "== 8. glossary links and page reviews (informational)"
+gl=$(python3 -I tools/glossary_links.py --check)
+[ -z "$gl" ] && ok "first uses of key terms link to the glossary" || { echo "$gl" | sed 's/^/  unlinked: /'; echo "  (run python3 tools/glossary_links.py to add them)"; }
+python3 -I - <<'PY'
+import glob, re, datetime
+cut = datetime.date.today() - datetime.timedelta(days=365)
+old = []
+for p in sorted(glob.glob("*.qmd") + glob.glob("*/*.qmd")):
+    if p.startswith("docs/"): continue
+    m = re.search(r"^date:\s*\"?(\d{4}-\d{2}-\d{2})", open(p).read(), re.M)
+    if not m: old.append(f"{p} (no date:)")
+    elif datetime.date.fromisoformat(m.group(1)) < cut: old.append(f"{p} (reviewed {m.group(1)})")
+print("  every page reviewed in the last 12 months" if not old else "\n".join("  due for review: " + o for o in old))
+PY
+
 [ $fail -eq 0 ] && echo "PREFLIGHT OK" || { echo "PREFLIGHT FAILED (see FAIL lines)"; exit 1; }

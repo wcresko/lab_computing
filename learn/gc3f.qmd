@@ -1,5 +1,6 @@
 ---
 title: "GC3F: sequencing at UO and the lab's data rule"
+date: 2026-12-11
 subtitle: "Platforms, hand-off, the e-mail that says the data are ready, and the two copies every delivery gets"
 ---
 
@@ -47,7 +48,7 @@ and how deep to sequence, is on the analysis sites
 2. **You download** to Talapas: `/projects/nereus/<you>/raw/<GC3F_run_id>/` (keep the delivery folder intact, including any `md5` files). Large runs: [Globus](../skills/transfer.qmd#globus) rather than `scp`.
 3. **Mark downloads his copy** for long-term storage. Tell him the run is ready if GC3F did not copy him, and send the sample metadata he asks for, with the barcode-to-sample map as the first item.
 4. **Fill `delivery_record.txt`** in the delivery folder (template: <a href="../config/delivery_record_template.txt" download>`delivery_record_template.txt`</a>): GC3F job id, e-mail date, who downloaded it, Mark's confirmation and where he put it, the barcode map file, the date the metadata went to Mark.
-5. **Verify the checksums** as a job: `run_tool.sh md5sum -c md5sum.txt` ([run_tool.sh](../skills/run_tool.qmd)). The analysis pipelines' stage check does this and fills the record's `md5_verified` line for you.
+5. **Verify the [checksums](../reference/glossary.qmd#term-checksum "A short fingerprint (e.g")** as a job: `run_tool.sh md5sum -c md5sum.txt` ([run_tool.sh](../skills/run_tool.qmd)). The analysis pipelines' stage check does this and fills the record's `md5_verified` line for you.
 6. **Register the project** (the analysis sites' run registry, or the lab's project list) so the next person can find it.
 
 GC3F keeps deliveries on its server for a limited time; do not treat it
